@@ -93,12 +93,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_brhd5")
 theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_6q4fc")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_wrs8w")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_2c6fv")
-current_tab = 1
+current_tab = 0
 tabs_rearrange_group = 0
 tab_focus_mode = 0
 
 [node name="Graphics" type="TabBar" parent="SettingsTabContainer" unique_id=937972443 groups=["InputMethodSensitive"]]
-visible = false
 layout_mode = 2
 focus_mode = 0
 theme_override_constants/h_separation = 4
@@ -115,6 +114,7 @@ offset_bottom = -14.644409
 scale = Vector2(0.9188551, 0.9188551)
 
 [node name="Sound" type="TabBar" parent="SettingsTabContainer" unique_id=426099189 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player") groups=["InputMethodSensitive"]]
+visible = false
 layout_mode = 2
 focus_mode = 0
 script = ExtResource("6_n7cf7")
@@ -291,7 +291,8 @@ texture = ExtResource("19_vvos8")
 expand_mode = 1
 stretch_mode = 4
 
-[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="tab_changed" from="SettingsTabContainer" to="." method="on_tab_changed"]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/MusicContainer/MusicSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Music"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]

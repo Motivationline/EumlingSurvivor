@@ -5,6 +5,7 @@ var game: Game = GAME.instantiate()
 const EUMLINGCLOPEDIA = preload("uid://ba2ayes40wtdh")
 var eumlingclopedia = EUMLINGCLOPEDIA.instantiate()
 @onready var end_game_button: TextureButton = %EndGameButton
+@onready var settings_menu: SettingsMenu = %Settings
 
 # func _ready() -> void:
 # 	eumlingclopedia.unlocked_eumling.connect(update_eumlex_number)
@@ -14,7 +15,7 @@ func _ready():
 		end_game_button.show()
 	get_focus()
 	eumlingclopedia.closed.connect(get_focus)
-	%Settings.hidden.connect(get_focus)
+	settings_menu.hidden.connect(get_focus)
 	InputMethodDetector.refresh_sensitive_nodes()
 
 func _enter_tree() -> void:
@@ -36,6 +37,10 @@ func _on_continue_button_pressed() -> void:
 	Main.controller.load_game(game, false)
 	# TODO someone should really clean up the whole "save run and continue" logic.
 	await game.continue_run()
+
+func _on_settings_button_pressed() -> void:
+	settings_menu.show()
+	settings_menu.get_focus()
 
 func _on_eumlex_button_pressed() -> void:
 	if eumlingclopedia.get_parent() != self:

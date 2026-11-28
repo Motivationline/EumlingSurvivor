@@ -64,7 +64,7 @@ func update_visuals():
 	sound_effect_manager.play_sound("Open")
 	_update_buttons()
 	_update_type_counters_and_new_markings()
-	$Book/CloseButton.grab_focus()
+	close_button.grab_focus()
 
 func _update_buttons():
 	if selection_overlay and selection_overlay.get_parent():
@@ -117,9 +117,12 @@ func setup_button(eumling: Eumling):
 	if child_id % container.columns == 2:
 		btn.focus_neighbor_right = close_button.get_path()
 		
+
 	btn.focus_entered.connect(select_eumling.bind(btn, eumling))
 
 func select_eumling(btn: EumlingButton, eumling: Eumling):
+	close_button.focus_neighbor_bottom = btn.get_path()
+	close_button.focus_neighbor_left = btn.get_path()
 	if (selection_overlay.get_parent()):
 		selection_overlay.get_parent().remove_child(selection_overlay)
 	btn.add_child(selection_overlay)
