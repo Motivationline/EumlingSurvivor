@@ -24,7 +24,7 @@ func on_tab_changed(_tab: int) -> void:
 	if _tab== TABS.SOUND:
 		%CloseButton.focus_neighbor_left = %MusicSlider.get_path()
 		%CloseButton.focus_neighbor_bottom = %MusicSlider.get_path()
-		%MusicContainer.grab_focus()
+		%MusicSlider.grab_focus()
 		#print("Sound")
 	else:
 		%CloseButton.focus_neighbor_left = %GraphicsSettings.quality_preset_option.get_path()

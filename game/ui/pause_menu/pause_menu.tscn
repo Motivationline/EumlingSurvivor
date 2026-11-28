@@ -241,9 +241,13 @@ offset_right = 504.15445
 offset_bottom = 295.64984
 rotation = 0.06379168
 scale = Vector2(1.6496218, 1.6496218)
+focus_neighbor_left = NodePath("../../SettingsButton")
+focus_neighbor_top = NodePath("../../SettingsButton")
+focus_neighbor_right = NodePath("../EumlingSticker2")
+focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
 
-[node name="EumlingSticker2" type="TextureButton" parent="BackdropBackpack" unique_id=1925753235]
+[node name="EumlingSticker2" type="TextureButton" parent="BackdropBackpack" unique_id=1925753235 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 715.46857
 offset_top = 288.6499
@@ -251,34 +255,24 @@ offset_right = 858.46857
 offset_bottom = 440.64996
 rotation = 0.22211742
 scale = Vector2(1.6496216, 1.6496216)
-focus_neighbor_left = NodePath("../EumlingSticker3")
-focus_neighbor_top = NodePath("../EumlingSticker2")
+focus_neighbor_left = NodePath("../EumlingSticker1")
+focus_neighbor_top = NodePath("../EumlingSticker1")
 focus_neighbor_right = NodePath("../../left_arrow")
-texture_normal = ExtResource("2_062ls")
-
-[node name="EumlingSticker2" type="TextureButton" parent="BackdropBackpack" unique_id=963138109 groups=["InputMethodSensitive"]]
-layout_mode = 0
-offset_left = 361.1543
-offset_top = 102.60066
-offset_right = 504.15433
-offset_bottom = 254.60066
-rotation = 0.06379168
-scale = Vector2(1.6496218, 1.6496218)
-focus_neighbor_top = NodePath("../../SettingsButton")
-focus_neighbor_right = NodePath("../EumlingSticker1")
 focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
 
-[node name="EumlingSticker3" type="TextureButton" parent="BackdropBackpack" unique_id=2089497161 groups=["InputMethodSensitive"]]
+[node name="EumlingSticker3" type="TextureButton" parent="BackdropBackpack" unique_id=777799170 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 243.5055
 offset_top = 573.1957
-offset_right = 386.5055
-offset_bottom = 725.2021
+offset_right = 386.50552
+offset_bottom = 725.1957
 rotation = -0.20999965
 scale = Vector2(1.6496218, 1.6496218)
-focus_neighbor_top = NodePath("../EumlingSticker2")
-focus_neighbor_right = NodePath("../EumlingSticker1")
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../EumlingSticker1")
+focus_neighbor_right = NodePath("../EumlingSticker2")
+focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=778095160]
@@ -344,6 +338,8 @@ offset_top = 36.0
 offset_right = 1841.0
 offset_bottom = 180.0
 focus_neighbor_left = NodePath("../SettingsButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../right_arrow")
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
@@ -352,12 +348,11 @@ texture_normal = ExtResource("5_edo3p")
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="AnimatedButton" type="Node" parent="PlayButton" unique_id=356671733]
+[node name="AnimatedButton2" type="Node" parent="PlayButton" unique_id=829642409]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="right_arrow" type="TextureButton" parent="." unique_id=1292272712 groups=["InputMethodSensitive"]]
-
 layout_mode = 0
 offset_left = 1767.0
 offset_top = 490.0
@@ -371,10 +366,9 @@ texture_normal = ExtResource("25_kq7qj")
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="AnimatedButton" type="Node" parent="right_arrow" unique_id=1383075594]
+[node name="AnimatedButton2" type="Node" parent="right_arrow" unique_id=1749321066]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
-
 
 [node name="left_arrow" type="TextureButton" parent="." unique_id=591294064 groups=["InputMethodSensitive"]]
 layout_mode = 0
