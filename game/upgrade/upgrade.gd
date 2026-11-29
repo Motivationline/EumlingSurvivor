@@ -34,10 +34,18 @@ func apply(_value: float) -> float:
 
 
 func _to_string() -> String:
+	
 	var display_value := value
 	if type == Enum.UPGRADE.ATTACK_COOLDOWN:
 		display_value = 1 - value
-	return text % [display_value * display_factor]
+
+	var stringified:String
+	if step_decimals(display_value * display_factor) == 0:
+		stringified = "%d" % (display_value * display_factor)
+	else:
+		stringified = str(display_value * display_factor)
+	print("value: ", value, " display_value: " , display_value, " factor: ", display_factor," result: " , stringified)
+	return text % stringified
 
 # TODO: remove this? or sort first?
 static func apply_all(_value: float, all: Array[Upgrade]) -> float:
