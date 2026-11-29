@@ -44,7 +44,6 @@ func _to_string() -> String:
 		stringified = "%d" % (display_value * display_factor)
 	else:
 		stringified = str(display_value * display_factor)
-	print("value: ", value, " display_value: " , display_value, " factor: ", display_factor," result: " , stringified)
 	return text % stringified
 
 # TODO: remove this? or sort first?
