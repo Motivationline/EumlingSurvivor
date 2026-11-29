@@ -40,13 +40,10 @@ func _to_string() -> String:
 		display_value = 1 - value
 
 	var stringified:String
-	if display_value * display_factor >= 0:
-		stringified = "+"
-
 	if step_decimals(display_value * display_factor) == 0:
-		stringified += "%d" % (display_value * display_factor)
+		stringified = "%d" % (display_value * display_factor)
 	else:
-		stringified += str(display_value * display_factor)
+		stringified = str(display_value * display_factor)
 	return text % stringified
 
 # TODO: remove this? or sort first?
