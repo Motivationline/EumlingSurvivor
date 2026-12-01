@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://buu4nxn8bt4tt"]
 
 [ext_resource type="Script" uid="uid://g5x2uj6jmytl" path="res://game/ui/main_menu/main_menu.gd" id="1_2ww3u"]
+[ext_resource type="Script" uid="uid://spl4xxjjutfc" path="res://global/settings/graphics_settings_component_depth_of_field.gd" id="2_3h2ta"]
+[ext_resource type="Script" uid="uid://ce3uevtwoe7te" path="res://global/settings/graphics_settings_component_global_illumination.gd" id="3_xx27y"]
 [ext_resource type="FontFile" uid="uid://lxs3304evxr3" path="res://assets/ui/fonts/CherryBombOne-Regular.ttf" id="4_m1bca"]
 [ext_resource type="Texture2D" uid="uid://vllac75q0gut" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0001.png" id="4_voom8"]
 [ext_resource type="Texture2D" uid="uid://cj10n0djtfu2l" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0002.png" id="5_rnr3n"]
@@ -902,14 +904,27 @@ script = ExtResource("1_2ww3u")
 [node name="Anchor" type="Marker3D" parent="." unique_id=758167787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Anchor" unique_id=1004034311]
+[node name="Camera3D" type="Camera3D" parent="Anchor" unique_id=207943792]
 transform = Transform3D(-0.98757887, 0, 0.15712413, 0, 1, 0, -0.15712413, 0, -0.98757887, -0.45651054, 0.55791473, -3.0422058)
 attributes = SubResource("CameraAttributesPractical_0bhyy")
 current = true
 fov = 35.0
 size = 2.3674734
 
+[node name="GraphicsSettingsComponentDepthOfField" type="Node" parent="Anchor/Camera3D" unique_id=545616104]
+script = ExtResource("2_3h2ta")
+metadata/_custom_type_script = "uid://spl4xxjjutfc"
+
+[node name="GraphicsSettingsComponentGlobalIllumination" type="Node" parent="Anchor/Camera3D" unique_id=1187478496]
+script = ExtResource("3_xx27y")
+metadata/_custom_type_script = "uid://ce3uevtwoe7te"
+
 [node name="UIOverlay" type="CanvasLayer" parent="." unique_id=1636785078]
+
+[node name="leafOverlay" type="TextureRect" parent="UIOverlay" unique_id=293391998]
+offset_right = 1922.0
+offset_bottom = 1080.0
+texture = ExtResource("6_k3ypk")
 
 [node name="StaticUI" type="Control" parent="UIOverlay" unique_id=279491130]
 layout_mode = 3
@@ -918,12 +933,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="leafOverlay" type="TextureRect" parent="UIOverlay/StaticUI" unique_id=1773096225]
-layout_mode = 0
-offset_right = 1922.0
-offset_bottom = 1080.0
-texture = ExtResource("6_k3ypk")
 
 [node name="branchOverlay" type="TextureRect" parent="UIOverlay/StaticUI" unique_id=854031140]
 visible = false
@@ -1566,9 +1575,11 @@ metadata/_custom_type_script = "uid://0ev8qorbgey0"
 [connection signal="pressed" from="UIOverlay/StaticUI/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EumlexButton" to="." method="_on_eumlex_button_pressed"]
+[connection signal="pressed" from="UIOverlay/StaticUI/Settings" to="UIOverlay/StaticUI" method="hide"]
 [connection signal="pressed" from="UIOverlay/StaticUI/Settings" to="UIOverlay/Settings" method="show"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EndGameButton" to="." method="_on_end_game_button_pressed"]
 [connection signal="area_chosen" from="UIOverlay/AreaPicker" to="." method="_on_debug_level_chosen"]
+[connection signal="hidden" from="UIOverlay/Settings" to="UIOverlay/StaticUI" method="show"]
 
 [editable path="Background_Tile/jungel_tree_01"]
 [editable path="Background_Tile/jungel_tree_02"]

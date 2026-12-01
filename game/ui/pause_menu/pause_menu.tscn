@@ -207,9 +207,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_062ls")
-sound_effect_manager = NodePath("SoundEffectManager")
+sound_effect_manager = NodePath("Control/SoundEffectManager")
 
-[node name="BackgroundBlur" type="TextureRect" parent="." unique_id=1806676172]
+[node name="Control" type="Control" parent="." unique_id=379942321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundBlur" type="TextureRect" parent="Control" unique_id=1806676172]
 material = SubResource("ShaderMaterial_edo3p")
 layout_mode = 1
 anchors_preset = 15
@@ -219,7 +227,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CanvasTexture_7phrv")
 
-[node name="BackdropBackpack" type="TextureRect" parent="." unique_id=860696233]
+[node name="BackdropBackpack" type="TextureRect" parent="Control" unique_id=860696233]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -235,7 +243,7 @@ grow_vertical = 2
 scale = Vector2(0.7309895, 0.7309895)
 texture = ExtResource("1_1rr57")
 
-[node name="EumlingSticker1" type="TextureButton" parent="BackdropBackpack" unique_id=963138109]
+[node name="EumlingSticker1" type="TextureButton" parent="Control/BackdropBackpack" unique_id=963138109]
 layout_mode = 0
 offset_left = 361.15442
 offset_top = 143.64084
@@ -245,7 +253,7 @@ rotation = 0.06379168
 scale = Vector2(1.6496218, 1.6496218)
 texture_normal = ExtResource("2_062ls")
 
-[node name="EumlingSticker2" type="TextureButton" parent="BackdropBackpack" unique_id=1925753235]
+[node name="EumlingSticker2" type="TextureButton" parent="Control/BackdropBackpack" unique_id=1925753235]
 layout_mode = 0
 offset_left = 715.46857
 offset_top = 288.6499
@@ -255,7 +263,7 @@ rotation = 0.22211742
 scale = Vector2(1.6496216, 1.6496216)
 texture_normal = ExtResource("2_062ls")
 
-[node name="EumlingSticker3" type="TextureButton" parent="BackdropBackpack" unique_id=2089497161]
+[node name="EumlingSticker3" type="TextureButton" parent="Control/BackdropBackpack" unique_id=2089497161]
 layout_mode = 0
 offset_left = 243.5055
 offset_top = 573.1957
@@ -265,13 +273,13 @@ rotation = -0.20999965
 scale = Vector2(1.6496218, 1.6496218)
 texture_normal = ExtResource("2_062ls")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=778095160]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=778095160]
 root_node = NodePath("../BackdropBackpack")
 libraries/ = SubResource("AnimationLibrary_8i6dt")
 autoplay = &"animation_stickers"
 speed_scale = 0.488
 
-[node name="InfoEumling" type="TextureRect" parent="." unique_id=686867953]
+[node name="InfoEumling" type="TextureRect" parent="Control" unique_id=686867953]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -286,28 +294,28 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_6rxva")
 
-[node name="SoundEffectManager" type="Node3D" parent="." unique_id=939590480]
+[node name="SoundEffectManager" type="Node3D" parent="Control" unique_id=939590480]
 process_mode = 2
 script = ExtResource("21_huhjg")
 metadata/_custom_type_script = "uid://fxqs1lioec3e"
 
-[node name="Open" parent="SoundEffectManager" unique_id=451995016 instance=ExtResource("22_nmosl")]
+[node name="Open" parent="Control/SoundEffectManager" unique_id=451995016 instance=ExtResource("22_nmosl")]
 stream = ExtResource("23_1tpup")
 volume_db = -6.0
 bus = &"SFXUI"
 
-[node name="Close" parent="SoundEffectManager" unique_id=1085865123 instance=ExtResource("22_nmosl")]
+[node name="Close" parent="Control/SoundEffectManager" unique_id=1085865123 instance=ExtResource("22_nmosl")]
 stream = ExtResource("24_7cjl0")
 volume_db = -6.0
 bus = &"SFXUI"
 
-[node name="SliderTick" parent="SoundEffectManager" unique_id=1234115200 instance=ExtResource("22_nmosl")]
+[node name="SliderTick" parent="Control/SoundEffectManager" unique_id=1234115200 instance=ExtResource("22_nmosl")]
 stream = SubResource("AudioStreamRandomizer_huhjg")
 volume_db = -8.0
 max_polyphony = 5
 bus = &"SFXUI"
 
-[node name="HomeButton" type="TextureButton" parent="." unique_id=816544524 groups=["InputMethodSensitive"]]
+[node name="HomeButton" type="TextureButton" parent="Control" unique_id=816544524 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 36.0
@@ -315,11 +323,11 @@ offset_right = 210.0
 offset_bottom = 180.0
 texture_normal = ExtResource("3_utddp")
 
-[node name="AnimatedButton" type="Node" parent="HomeButton" unique_id=2057409802]
+[node name="AnimatedButton" type="Node" parent="Control/HomeButton" unique_id=2057409802]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="PlayButton" type="TextureButton" parent="." unique_id=555258968 groups=["InputMethodSensitive"]]
+[node name="PlayButton" type="TextureButton" parent="Control" unique_id=555258968 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 1709.0
 offset_top = 36.0
@@ -328,11 +336,11 @@ offset_bottom = 180.0
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
 
-[node name="AnimatedButton" type="Node" parent="PlayButton" unique_id=356671733]
+[node name="AnimatedButton" type="Node" parent="Control/PlayButton" unique_id=356671733]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="right_arrow" type="TextureButton" parent="." unique_id=1292272712]
+[node name="right_arrow" type="TextureButton" parent="Control" unique_id=1292272712]
 layout_mode = 0
 offset_left = 1767.0
 offset_top = 490.0
@@ -340,11 +348,11 @@ offset_right = 1838.0
 offset_bottom = 572.0
 texture_normal = ExtResource("25_kq7qj")
 
-[node name="AnimatedButton" type="Node" parent="right_arrow" unique_id=1383075594]
+[node name="AnimatedButton" type="Node" parent="Control/right_arrow" unique_id=1383075594]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="left_arrow" type="TextureButton" parent="." unique_id=591294064]
+[node name="left_arrow" type="TextureButton" parent="Control" unique_id=591294064]
 layout_mode = 0
 offset_left = 981.0
 offset_top = 490.0
@@ -353,11 +361,12 @@ offset_bottom = 572.0
 texture_normal = ExtResource("25_kq7qj")
 flip_h = true
 
-[node name="AnimatedButton" type="Node" parent="left_arrow" unique_id=1154368121]
+[node name="AnimatedButton" type="Node" parent="Control/left_arrow" unique_id=1154368121]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="ripped_out_page" parent="." unique_id=1028725752 instance=ExtResource("29_kq7qj")]
+[node name="ripped_out_page" parent="Control" unique_id=1028725752 instance=ExtResource("29_kq7qj")]
+visible = false
 layout_mode = 1
 offset_left = 451.00012
 offset_top = 19.0
@@ -365,7 +374,7 @@ offset_right = 451.00012
 offset_bottom = 19.0
 scale = Vector2(0.8381038, 0.8381038)
 
-[node name="ProgressDisplay" type="Control" parent="." unique_id=2061562221]
+[node name="ProgressDisplay" type="Control" parent="Control" unique_id=2061562221]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -377,7 +386,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ProgressBarBackdrop" type="TextureRect" parent="ProgressDisplay" unique_id=191907365]
+[node name="ProgressBarBackdrop" type="TextureRect" parent="Control/ProgressDisplay" unique_id=191907365]
 layout_mode = 0
 offset_left = 143.0
 offset_top = -43.0
@@ -385,7 +394,7 @@ offset_right = 1770.0349
 offset_bottom = 150.0
 texture = ExtResource("26_3yawr")
 
-[node name="ProgressBackdrop" type="TextureRect" parent="ProgressDisplay" unique_id=1720174270]
+[node name="ProgressBackdrop" type="TextureRect" parent="Control/ProgressDisplay" unique_id=1720174270]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -398,7 +407,7 @@ offset_bottom = 104.0
 grow_horizontal = 2
 texture = ExtResource("27_8k3x0")
 
-[node name="StageMarker" type="HBoxContainer" parent="ProgressDisplay" unique_id=811536136]
+[node name="StageMarker" type="HBoxContainer" parent="Control/ProgressDisplay" unique_id=811536136]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -411,28 +420,28 @@ offset_bottom = 135.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="SymbolStage2" type="TextureRect" parent="ProgressDisplay/StageMarker" unique_id=900395615]
+[node name="SymbolStage2" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=900395615]
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 6
 texture = ExtResource("28_ufw0k")
 stretch_mode = 2
 
-[node name="SymbolStage3" type="TextureRect" parent="ProgressDisplay/StageMarker" unique_id=2079134997]
+[node name="SymbolStage3" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=2079134997]
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 6
 texture = ExtResource("28_ufw0k")
 stretch_mode = 2
 
-[node name="SymbolStage4" type="TextureRect" parent="ProgressDisplay/StageMarker" unique_id=801148053]
+[node name="SymbolStage4" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=801148053]
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 6
 texture = ExtResource("28_ufw0k")
 stretch_mode = 2
 
-[node name="CurrentMarker" type="TextureRect" parent="ProgressDisplay" unique_id=1336163906]
+[node name="CurrentMarker" type="TextureRect" parent="Control/ProgressDisplay" unique_id=1336163906]
 unique_name_in_owner = true
 z_index = 1
 layout_mode = 0
@@ -443,7 +452,7 @@ size_flags_horizontal = 6
 texture = ExtResource("29_2s60i")
 stretch_mode = 2
 
-[node name="SettingsButton" type="TextureButton" parent="." unique_id=1715319797 groups=["InputMethodSensitive"]]
+[node name="SettingsButton" type="TextureButton" parent="Control" unique_id=1715319797 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 296.0
 offset_top = 37.0
@@ -451,7 +460,7 @@ offset_right = 428.0
 offset_bottom = 176.0
 texture_normal = ExtResource("31_3yawr")
 
-[node name="AnimatedButton" type="Node" parent="SettingsButton" unique_id=391459793]
+[node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
@@ -465,7 +474,9 @@ script = ExtResource("21_bwtpp")
 button_icon_layer = ExtResource("22_41g3d")
 metadata/_custom_type_script = "uid://0ev8qorbgey0"
 
-[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
-[connection signal="pressed" from="PlayButton" to="." method="_on_resume_button_pressed"]
-[connection signal="visibility_changed" from="PlayButton" to="PlayButton" method="grab_focus"]
-[connection signal="pressed" from="SettingsButton" to="Settings" method="show"]
+[connection signal="pressed" from="Control/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="Control/PlayButton" to="." method="_on_resume_button_pressed"]
+[connection signal="visibility_changed" from="Control/PlayButton" to="Control/PlayButton" method="grab_focus"]
+[connection signal="pressed" from="Control/SettingsButton" to="Settings" method="show"]
+[connection signal="pressed" from="Control/SettingsButton" to="Control" method="hide"]
+[connection signal="hidden" from="Settings" to="Control" method="show"]

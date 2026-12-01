@@ -1,4 +1,4 @@
-extends TabBar
+extends Control
 @export var vol_min:float
 @export var vol_max:float
 
@@ -14,10 +14,6 @@ func _ready():
 	music_slider.value  = convert_to_value(GlobalMusicManager.init_bus_volumes[GlobalMusicManager.BUS_ID.MUSIC])
 	sfx_slider.value = convert_to_value(GlobalMusicManager.init_bus_volumes[GlobalMusicManager.BUS_ID.SFX_ALL])
 	ambience_slider.value = convert_to_value(GlobalMusicManager.init_bus_volumes[GlobalMusicManager.BUS_ID.ENVIRONMENT])
-
-	
-
-
 
 func on_slider_changed(value:float, source:String) -> void:
 	if pause_menu.visible:
