@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cii4n42sv8t0e" path="res://game/hurtbox/hurtbox.tscn" id="8_52td2"]
 [ext_resource type="PackedScene" uid="uid://cpbr8uxxklmxm" path="res://game/sound/sfx/sound_presets/enemy_preset.tscn" id="8_pqb4c"]
 [ext_resource type="PackedScene" uid="uid://cmvibss2u7woe" path="res://game/hitbox/hitbox.tscn" id="9_eafdf"]
+[ext_resource type="PackedScene" uid="uid://vcqnsk3e2lxc" path="res://game/enemies/6-volcano/magma_toad/baby_spawn_magma_toad.tscn" id="9_lrsjf"]
 [ext_resource type="AudioStream" uid="uid://ccge0eudrj8ee" path="res://assets/characters/enemies/toad/sounds/shoot_1.wav" id="9_uvvyd"]
 [ext_resource type="AudioStream" uid="uid://dhj41c6f3q7xe" path="res://assets/characters/enemies/toad/sounds/death_1.wav" id="10_4e0rj"]
 [ext_resource type="AudioStream" uid="uid://bhge7elf6veva" path="res://assets/characters/enemies/toad/sounds/shoot_2.wav" id="10_lts77"]
@@ -225,6 +226,9 @@ random = true
 max_wait_time = 0.5
 next_state = NodePath("../LookAtPlayerState")
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
+
+[node name="EntitySpawner" parent="Eventlisteners/SpawnFriendlyMob" parent_id_path=PackedInt32Array(935622948) index="0" unique_id=2045474360]
+entity_to_spawn = ExtResource("9_lrsjf")
 
 [node name="Toad" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=1388801067 instance=ExtResource("2_5wldd")]
 
