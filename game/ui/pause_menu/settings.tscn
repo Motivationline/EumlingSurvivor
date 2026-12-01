@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://54ec674jmwbg"]
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_56xd6"]
+[ext_resource type="Script" uid="uid://bh6df4epm0x8" path="res://game/ui/pause_menu/settings.gd" id="1_ovxw3"]
 [ext_resource type="Shader" uid="uid://hbik3r043k2r" path="res://assets/ui/pauseMenueBlurr.gdshader" id="1_tc4lx"]
 [ext_resource type="Texture2D" uid="uid://cgt1ocwb3ddwk" path="res://assets/ui/Buttons/tabellen_backdrop.png" id="2_j7yhf"]
 [ext_resource type="Texture2D" uid="uid://dfd8lhk8oxa8i" path="res://assets/ui/Buttons/tabellen_tab.png" id="3_lxw05"]
@@ -58,6 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ovxw3")
 
 [node name="BackgroundBlur" type="Panel" parent="." unique_id=817766911]
 visible = false
@@ -184,3 +186,4 @@ bus = &"SFXUI"
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]
 [connection signal="pressed" from="CloseButton" to="." method="hide"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
