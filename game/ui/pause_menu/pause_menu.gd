@@ -17,15 +17,14 @@ func open():
 	sound_effect_manager.play_sound("Open")
 	visible = true
 	is_open = true
+	%ProgressDisplay.update_visuals()
+	%EumlingInfo.update_visuals()
 	get_tree().paused = true
 	
 func close():
 	get_tree().paused = false
 	visible = false
 	is_open = false
-	if GraphicsSettings.has_unsaved_changes():
-		GraphicsSettings.save_settings()
-
 
 func _on_resume_button_pressed() -> void:
 	if is_open:

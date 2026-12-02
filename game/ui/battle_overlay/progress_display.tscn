@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://brdeman0utkgm"]
+
+[ext_resource type="Texture2D" uid="uid://cst5abbpxgam8" path="res://assets/ui/gameOverlay/boss_healtbar_background_unified.png" id="1_th2qq"]
+[ext_resource type="Script" uid="uid://t0f4a6lypt2b" path="res://game/ui/battle_overlay/progress_display.gd" id="1_vfmbo"]
+[ext_resource type="Texture2D" uid="uid://b0gfqqd18wdd2" path="res://assets/ui/gameOverlay/ProgressJungleBackdrop.png" id="2_vfmbo"]
+[ext_resource type="Texture2D" uid="uid://c25hfu5gdb5mo" path="res://assets/ui/textfenster/quest_haken.png" id="3_njn6b"]
+[ext_resource type="Texture2D" uid="uid://chlu42bsc22aa" path="res://assets/ui/gameOverlay/ProgressActive.png" id="4_qvjx6"]
+
+[node name="ProgressDisplay" type="Control" unique_id=1266569373]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_vfmbo")
+
+[node name="ProgressBarBackdrop" type="TextureRect" parent="." unique_id=549298773]
+layout_mode = 0
+offset_left = 143.0
+offset_top = -43.0
+offset_right = 1770.0349
+offset_bottom = 150.0
+texture = ExtResource("1_th2qq")
+
+[node name="ProgressBackdrop" type="TextureRect" parent="." unique_id=1541717039]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -689.0
+offset_top = 33.0
+offset_right = 689.0
+offset_bottom = 104.0
+grow_horizontal = 2
+texture = ExtResource("2_vfmbo")
+
+[node name="StageMarker" type="HBoxContainer" parent="." unique_id=1994403018]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -665.0
+offset_top = 4.0
+offset_right = 658.0
+offset_bottom = 135.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="SymbolStage2" type="TextureRect" parent="StageMarker" unique_id=1162451157]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("3_njn6b")
+
+[node name="SymbolStage3" type="TextureRect" parent="StageMarker" unique_id=1454193475]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("3_njn6b")
+
+[node name="SymbolStage4" type="TextureRect" parent="StageMarker" unique_id=1912273167]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("3_njn6b")
+
+[node name="CurrentMarker" type="TextureRect" parent="." unique_id=37649005]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 0
+offset_left = -128.0
+offset_top = 1.0
+offset_bottom = 132.0
+size_flags_horizontal = 6
+texture = ExtResource("4_qvjx6")
+stretch_mode = 2

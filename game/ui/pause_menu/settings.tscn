@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://54ec674jmwbg"]
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_56xd6"]
+[ext_resource type="Script" uid="uid://bh6df4epm0x8" path="res://game/ui/pause_menu/settings.gd" id="1_ovxw3"]
 [ext_resource type="Shader" uid="uid://hbik3r043k2r" path="res://assets/ui/pauseMenueBlurr.gdshader" id="1_tc4lx"]
 [ext_resource type="Texture2D" uid="uid://cgt1ocwb3ddwk" path="res://assets/ui/Buttons/tabellen_backdrop.png" id="2_j7yhf"]
 [ext_resource type="Texture2D" uid="uid://dfd8lhk8oxa8i" path="res://assets/ui/Buttons/tabellen_tab.png" id="3_lxw05"]
-[ext_resource type="FontFile" uid="uid://lxs3304evxr3" path="res://assets/ui/fonts/CherryBombOne-Regular.ttf" id="4_ovxw3"]
-[ext_resource type="PackedScene" uid="uid://dg7idf87kxejo" path="res://game/ui/start_screen/graphics_settings.tscn" id="5_tc4lx"]
+[ext_resource type="PackedScene" uid="uid://dg7idf87kxejo" path="res://game/ui/pause_menu/graphics_settings.tscn" id="5_tc4lx"]
 [ext_resource type="Script" uid="uid://ch5ysq2vooxck" path="res://game/ui/pause_menu/sound_settings.gd" id="6_n7cf7"]
 [ext_resource type="Theme" uid="uid://u1iy4y0s7n01" path="res://assets/ui/base_theme.tres" id="7_gt121"]
-[ext_resource type="Texture2D" uid="uid://cat8pebbs6orm" path="res://assets/ui/Eumlex/SquareFrame.png" id="8_xialn"]
 [ext_resource type="Texture2D" uid="uid://c2gddpasfcois" path="res://assets/ui/Buttons/close_button.png" id="9_13vpv"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="10_n7cf7"]
+[ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="10_tc4lx"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="11_gt121"]
 [ext_resource type="AudioStream" uid="uid://c4xw8a6a2lao0" path="res://assets/sound/ui/pause/slider_tick.wav" id="14_brhd5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n7cf7"]
 shader = ExtResource("1_tc4lx")
-shader_parameter/blur_amount = 2.0
+shader_parameter/blur_amount = 3.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brhd5"]
 texture = ExtResource("2_j7yhf")
@@ -53,15 +53,19 @@ random_pitch = 1.2599211
 streams_count = 1
 stream_0/stream = ExtResource("14_brhd5")
 
-[node name="Settings" type="Control" unique_id=1695909775]
+[node name="Settings" type="Control" unique_id=1695909775 node_paths=PackedStringArray("full_background_blur", "gui_background_blur")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ovxw3")
+full_background_blur = NodePath("FullBackgroundBlur")
+gui_background_blur = NodePath("GUIBackgroundBlur")
 
-[node name="Blurr" type="Panel" parent="." unique_id=817766911]
+[node name="FullBackgroundBlur" type="Panel" parent="." unique_id=817766911]
+visible = false
 material = SubResource("ShaderMaterial_n7cf7")
 layout_mode = 1
 anchors_preset = 15
@@ -70,11 +74,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="GUIBackgroundBlur" type="Polygon2D" parent="." unique_id=288740515]
+material = SubResource("ShaderMaterial_n7cf7")
+polygon = PackedVector2Array(125, 71, 384, 68, 383, 145, 455, 145, 455, 68, 650, 70, 655, 144, 821, 147, 839, 165, 840, 1005, 819, 1020, 99, 1021, 84, 1001, 82, 170, 106, 146, 122, 144)
+
 [node name="SettingsTabContainer" type="TabContainer" parent="." unique_id=888222557]
 layout_mode = 0
 offset_left = 71.99994
 offset_top = 59.0
-offset_right = 859.89685
+offset_right = 646.1549
 offset_bottom = 776.0
 scale = Vector2(1.3567766, 1.3567766)
 theme_override_constants/side_margin = 30
@@ -88,23 +96,21 @@ theme_override_styles/tab_selected = SubResource("StyleBoxTexture_2c6fv")
 current_tab = 0
 tabs_rearrange_group = 0
 
-[node name="Graphics" type="TabBar" parent="SettingsTabContainer" unique_id=937972443]
+[node name="Graphics" parent="SettingsTabContainer" unique_id=590519214 instance=ExtResource("5_tc4lx")]
 layout_mode = 2
-theme_override_constants/h_separation = 4
-theme_override_fonts/font = ExtResource("4_ovxw3")
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 metadata/_tab_index = 0
 
-[node name="GraphicsSettings" parent="SettingsTabContainer/Graphics" unique_id=1082587673 instance=ExtResource("5_tc4lx")]
-layout_mode = 1
-offset_left = 42.011375
-offset_top = 38.341248
-offset_right = -31.187927
-offset_bottom = -14.644409
-scale = Vector2(0.9188551, 0.9188551)
-
-[node name="Sound" type="TabBar" parent="SettingsTabContainer" unique_id=426099189 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player")]
+[node name="Sound" type="MarginContainer" parent="SettingsTabContainer" unique_id=1624838640 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player")]
 visible = false
 layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 script = ExtResource("6_n7cf7")
 vol_min = -30.0
 vol_max = 2.0
@@ -117,11 +123,7 @@ slider_tick_stream_player = NodePath("../../SoundEffectManager/SliderTick")
 metadata/_tab_index = 1
 
 [node name="SliderContainer" type="VBoxContainer" parent="SettingsTabContainer/Sound" unique_id=1241287887]
-layout_mode = 0
-offset_left = 75.17822
-offset_top = 40.552505
-offset_right = 571.1782
-offset_bottom = 530.5524
+layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="MusicContainer" type="VBoxContainer" parent="SettingsTabContainer/Sound/SliderContainer" unique_id=1759492201]
@@ -159,22 +161,18 @@ layout_mode = 2
 theme = ExtResource("7_gt121")
 value = 100.0
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=878371569]
-layout_mode = 0
-offset_left = 1182.0
-offset_top = 152.0
-offset_right = 1862.0
-offset_bottom = 1023.0
-texture = ExtResource("8_xialn")
-
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1931970425]
 layout_mode = 0
-offset_left = 1710.0
+offset_left = 1709.0
 offset_top = 36.0
-offset_right = 1850.0
-offset_bottom = 180.0
+offset_right = 1841.0
+offset_bottom = 175.0
 shortcut = SubResource("Shortcut_uv6iu")
 texture_normal = ExtResource("9_13vpv")
+
+[node name="AnimatedButton" type="Node" parent="CloseButton" unique_id=1025273122]
+script = ExtResource("10_tc4lx")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="SoundEffectManager" type="Node3D" parent="." unique_id=312119658]
 process_mode = 2
@@ -187,7 +185,9 @@ volume_db = -8.0
 max_polyphony = 5
 bus = &"SFXUI"
 
+[connection signal="tab_changed" from="SettingsTabContainer" to="." method="_on_settings_tab_container_tab_changed"]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/MusicContainer/MusicSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Music"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]
 [connection signal="pressed" from="CloseButton" to="." method="hide"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
