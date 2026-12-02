@@ -202,7 +202,7 @@ func _physics_process(_delta: float) -> void:
 			# look at closest enemy to shoot
 			var enemies = get_tree().get_nodes_in_group("Enemy")
 			if enemies.size() > 0:
-				Utils.sort_array_by_distance(enemies, self )
+				Utils.sort_array_by_distance(enemies, self)
 				eumling_visuals.look_at(enemies[0].global_position)
 				eumling_visuals.rotation.x = 0
 		shoot()
@@ -228,7 +228,7 @@ func _input(_event: InputEvent) -> void:
 	pass
 
 func spawn_bullet():
-	spawner.spawn(self , eumling_visuals)
+	spawner.spawn(self, eumling_visuals)
 
 
 func activate_shield() -> void:
@@ -293,7 +293,7 @@ func die():
 	dead = true
 	anim_player.set("parameters/DeathOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	hurtbox.process_mode = Node.PROCESS_MODE_DISABLED
-	GlobalMusicManager.fade_out(4,0)
+	GlobalMusicManager.fade_out(4, 0)
 	await get_tree().create_timer(2).timeout
 	died.emit()
 
@@ -318,9 +318,9 @@ func _get_configuration_warnings() -> PackedStringArray:
 func shoot():
 	if not attack_cooldown.is_stopped(): return
 	anim_player.set("parameters/Shoot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	var cooldown = get_value(Enum.UPGRADE.ATTACK_COOLDOWN)
+	var cooldown = 1.0 / get_value(Enum.UPGRADE.ATTACKS_PER_SECOND)
 	attack_cooldown.start(cooldown)
-	attack_spawner.spawn(self , eumling_visuals)
+	attack_spawner.spawn(self, eumling_visuals)
 	%AttackVisual.on_cooldown = true
 	attacked.emit()
 
