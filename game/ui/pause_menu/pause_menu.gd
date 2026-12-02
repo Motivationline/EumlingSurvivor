@@ -18,6 +18,7 @@ func open():
 	visible = true
 	is_open = true
 	%ProgressDisplay.update_visuals()
+	%EumlingInfo.update_visuals()
 	get_tree().paused = true
 	
 func close():

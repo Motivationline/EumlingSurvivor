@@ -13,7 +13,6 @@ var stored_total: int
 var stored_remaining: int
 
 func update_visuals(total: int = stored_total, remaining: int = stored_remaining):
-	prints("update visuals", total, remaining)
 	stored_total = total
 	stored_remaining = remaining
 	if remaining <= 1:

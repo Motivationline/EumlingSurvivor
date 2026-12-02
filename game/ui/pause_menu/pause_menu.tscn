@@ -6,8 +6,10 @@
 [ext_resource type="Shader" uid="uid://hbik3r043k2r" path="res://assets/ui/pauseMenueBlurr.gdshader" id="2_ob8pm"]
 [ext_resource type="Texture2D" uid="uid://8bqwxkcdktcv" path="res://assets/ui/Buttons/HomeButton.png" id="3_utddp"]
 [ext_resource type="Texture2D" uid="uid://b4puyhx8d2gim" path="res://assets/ui/Buttons/PlayButton.png" id="5_edo3p"]
-[ext_resource type="Texture2D" uid="uid://bsh5cti8q2hqs" path="res://assets/ui/pauseMenu/PaperRectangleInfo.png" id="10_6rxva"]
+[ext_resource type="Script" uid="uid://cm85q2nrsl7qg" path="res://game/ui/pause_menu/pause_menu_eumling_info.gd" id="12_41g3d"]
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="12_sfmqp"]
+[ext_resource type="Texture2D" uid="uid://c07ob06tikvex" path="res://assets/ui/Eumlex/ButtonStickerSquareMask.png" id="17_sfmqp"]
+[ext_resource type="Texture2D" uid="uid://68x8xf3b1pio" path="res://assets/thumbnails/artistisch_kreativ/kreativ_base.PNG" id="18_8i6dt"]
 [ext_resource type="PackedScene" uid="uid://brdeman0utkgm" path="res://game/ui/battle_overlay/progress_display.tscn" id="20_bwtpp"]
 [ext_resource type="PackedScene" uid="uid://54ec674jmwbg" path="res://game/ui/pause_menu/settings.tscn" id="20_qd2kc"]
 [ext_resource type="Script" uid="uid://0ev8qorbgey0" path="res://game/ui/input_method_detector/input_method_detector.gd" id="21_bwtpp"]
@@ -23,7 +25,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_edo3p"]
 shader = ExtResource("2_ob8pm")
-shader_parameter/blur_amount = 3.00
+shader_parameter/blur_amount = 3.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_7phrv"]
 
@@ -32,26 +34,26 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("EumlingSticker1:position")
+tracks/0/path = NodePath("EumlingSticker1:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(361.15442, 143.64084)]
+"values": [0.06379168]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("EumlingSticker1:rotation")
+tracks/1/path = NodePath("EumlingSticker1:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.06379168]
+"values": [Vector2(361.15442, 143.64084)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -109,32 +111,32 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("EumlingSticker1:position")
-tracks/0/interp = 1
+tracks/0/path = NodePath("EumlingSticker1:rotation")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.2666667, 2.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(361.15442, 143.64084), Vector2(361.15427, 88.92049), Vector2(361.15442, 143.64084)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("EumlingSticker1:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.9, 1.6666666, 2.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.06379168, -0.037260063, 0.121413544, 0.06379168]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EumlingSticker1:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2666667, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(361.15442, 143.64084), Vector2(361.15427, 88.92049), Vector2(361.15442, 143.64084)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("EumlingSticker2:position")
-tracks/2/interp = 1
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.2333333, 2.4),
@@ -146,7 +148,7 @@ tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("EumlingSticker2:rotation")
-tracks/3/interp = 1
+tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.6333333, 2.4),
@@ -158,7 +160,7 @@ tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("EumlingSticker3:position")
-tracks/4/interp = 1
+tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 1.1333333, 2.4),
@@ -170,7 +172,7 @@ tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath("EumlingSticker3:rotation")
-tracks/5/interp = 1
+tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.6333333, 1.6, 2.4),
@@ -224,72 +226,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CanvasTexture_7phrv")
 
-[node name="BackdropBackpack" type="TextureRect" parent="Control" unique_id=860696233]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -928.0
-offset_top = -365.0
-offset_right = 250.0
-offset_bottom = 587.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.7309895, 0.7309895)
-texture = ExtResource("1_1rr57")
-
-[node name="EumlingSticker1" type="TextureButton" parent="Control/BackdropBackpack" unique_id=963138109]
-layout_mode = 0
-offset_left = 361.15442
-offset_top = 143.64084
-offset_right = 504.15445
-offset_bottom = 295.64984
-rotation = 0.06379168
-scale = Vector2(1.6496218, 1.6496218)
-texture_normal = ExtResource("2_062ls")
-
-[node name="EumlingSticker2" type="TextureButton" parent="Control/BackdropBackpack" unique_id=1925753235]
-layout_mode = 0
-offset_left = 715.46857
-offset_top = 288.6499
-offset_right = 858.46857
-offset_bottom = 440.64996
-rotation = 0.22211742
-scale = Vector2(1.6496216, 1.6496216)
-texture_normal = ExtResource("2_062ls")
-
-[node name="EumlingSticker3" type="TextureButton" parent="Control/BackdropBackpack" unique_id=2089497161]
-layout_mode = 0
-offset_left = 243.5055
-offset_top = 573.1957
-offset_right = 386.5055
-offset_bottom = 725.2021
-rotation = -0.20999965
-scale = Vector2(1.6496218, 1.6496218)
-texture_normal = ExtResource("2_062ls")
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=778095160]
-root_node = NodePath("../BackdropBackpack")
+root_node = NodePath("../EumlingInfo/BackdropBackpack")
 libraries/ = SubResource("AnimationLibrary_8i6dt")
 autoplay = &"animation_stickers"
 speed_scale = 0.488
-
-[node name="InfoEumling" type="TextureRect" parent="Control" unique_id=686867953]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 296.0
-offset_top = 134.0
-offset_right = 904.0
-offset_bottom = 432.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("10_6rxva")
 
 [node name="SoundEffectManager" type="Node3D" parent="Control" unique_id=939590480]
 process_mode = 2
@@ -337,40 +278,6 @@ texture_normal = ExtResource("5_edo3p")
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="right_arrow" type="TextureButton" parent="Control" unique_id=1292272712]
-layout_mode = 0
-offset_left = 1767.0
-offset_top = 490.0
-offset_right = 1838.0
-offset_bottom = 572.0
-texture_normal = ExtResource("25_kq7qj")
-
-[node name="AnimatedButton" type="Node" parent="Control/right_arrow" unique_id=1383075594]
-script = ExtResource("12_sfmqp")
-metadata/_custom_type_script = "uid://bvuab5udah8xt"
-
-[node name="left_arrow" type="TextureButton" parent="Control" unique_id=591294064]
-layout_mode = 0
-offset_left = 981.0
-offset_top = 490.0
-offset_right = 1052.0
-offset_bottom = 572.0
-texture_normal = ExtResource("25_kq7qj")
-flip_h = true
-
-[node name="AnimatedButton" type="Node" parent="Control/left_arrow" unique_id=1154368121]
-script = ExtResource("12_sfmqp")
-metadata/_custom_type_script = "uid://bvuab5udah8xt"
-
-[node name="ripped_out_page" parent="Control" unique_id=1028725752 instance=ExtResource("29_kq7qj")]
-visible = false
-layout_mode = 1
-offset_left = 451.00012
-offset_top = 19.0
-offset_right = 451.00012
-offset_bottom = 19.0
-scale = Vector2(0.8381038, 0.8381038)
-
 [node name="SettingsButton" type="TextureButton" parent="Control" unique_id=1715319797 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 296.0
@@ -382,6 +289,167 @@ texture_normal = ExtResource("31_3yawr")
 [node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="EumlingInfo" type="Control" parent="Control" unique_id=363656534 node_paths=PackedStringArray("unlocked_eumling_stickers")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("12_41g3d")
+unlocked_eumling_stickers = [NodePath("BackdropBackpack/EumlingSticker1"), NodePath("BackdropBackpack/EumlingSticker2"), NodePath("BackdropBackpack/EumlingSticker3")]
+
+[node name="right_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=1292272712]
+visible = false
+layout_mode = 0
+offset_left = 1767.0
+offset_top = 490.0
+offset_right = 1838.0
+offset_bottom = 572.0
+texture_normal = ExtResource("25_kq7qj")
+
+[node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/right_arrow" unique_id=1383075594]
+script = ExtResource("12_sfmqp")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="left_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=591294064]
+visible = false
+layout_mode = 0
+offset_left = 981.0
+offset_top = 490.0
+offset_right = 1052.0
+offset_bottom = 572.0
+texture_normal = ExtResource("25_kq7qj")
+flip_h = true
+
+[node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/left_arrow" unique_id=1154368121]
+script = ExtResource("12_sfmqp")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="ripped_out_page" parent="Control/EumlingInfo" unique_id=1028725752 instance=ExtResource("29_kq7qj")]
+layout_mode = 1
+offset_left = 1411.0001
+offset_top = 559.0
+offset_right = 1411.0001
+offset_bottom = 559.0
+scale = Vector2(0.8381038, 0.8381038)
+
+[node name="BackdropBackpack" type="TextureRect" parent="Control/EumlingInfo" unique_id=860696233]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = 175.0
+offset_right = 1210.0
+offset_bottom = 1127.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7309895, 0.7309895)
+texture = ExtResource("1_1rr57")
+
+[node name="EumlingSticker1" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=963138109]
+layout_mode = 0
+offset_left = 361.15442
+offset_top = 143.64084
+offset_right = 504.15445
+offset_bottom = 295.64908
+rotation = 0.06379168
+scale = Vector2(1.6496218, 1.6496218)
+texture_normal = ExtResource("2_062ls")
+
+[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1" unique_id=1222625717]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_sfmqp")
+
+[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1/Mask" unique_id=2091649393]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_8i6dt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EumlingSticker2" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=1925753235]
+layout_mode = 0
+offset_left = 715.46857
+offset_top = 288.6499
+offset_right = 858.46857
+offset_bottom = 440.64996
+rotation = 0.22211742
+scale = Vector2(1.6496216, 1.6496216)
+texture_normal = ExtResource("2_062ls")
+
+[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2" unique_id=940783171]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_sfmqp")
+
+[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2/Mask" unique_id=1339273512]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_8i6dt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EumlingSticker3" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=2089497161]
+layout_mode = 0
+offset_left = 243.5055
+offset_top = 573.1957
+offset_right = 386.5059
+offset_bottom = 725.2019
+rotation = -0.20999965
+scale = Vector2(1.6496218, 1.6496218)
+texture_normal = ExtResource("2_062ls")
+
+[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3" unique_id=502465777]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_sfmqp")
+
+[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3/Mask" unique_id=1687189592]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_8i6dt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Settings" parent="." unique_id=1695909775 instance=ExtResource("20_qd2kc")]
 visible = false
