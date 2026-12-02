@@ -37,7 +37,11 @@ func _to_string() -> String:
 	var display_value := value
 	if type == Enum.UPGRADE.ATTACK_COOLDOWN:
 		display_value = 1 - value
-	return text % [display_value * display_factor]
+
+	var stringified = text % [display_value * display_factor]
+	if stringified.contains(".0 ") or stringified.contains(".0%") :
+		stringified = stringified.remove_chars(".0")
+	return stringified
 
 # TODO: remove this? or sort first?
 static func apply_all(_value: float, all: Array[Upgrade]) -> float:
