@@ -318,7 +318,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 func shoot():
 	if not attack_cooldown.is_stopped(): return
 	anim_player.set("parameters/Shoot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	var cooldown = get_value(Enum.UPGRADE.ATTACK_COOLDOWN)
+	var cooldown = 1.0 / get_value(Enum.UPGRADE.ATTACKS_PER_SECOND)
+	print(get_value(Enum.UPGRADE.ATTACKS_PER_SECOND), " attacks/s, cooldown: ", cooldown, " seconds")
 	attack_cooldown.start(cooldown)
 	attack_spawner.spawn(self , eumling_visuals)
 	%AttackVisual.on_cooldown = true
