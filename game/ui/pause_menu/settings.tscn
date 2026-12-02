@@ -52,7 +52,7 @@ random_pitch = 1.2599211
 streams_count = 1
 stream_0/stream = ExtResource("14_brhd5")
 
-[node name="Settings" type="Control" unique_id=1695909775]
+[node name="Settings" type="Control" unique_id=1695909775 node_paths=PackedStringArray("full_background_blur", "gui_background_blur")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,8 +60,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ovxw3")
+full_background_blur = NodePath("FullBackgroundBlur")
+gui_background_blur = NodePath("GUIBackgroundBlur")
 
-[node name="BackgroundBlur" type="Panel" parent="." unique_id=817766911]
+[node name="FullBackgroundBlur" type="Panel" parent="." unique_id=817766911]
 visible = false
 material = SubResource("ShaderMaterial_n7cf7")
 layout_mode = 1
@@ -71,7 +73,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GraphicsBlur" type="Polygon2D" parent="." unique_id=288740515]
+[node name="GUIBackgroundBlur" type="Polygon2D" parent="." unique_id=288740515]
 material = SubResource("ShaderMaterial_n7cf7")
 polygon = PackedVector2Array(125, 71, 384, 68, 383, 145, 455, 145, 455, 68, 650, 70, 655, 144, 821, 147, 839, 165, 840, 1005, 819, 1020, 99, 1021, 84, 1001, 82, 170, 106, 146, 122, 144)
 
@@ -178,10 +180,7 @@ volume_db = -8.0
 max_polyphony = 5
 bus = &"SFXUI"
 
-[connection signal="hidden" from="SettingsTabContainer/Graphics" to="BackgroundBlur" method="show"]
-[connection signal="hidden" from="SettingsTabContainer/Graphics" to="GraphicsBlur" method="hide"]
-[connection signal="hidden" from="SettingsTabContainer/Sound" to="BackgroundBlur" method="hide"]
-[connection signal="hidden" from="SettingsTabContainer/Sound" to="GraphicsBlur" method="show"]
+[connection signal="tab_changed" from="SettingsTabContainer" to="." method="_on_settings_tab_container_tab_changed"]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/MusicContainer/MusicSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Music"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]
