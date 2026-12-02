@@ -17,6 +17,7 @@ func open():
 	sound_effect_manager.play_sound("Open")
 	visible = true
 	is_open = true
+	%ProgressDisplay.update_visuals()
 	get_tree().paused = true
 	
 func close():

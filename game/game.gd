@@ -91,6 +91,7 @@ func _load_level():
 
 	var stage_progress = Data.game_data.difficulty + 4
 	%BaseBattleOverlay.update_visuals(stage_progress, Data.game_data.levels_to_load.size())
+	$GameUI/PauseMenu/ProgressDisplay.update_visuals(stage_progress, Data.game_data.levels_to_load.size())
 
 	get_tree().paused = true
 	var level_info = Data.game_data.levels_to_load.pop_front()

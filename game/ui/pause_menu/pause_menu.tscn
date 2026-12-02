@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b4puyhx8d2gim" path="res://assets/ui/Buttons/PlayButton.png" id="5_edo3p"]
 [ext_resource type="Texture2D" uid="uid://bsh5cti8q2hqs" path="res://assets/ui/pauseMenu/PaperRectangleInfo.png" id="10_6rxva"]
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="12_sfmqp"]
+[ext_resource type="PackedScene" uid="uid://brdeman0utkgm" path="res://game/ui/battle_overlay/progress_display.tscn" id="20_bwtpp"]
 [ext_resource type="PackedScene" uid="uid://54ec674jmwbg" path="res://game/ui/pause_menu/settings.tscn" id="20_qd2kc"]
 [ext_resource type="Script" uid="uid://0ev8qorbgey0" path="res://game/ui/input_method_detector/input_method_detector.gd" id="21_bwtpp"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="21_huhjg"]
@@ -17,10 +18,6 @@
 [ext_resource type="AudioStream" uid="uid://dmw7tqg7s60xk" path="res://assets/sound/ui/pause/close.wav" id="24_7cjl0"]
 [ext_resource type="AudioStream" uid="uid://c4xw8a6a2lao0" path="res://assets/sound/ui/pause/slider_tick.wav" id="25_1cvb6"]
 [ext_resource type="Texture2D" uid="uid://crrugw36afvgj" path="res://assets/ui/Buttons/slider_button.png" id="25_kq7qj"]
-[ext_resource type="Texture2D" uid="uid://cst5abbpxgam8" path="res://assets/ui/gameOverlay/boss_healtbar_background_unified.png" id="26_3yawr"]
-[ext_resource type="Texture2D" uid="uid://b0gfqqd18wdd2" path="res://assets/ui/gameOverlay/ProgressJungleBackdrop.png" id="27_8k3x0"]
-[ext_resource type="Texture2D" uid="uid://c25hfu5gdb5mo" path="res://assets/ui/textfenster/quest_haken.png" id="28_ufw0k"]
-[ext_resource type="Texture2D" uid="uid://chlu42bsc22aa" path="res://assets/ui/gameOverlay/ProgressActive.png" id="29_2s60i"]
 [ext_resource type="PackedScene" uid="uid://ccro7upfieua2" path="res://game/ui/eumlex/ripped_out_page.tscn" id="29_kq7qj"]
 [ext_resource type="Texture2D" uid="uid://balp1dnlnfddm" path="res://assets/ui/Buttons/ButtonSettings.png" id="31_3yawr"]
 
@@ -374,84 +371,6 @@ offset_right = 451.00012
 offset_bottom = 19.0
 scale = Vector2(0.8381038, 0.8381038)
 
-[node name="ProgressDisplay" type="Control" parent="Control" unique_id=2061562221]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 935.0
-offset_bottom = 935.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="ProgressBarBackdrop" type="TextureRect" parent="Control/ProgressDisplay" unique_id=191907365]
-layout_mode = 0
-offset_left = 143.0
-offset_top = -43.0
-offset_right = 1770.0349
-offset_bottom = 150.0
-texture = ExtResource("26_3yawr")
-
-[node name="ProgressBackdrop" type="TextureRect" parent="Control/ProgressDisplay" unique_id=1720174270]
-visible = false
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -689.0
-offset_top = 33.0
-offset_right = 689.0
-offset_bottom = 104.0
-grow_horizontal = 2
-texture = ExtResource("27_8k3x0")
-
-[node name="StageMarker" type="HBoxContainer" parent="Control/ProgressDisplay" unique_id=811536136]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -665.0
-offset_top = 4.0
-offset_right = 658.0
-offset_bottom = 135.0
-grow_horizontal = 2
-alignment = 1
-
-[node name="SymbolStage2" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=900395615]
-z_index = 1
-layout_mode = 2
-size_flags_horizontal = 6
-texture = ExtResource("28_ufw0k")
-stretch_mode = 2
-
-[node name="SymbolStage3" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=2079134997]
-z_index = 1
-layout_mode = 2
-size_flags_horizontal = 6
-texture = ExtResource("28_ufw0k")
-stretch_mode = 2
-
-[node name="SymbolStage4" type="TextureRect" parent="Control/ProgressDisplay/StageMarker" unique_id=801148053]
-z_index = 1
-layout_mode = 2
-size_flags_horizontal = 6
-texture = ExtResource("28_ufw0k")
-stretch_mode = 2
-
-[node name="CurrentMarker" type="TextureRect" parent="Control/ProgressDisplay" unique_id=1336163906]
-unique_name_in_owner = true
-z_index = 1
-layout_mode = 0
-offset_left = -128.0
-offset_top = 1.0
-offset_bottom = 132.0
-size_flags_horizontal = 6
-texture = ExtResource("29_2s60i")
-stretch_mode = 2
-
 [node name="SettingsButton" type="TextureButton" parent="Control" unique_id=1715319797 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 296.0
@@ -473,6 +392,13 @@ layout_mode = 1
 script = ExtResource("21_bwtpp")
 button_icon_layer = ExtResource("22_41g3d")
 metadata/_custom_type_script = "uid://0ev8qorbgey0"
+
+[node name="ProgressDisplay" parent="." unique_id=1266569373 instance=ExtResource("20_bwtpp")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = 934.0
+offset_bottom = 934.0
+animate = false
 
 [connection signal="pressed" from="Control/HomeButton" to="." method="_on_home_button_pressed"]
 [connection signal="pressed" from="Control/PlayButton" to="." method="_on_resume_button_pressed"]
