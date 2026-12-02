@@ -22,74 +22,80 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tk1bf")
-stars = [NodePath("first_milestone_stars"), NodePath("second_milestone_stars"), NodePath("third_milestone_stars")]
-icons = [NodePath("first_milestone_icon"), NodePath("second_milestone_icon"), NodePath("third_milestone_icon")]
+stars = [NodePath("Announcer/first_milestone_stars"), NodePath("Announcer/second_milestone_stars"), NodePath("Announcer/third_milestone_stars")]
+icons = [NodePath("Announcer/first_milestone_icon"), NodePath("Announcer/second_milestone_icon"), NodePath("Announcer/third_milestone_icon")]
 
-[node name="background_glow" type="TextureRect" parent="." unique_id=447542799]
+[node name="Announcer" type="Control" parent="." unique_id=459927757]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="background_glow" type="TextureRect" parent="Announcer" unique_id=447542799]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("1_xudu0")
 
-[node name="fireworks" type="Node2D" parent="." unique_id=470280052]
+[node name="fireworks" type="Node2D" parent="Announcer" unique_id=470280052]
 visible = false
 
-[node name="firework_particles" parent="fireworks" unique_id=2134858972 instance=ExtResource("3_lit0h")]
+[node name="firework_particles" parent="Announcer/fireworks" unique_id=2134858972 instance=ExtResource("3_lit0h")]
 position = Vector2(588, 174)
 
-[node name="firework_particles2" parent="fireworks" unique_id=369735308 instance=ExtResource("3_lit0h")]
+[node name="firework_particles2" parent="Announcer/fireworks" unique_id=369735308 instance=ExtResource("3_lit0h")]
 position = Vector2(1505, 284)
 
-[node name="firework_particles3" parent="fireworks" unique_id=1424378926 instance=ExtResource("3_lit0h")]
+[node name="firework_particles3" parent="Announcer/fireworks" unique_id=1424378926 instance=ExtResource("3_lit0h")]
 position = Vector2(393, 797)
 
-[node name="Banner_side_left" type="TextureRect" parent="." unique_id=536918846]
+[node name="Banner_side_left" type="TextureRect" parent="Announcer" unique_id=536918846]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -387.0
-offset_top = 215.5
-offset_right = -305.0
-offset_bottom = 388.5
+offset_left = 553.0
+offset_top = 735.5
+offset_right = 635.0
+offset_bottom = 908.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_nm826")
 flip_h = true
 
-[node name="Banner_side_right" type="TextureRect" parent="." unique_id=779766755]
+[node name="Banner_side_right" type="TextureRect" parent="Announcer" unique_id=779766755]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 301.0
-offset_top = 214.5
-offset_right = 383.0
-offset_bottom = 387.5
+offset_left = 1241.0
+offset_top = 734.5
+offset_right = 1323.0
+offset_bottom = 907.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_nm826")
 
-[node name="banner_base" type="TextureRect" parent="." unique_id=1998517802]
+[node name="banner_base" type="TextureRect" parent="Announcer" unique_id=1998517802]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -340.0
-offset_top = 186.0
-offset_right = 340.0
-offset_bottom = 396.0
+offset_left = 600.0
+offset_top = 706.0
+offset_right = 1280.0
+offset_bottom = 916.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_ge3ns")
 
-[node name="MilestoneText" type="Label" parent="." unique_id=555346179]
+[node name="MilestoneText" type="Label" parent="Announcer" unique_id=555346179]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(613, 160)
 custom_maximum_size = Vector2(613, 160)
@@ -100,7 +106,7 @@ offset_right = 1265.0
 offset_bottom = 892.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 0
-theme_override_font_sizes/font_size = 55
+theme_override_font_sizes/font_size = 59
 text = "Du hast einen Milestone freigeschalten!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -109,7 +115,7 @@ script = ExtResource("6_aqe21")
 label_size = Vector2i(613, 160)
 metadata/_custom_type_script = "uid://ciiwsqka3sxfa"
 
-[node name="first_milestone_stars" type="TextureRect" parent="." unique_id=2102771154]
+[node name="first_milestone_stars" type="TextureRect" parent="Announcer" unique_id=2102771154]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -117,15 +123,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -455.5
-offset_right = 100.0
-offset_bottom = -266.5
+offset_left = 840.0
+offset_top = 64.5
+offset_right = 1040.0
+offset_bottom = 253.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_aakri")
 
-[node name="second_milestone_stars" type="TextureRect" parent="." unique_id=1132433009]
+[node name="second_milestone_stars" type="TextureRect" parent="Announcer" unique_id=1132433009]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -133,15 +139,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -207.0
-offset_top = -455.5
-offset_right = 207.0
-offset_bottom = -266.5
+offset_left = 733.0
+offset_top = 64.5
+offset_right = 1147.0
+offset_bottom = 253.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_tk1bf")
 
-[node name="third_milestone_stars" type="TextureRect" parent="." unique_id=44494241]
+[node name="third_milestone_stars" type="TextureRect" parent="Announcer" unique_id=44494241]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -149,15 +155,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -299.0
-offset_top = -464.0
-offset_right = 299.0
-offset_bottom = -210.0
+offset_left = 641.0
+offset_top = 56.0
+offset_right = 1239.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("7_aqe21")
 
-[node name="first_milestone_icon" type="TextureRect" parent="." unique_id=1629313919]
+[node name="first_milestone_icon" type="TextureRect" parent="Announcer" unique_id=1629313919]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -165,15 +171,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -281.5
-offset_top = -203.5
-offset_right = 269.5
-offset_bottom = 171.5
+offset_left = 658.5
+offset_top = 316.5
+offset_right = 1209.5
+offset_bottom = 691.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("8_ippke")
 
-[node name="second_milestone_icon" type="TextureRect" parent="." unique_id=740029487]
+[node name="second_milestone_icon" type="TextureRect" parent="Announcer" unique_id=740029487]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -181,15 +187,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -302.5
-offset_top = -203.5
-offset_right = 300.5
-offset_bottom = 171.5
+offset_left = 637.5
+offset_top = 316.5
+offset_right = 1240.5
+offset_bottom = 691.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("9_be4jg")
 
-[node name="third_milestone_icon" type="TextureRect" parent="." unique_id=555158193]
+[node name="third_milestone_icon" type="TextureRect" parent="Announcer" unique_id=555158193]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -197,10 +203,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -326.0
-offset_top = -203.0
-offset_right = 326.0
-offset_bottom = 172.0
+offset_left = 614.0
+offset_top = 317.0
+offset_right = 1266.0
+offset_bottom = 692.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_4hhxx")

@@ -34,6 +34,7 @@ func setup(type: Enum.EUMLING_TYPE, level: int):
 	accepts_input = true
 
 func show_upgrades():
+	%Announcer.hide()
 	%CardsOverlay.show()
 
 	Utils.remove_all_children(upgrade_container)
