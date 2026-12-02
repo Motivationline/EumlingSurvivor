@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c184t5kfx6mk8" path="res://game/ui/pop_up/milestone_upgrade.gd" id="1_tk1bf"]
 [ext_resource type="Texture2D" uid="uid://dj5fnsnkj3y2a" path="res://assets/ui/pop_up/win_strahlen.png" id="1_xudu0"]
+[ext_resource type="PackedScene" uid="uid://ctusio85h4br" path="res://game/ui/pop_up/yellow_backround_glow.tscn" id="2_ippke"]
 [ext_resource type="PackedScene" uid="uid://mdgxtmddpnfr" path="res://assets/ui/pop_up/firework_particles.tscn" id="3_lit0h"]
 [ext_resource type="Texture2D" uid="uid://ct0dwwb0l0w2p" path="res://assets/ui/UpgradeCards/Icons/BannerBaseLayoutBack.png" id="4_nm826"]
 [ext_resource type="Texture2D" uid="uid://bulje7ogknyk6" path="res://assets/ui/pop_up/one_star_milestone.png" id="5_aakri"]
-[ext_resource type="Texture2D" uid="uid://cls17fca8iawc" path="res://assets/ui/UpgradeCards/Icons/BannerBaseLayout.png" id="5_ge3ns"]
 [ext_resource type="Script" uid="uid://ciiwsqka3sxfa" path="res://game/ui/auto_size_labels/auto_size_label.gd" id="6_aqe21"]
+[ext_resource type="Texture2D" uid="uid://dbulvb5v50egi" path="res://assets/ui/Eumlex/BannerShort.png" id="6_ippke"]
 [ext_resource type="Texture2D" uid="uid://1h6h6pmshqrb" path="res://assets/ui/pop_up/two_star_milestone.png" id="6_tk1bf"]
 [ext_resource type="Texture2D" uid="uid://mgis70jpjoh7" path="res://assets/ui/pop_up/three_star_milestone.png" id="7_aqe21"]
 [ext_resource type="Texture2D" uid="uid://b72lv5rv46jxb" path="res://assets/ui/pop_up/first_milestone_eumling_icon_placeholder.png" id="8_ippke"]
@@ -25,6 +26,31 @@ script = ExtResource("1_tk1bf")
 stars = [NodePath("Announcer/first_milestone_stars"), NodePath("Announcer/second_milestone_stars"), NodePath("Announcer/third_milestone_stars")]
 icons = [NodePath("Announcer/first_milestone_icon"), NodePath("Announcer/second_milestone_icon"), NodePath("Announcer/third_milestone_icon")]
 
+[node name="yellow_backdrop" type="Control" parent="." unique_id=496311800]
+anchors_preset = 0
+offset_right = 1927.0
+offset_bottom = 1074.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="yellow_backdrop" unique_id=1703558988]
+modulate = Color(1, 1, 1, 0.44705883)
+z_index = -8
+layout_mode = 0
+offset_left = -2.0000002
+offset_top = 3.000001
+offset_right = 1032.4991
+offset_bottom = 580.7702
+scale = Vector2(1.8588707, 1.8588707)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="yellow_backdrop/SubViewportContainer" unique_id=745735806]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1034, 577)
+render_target_update_mode = 4
+
+[node name="YellowLight" parent="yellow_backdrop/SubViewportContainer/SubViewport" unique_id=1603250428 instance=ExtResource("2_ippke")]
+
 [node name="Announcer" type="Control" parent="." unique_id=459927757]
 unique_name_in_owner = true
 anchors_preset = 0
@@ -32,6 +58,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="background_glow" type="TextureRect" parent="Announcer" unique_id=447542799]
+visible = false
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -50,6 +77,7 @@ position = Vector2(1505, 284)
 position = Vector2(393, 797)
 
 [node name="Banner_side_left" type="TextureRect" parent="Announcer" unique_id=536918846]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -66,6 +94,7 @@ texture = ExtResource("4_nm826")
 flip_h = true
 
 [node name="Banner_side_right" type="TextureRect" parent="Announcer" unique_id=779766755]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -87,13 +116,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 600.0
-offset_top = 706.0
-offset_right = 1280.0
-offset_bottom = 916.0
+offset_left = 563.0
+offset_top = 696.0
+offset_right = 1327.1904
+offset_bottom = 932.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_ge3ns")
+texture = ExtResource("6_ippke")
 
 [node name="MilestoneText" type="Label" parent="Announcer" unique_id=555346179]
 unique_name_in_owner = true
@@ -214,6 +243,7 @@ texture = ExtResource("10_4hhxx")
 [node name="CardsOverlay" type="Control" parent="." unique_id=1969015124]
 unique_name_in_owner = true
 process_mode = 2
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
