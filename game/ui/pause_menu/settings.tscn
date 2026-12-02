@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://u1iy4y0s7n01" path="res://assets/ui/base_theme.tres" id="7_gt121"]
 [ext_resource type="Texture2D" uid="uid://c2gddpasfcois" path="res://assets/ui/Buttons/close_button.png" id="9_13vpv"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="10_n7cf7"]
+[ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="10_tc4lx"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="11_gt121"]
 [ext_resource type="AudioStream" uid="uid://c4xw8a6a2lao0" path="res://assets/sound/ui/pause/slider_tick.wav" id="14_brhd5"]
 
@@ -162,12 +163,16 @@ value = 100.0
 
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1931970425]
 layout_mode = 0
-offset_left = 1710.0
+offset_left = 1709.0
 offset_top = 36.0
-offset_right = 1850.0
-offset_bottom = 180.0
+offset_right = 1841.0
+offset_bottom = 175.0
 shortcut = SubResource("Shortcut_uv6iu")
 texture_normal = ExtResource("9_13vpv")
+
+[node name="AnimatedButton" type="Node" parent="CloseButton" unique_id=1025273122]
+script = ExtResource("10_tc4lx")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="SoundEffectManager" type="Node3D" parent="." unique_id=312119658]
 process_mode = 2

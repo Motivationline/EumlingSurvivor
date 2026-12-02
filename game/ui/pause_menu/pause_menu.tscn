@@ -26,7 +26,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_edo3p"]
 shader = ExtResource("2_ob8pm")
-shader_parameter/blur_amount = 4.00000019
+shader_parameter/blur_amount = 3.00
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_7phrv"]
 
@@ -320,7 +320,7 @@ layout_mode = 0
 offset_left = 78.0
 offset_top = 36.0
 offset_right = 210.0
-offset_bottom = 180.0
+offset_bottom = 175.0
 texture_normal = ExtResource("3_utddp")
 
 [node name="AnimatedButton" type="Node" parent="Control/HomeButton" unique_id=2057409802]
@@ -332,7 +332,7 @@ layout_mode = 0
 offset_left = 1709.0
 offset_top = 36.0
 offset_right = 1841.0
-offset_bottom = 180.0
+offset_bottom = 175.0
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
 
@@ -455,9 +455,9 @@ stretch_mode = 2
 [node name="SettingsButton" type="TextureButton" parent="Control" unique_id=1715319797 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 296.0
-offset_top = 37.0
+offset_top = 36.0
 offset_right = 428.0
-offset_bottom = 176.0
+offset_bottom = 175.0
 texture_normal = ExtResource("31_3yawr")
 
 [node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
@@ -477,6 +477,6 @@ metadata/_custom_type_script = "uid://0ev8qorbgey0"
 [connection signal="pressed" from="Control/HomeButton" to="." method="_on_home_button_pressed"]
 [connection signal="pressed" from="Control/PlayButton" to="." method="_on_resume_button_pressed"]
 [connection signal="visibility_changed" from="Control/PlayButton" to="Control/PlayButton" method="grab_focus"]
-[connection signal="pressed" from="Control/SettingsButton" to="Settings" method="show"]
 [connection signal="pressed" from="Control/SettingsButton" to="Control" method="hide"]
+[connection signal="pressed" from="Control/SettingsButton" to="Settings" method="show"]
 [connection signal="hidden" from="Settings" to="Control" method="show"]
