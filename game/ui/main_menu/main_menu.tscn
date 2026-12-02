@@ -1,8 +1,10 @@
 [gd_scene format=4 uid="uid://buu4nxn8bt4tt"]
 
 [ext_resource type="Script" uid="uid://g5x2uj6jmytl" path="res://game/ui/main_menu/main_menu.gd" id="1_2ww3u"]
+[ext_resource type="Script" uid="uid://b6ii8oyy2hxm8" path="res://post_process/ssao/ssao.gd" id="2_1mmqs"]
 [ext_resource type="Script" uid="uid://spl4xxjjutfc" path="res://global/settings/graphics_settings_component_depth_of_field.gd" id="2_3h2ta"]
 [ext_resource type="Script" uid="uid://ce3uevtwoe7te" path="res://global/settings/graphics_settings_component_global_illumination.gd" id="3_xx27y"]
+[ext_resource type="Script" uid="uid://pamwcg5vfvvr" path="res://post_process/depth_of_field/depth_of_field_experimental.gd" id="3_y8sgn"]
 [ext_resource type="FontFile" uid="uid://lxs3304evxr3" path="res://assets/ui/fonts/CherryBombOne-Regular.ttf" id="4_m1bca"]
 [ext_resource type="Texture2D" uid="uid://vllac75q0gut" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0001.png" id="4_voom8"]
 [ext_resource type="Texture2D" uid="uid://cj10n0djtfu2l" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0002.png" id="5_rnr3n"]
@@ -169,8 +171,39 @@
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_0bhyy"]
 dof_blur_far_distance = 54.35
 dof_blur_far_transition = 20.0
-dof_blur_near_enabled = true
 dof_blur_amount = 0.55
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_1mmqs"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = false
+effect_callback_type = 3
+access_resolved_color = false
+access_resolved_depth = false
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_1mmqs")
+ssao_radius = 1.2
+ssao_intensity = 16.0
+metadata/_custom_type_script = "uid://b6ii8oyy2hxm8"
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_y8sgn"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = false
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("3_y8sgn")
+far_distance = 8192.0
+far_transition = 0.001
+near_distance = 2.001
+near_transition = 0.501
+amount = 0.9
+metadata/_custom_type_script = "uid://pamwcg5vfvvr"
+
+[sub_resource type="Compositor" id="Compositor_4t7ge"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_1mmqs"), SubResource("CompositorEffect_y8sgn")])
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -907,6 +940,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 [node name="Camera3D" type="Camera3D" parent="Anchor" unique_id=207943792]
 transform = Transform3D(-0.98757887, 0, 0.15712413, 0, 1, 0, -0.15712413, 0, -0.98757887, -0.45651054, 0.55791473, -3.0422058)
 attributes = SubResource("CameraAttributesPractical_0bhyy")
+compositor = SubResource("Compositor_4t7ge")
 current = true
 fov = 35.0
 size = 2.3674734
