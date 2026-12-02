@@ -22,12 +22,41 @@ func appear() -> void:
 	tween.tween_property(self, ^"scale", Vector2.ONE, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
 	tween.tween_property(%ProgressBar, "value", progress_value, fillup_duration)
 	await tween.finished
-	#idle()
+	idle()
 
-#func idle() -> void:
+func idle() -> void:
+	var circlebackdrop_position = %circle_backdrop.position
+	var progressbar_position = %ProgressBar.position
+
+	# Circle
+	var icon_tween := create_tween().set_loops()
+	icon_tween.set_trans(Tween.TRANS_SINE)
+	icon_tween.set_ease(Tween.EASE_IN_OUT)
+
+	icon_tween.tween_property(%circle_backdrop, "position", circlebackdrop_position + Vector2(0, 8), 1.2)
+	icon_tween.tween_property(%circle_backdrop, "position", circlebackdrop_position, 1.2)
+
+	# Verzögerung
+	await get_tree().create_timer(0.6).timeout
+
+	# ProgressBar
+	var bar_tween := create_tween().set_loops()
+	bar_tween.set_trans(Tween.TRANS_SINE)
+	bar_tween.set_ease(Tween.EASE_IN_OUT)
+
+	bar_tween.tween_property(%ProgressBar, "position", progressbar_position + Vector2(0, 8), 1.2)
+	bar_tween.tween_property(%ProgressBar, "position", progressbar_position, 1.2)
+	
+	
+	
+	
+	
+	
 #	var original_position = position
 #	var tween := create_tween().set_loops()
+#	
 #	tween.set_trans(Tween.TRANS_SINE)
 #	tween.set_ease(Tween.EASE_IN_OUT)
+#	
 #	tween.tween_property(self, "position", original_position + Vector2(0, -8), 1.2)
 #	tween.tween_property(self, "position", original_position, 1.2)
