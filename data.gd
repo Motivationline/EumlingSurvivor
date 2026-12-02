@@ -150,7 +150,7 @@ func get_eumling_amount(type: Enum.EUMLING_TYPE, progress: Enum.EUMLING_UNLOCK_P
 
 #region RIASEC
 func add_riasec_progress(type: Enum.EUMLING_TYPE, level: int):
-	const riasec_values: Array[float] = [1, 10, 30]
+	const riasec_values: Array[float] = [1, 2, 4]
 	if not Enum.EUMLING_TYPE.values().has(type): return
 	var progress = game_data.riasec_progress.get(type, 0)
 	progress += riasec_values[level]
