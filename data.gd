@@ -88,6 +88,8 @@ func unlocked_eumling(type: Enum.EUMLING_TYPE):
 	active_eumlings_changed.emit(game_data.active_mini_eumlings)
 
 	var eumling = _unlock_eumling(type)
+	game_data.unlocked_mini_eumlings.append(eumling)
+	game_data.save()
 	eumling_unlocked.emit(eumling)
 
 func _unlock_eumling(type: Enum.EUMLING_TYPE) -> Eumling:
