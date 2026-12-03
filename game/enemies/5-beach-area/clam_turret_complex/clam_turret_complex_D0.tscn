@@ -121,7 +121,7 @@ script = ExtResource("9_o76ae")
 [sub_resource type="Resource" id="Resource_6uf4n"]
 script = ExtResource("8_myuco")
 attribute = "incoming_damage_multiplier"
-value = 0.4
+value = 0.3
 metadata/_custom_type_script = "uid://duef27t44qtoy"
 
 [sub_resource type="Resource" id="Resource_l6trl"]
@@ -211,7 +211,7 @@ hitbox = NodePath("hitboxBase")
 hurtbox = NodePath("Hurtbox")
 
 [node name="StateMachine" parent="." index="1" unique_id=2093753398 node_paths=PackedStringArray("initial_state")]
-initial_state = NodePath("Close/GameStartWait")
+initial_state = NodePath("Close/GameStartState")
 
 [node name="Open" type="Node" parent="StateMachine" index="0" unique_id=837134847]
 
@@ -271,18 +271,30 @@ metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
 [node name="Close" type="Node" parent="StateMachine" index="2" unique_id=1905264692]
 
-[node name="GameStartWait" type="Node" parent="StateMachine/Close" index="0" unique_id=785254469 node_paths=PackedStringArray("next_state")]
+[node name="GameStartState" type="Node" parent="StateMachine/Close" index="0" unique_id=1579175128 node_paths=PackedStringArray("states_to_execute", "states_that_need_to_finish", "next_state")]
+script = ExtResource("10_fd3e2")
+states_to_execute = [NodePath("../GameStartWait"), NodePath("TriggerEventState")]
+states_that_need_to_finish = [NodePath("../GameStartWait")]
+next_state = NodePath("../MultistateState")
+metadata/_custom_type_script = "uid://pxcyq4sjjhtw"
+
+[node name="TriggerEventState" type="Node" parent="StateMachine/Close/GameStartState" index="0" unique_id=111727275 node_paths=PackedStringArray("events", "next_state")]
+script = ExtResource("2_0ukvt")
+events = [NodePath("../../../../Eventlisteners/AdjustAttributesClosed")]
+next_state = NodePath("../../GameStartWait")
+metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
+
+[node name="GameStartWait" type="Node" parent="StateMachine/Close" index="1" unique_id=785254469 node_paths=PackedStringArray("next_state")]
 script = ExtResource("2_ma0s4")
 random = true
-min_wait_time = 1.0
-max_wait_time = 2.0
+min_wait_time = 0.5
 next_state = NodePath("../MultistateState")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "idle_closed"
 })
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
-[node name="TriggerEventStateClosed" type="Node" parent="StateMachine/Close" index="1" unique_id=1383870932 node_paths=PackedStringArray("events", "next_state")]
+[node name="TriggerEventStateClosed" type="Node" parent="StateMachine/Close" index="2" unique_id=1383870932 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("2_0ukvt")
 events = [NodePath("../../../Eventlisteners/AdjustAttributesClosed"), NodePath("../../../Eventlisteners/PlaySoundClose")]
 next_state = NodePath("../MultistateState")
@@ -291,7 +303,7 @@ animation_trigger = Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
 
-[node name="MultistateState" type="Node" parent="StateMachine/Close" index="2" unique_id=58216497 node_paths=PackedStringArray("states_to_execute", "states_that_need_to_finish", "next_state")]
+[node name="MultistateState" type="Node" parent="StateMachine/Close" index="3" unique_id=58216497 node_paths=PackedStringArray("states_to_execute", "states_that_need_to_finish", "next_state")]
 script = ExtResource("10_fd3e2")
 states_to_execute = [NodePath("../LookAtPlayerState"), NodePath("../WaitForTimeClosed")]
 states_that_need_to_finish = [NodePath("../WaitForTimeClosed")]
@@ -299,7 +311,7 @@ which_states_need_to_finish = "any"
 next_state = NodePath("../AboutToShoot")
 metadata/_custom_type_script = "uid://pxcyq4sjjhtw"
 
-[node name="LookAtPlayerState" type="Node" parent="StateMachine/Close" index="3" unique_id=596234552 node_paths=PackedStringArray("next_state")]
+[node name="LookAtPlayerState" type="Node" parent="StateMachine/Close" index="4" unique_id=596234552 node_paths=PackedStringArray("next_state")]
 script = ExtResource("3_0ukvt")
 infinite = true
 next_state = NodePath("../WaitForTimeClosed")
@@ -308,24 +320,24 @@ animation_trigger = Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://cxy0hm7s41xp3"
 
-[node name="WaitForTimeClosed" type="Node" parent="StateMachine/Close" index="4" unique_id=583543399 node_paths=PackedStringArray("next_state")]
+[node name="WaitForTimeClosed" type="Node" parent="StateMachine/Close" index="5" unique_id=583543399 node_paths=PackedStringArray("next_state")]
 script = ExtResource("2_ma0s4")
-wait_time = 4.0
+wait_time = 2.0
 random = true
-min_wait_time = 2.5
-max_wait_time = 3.5
+min_wait_time = 0.8
+max_wait_time = 1.5
 next_state = NodePath("../AboutToShoot")
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
-[node name="AboutToShoot" type="Node" parent="StateMachine/Close" index="5" unique_id=472508896 node_paths=PackedStringArray("next_state")]
+[node name="AboutToShoot" type="Node" parent="StateMachine/Close" index="6" unique_id=472508896 node_paths=PackedStringArray("next_state")]
 script = ExtResource("2_ma0s4")
-wait_time = 0.5
+wait_time = 0.3
 min_wait_time = 3.0
 max_wait_time = 4.0
 next_state = NodePath("../LookAtPlayerInterruptable")
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
-[node name="LookAtPlayerInterruptable" type="Node" parent="StateMachine/Close" index="6" unique_id=1665180319 node_paths=PackedStringArray("next_state", "interrupts")]
+[node name="LookAtPlayerInterruptable" type="Node" parent="StateMachine/Close" index="7" unique_id=1665180319 node_paths=PackedStringArray("next_state", "interrupts")]
 script = ExtResource("3_0ukvt")
 wait_time = 0.5
 next_state = NodePath("../../Open/TriggerEventStateOpened")
