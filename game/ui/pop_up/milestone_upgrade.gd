@@ -27,6 +27,7 @@ func setup(type: Enum.EUMLING_TYPE, level: int):
 	stars[level].show()
 	icons[level].show()
 	%CardsOverlay.hide()
+	%Announcer.show()
 	possible_upgrades = JsonData.player_special_upgrades.get(type).duplicate()
 
 
@@ -34,8 +35,6 @@ func setup(type: Enum.EUMLING_TYPE, level: int):
 	accepts_input = true
 
 func show_upgrades():
-	%Announcer.hide()
-	%CardsOverlay.show()
 
 	Utils.remove_all_children(upgrade_container)
 
@@ -47,6 +46,8 @@ func show_upgrades():
 		upgrade_container.add_child(upgrade_option)
 		upgrade_option.setup_multiple(possible_upgrades[i], i * delay_between_cards, -1 + i * 2)
 		upgrade_option.pressed.connect(_choose.bind(possible_upgrades[i]))
+	%Announcer.hide()
+	%CardsOverlay.show()
 
 func _choose(chosen_upgrades: Array):
 	upgrade_chosen.emit(chosen_upgrades)
