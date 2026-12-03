@@ -78,7 +78,7 @@ func _load_level():
 		if debug_run:
 			end_run()
 			return
-		if Data.game_data.difficulty >= 4:
+		if Data.game_data.run_completed:
 			$AreaChoiceOverlay/GameCompleteOverlay.show()
 			await get_tree().create_timer(3).timeout
 			$AreaChoiceOverlay/GameCompleteOverlay.hide()
@@ -149,6 +149,7 @@ func level_ended():
 	_load_level()
 
 func end_run():
+	get_tree().paused = true
 	await run_end_riasec()
 	Data.end_game()
 	debug_run = false
@@ -157,6 +158,7 @@ func end_run():
 func return_to_main_menu():
 	GlobalMusicManager.request_music(SongList.TRACK.MENU, MusicTransition.fade_and_start(3, 1))
 	Main.controller.load_scene(Main.controller.main_menu, false)
+	get_tree().paused = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_menu"):

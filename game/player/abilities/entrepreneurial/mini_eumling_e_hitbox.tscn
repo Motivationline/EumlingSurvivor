@@ -1,36 +1,9 @@
 [gd_scene format=3 uid="uid://bl1lv2uvjkdg1"]
 
 [ext_resource type="PackedScene" uid="uid://c4e8dv2l1561n" path="res://game/aoes/base_aoe.tscn" id="1_q1lvj"]
-[ext_resource type="Script" uid="uid://duef27t44qtoy" path="res://strategies/event/adjust_attributes/adjust_attributes_element.gd" id="2_25g07"]
-[ext_resource type="Script" uid="uid://bmyfqqx031w5a" path="res://game/shared/scaler/difficulty_scaler.gd" id="3_1a00r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00eh1"]
-size = Vector3(0.6, 0.5, 0.6)
-
-[sub_resource type="Resource" id="Resource_ej5me"]
-script = ExtResource("2_25g07")
-attribute = "damage"
-value = 100
-metadata/_custom_type_script = "uid://duef27t44qtoy"
-
-[sub_resource type="Resource" id="Resource_intye"]
-script = ExtResource("2_25g07")
-attribute = "damage"
-value = 240
-metadata/_custom_type_script = "uid://duef27t44qtoy"
-
-[sub_resource type="Resource" id="Resource_6sv4t"]
-script = ExtResource("2_25g07")
-attribute = "damage"
-value = 160
-metadata/_custom_type_script = "uid://duef27t44qtoy"
-
-[sub_resource type="Resource" id="Resource_btnkn"]
-script = ExtResource("3_1a00r")
-easy = Array[ExtResource("2_25g07")]([SubResource("Resource_ej5me")])
-medium = Array[ExtResource("2_25g07")]([SubResource("Resource_6sv4t")])
-hard = Array[ExtResource("2_25g07")]([SubResource("Resource_intye")])
-metadata/_custom_type_script = "uid://bmyfqqx031w5a"
+size = Vector3(0.44726563, 0.5, 0.45361328)
 
 [node name="AOE" unique_id=425814166 instance=ExtResource("1_q1lvj")]
 duration = 0.2
@@ -43,7 +16,6 @@ damage = 100.0
 individual_hit_limit = 1
 attached_to = 3
 can_hit = 7
-difficulty_scaler = SubResource("Resource_btnkn")
 
 [node name="CollisionShape3D" parent="Hitbox" index="0" unique_id=1346345033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)

@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://pv70hoylokg6" path="res://game/spawner/strategies/rotation/circle.gd" id="11_nfth0"]
 [ext_resource type="Script" uid="uid://cxy0hm7s41xp3" path="res://state_machine/enemy/look_at_player.gd" id="12_peu8o"]
 [ext_resource type="PackedScene" uid="uid://ch1dlns10o65j" path="res://game/enemies/5-beach-area/turtle_boss/turtle_boss_shell_hard.tscn" id="13_gv7x5"]
+[ext_resource type="Script" uid="uid://ct3ystpgiu6c3" path="res://game/spawner/spawner_linker.gd" id="13_r80mi"]
 [ext_resource type="Script" uid="uid://mycfudgv475a" path="res://state_machine/enemy/flee_from_player.gd" id="14_5dmij"]
 [ext_resource type="Script" uid="uid://dmskxets4soyo" path="res://state_machine/enemy/move_towards_entity.gd" id="15_rgo27"]
 [ext_resource type="PackedScene" uid="uid://ko8u3dvlq1cu" path="res://assets/characters/enemies/boss_turtle/boss_turtle_prefab.tscn" id="17_4ly7v"]
@@ -230,6 +231,10 @@ target_strategy = SubResource("Resource_geoho")
 rotation_strategy = SubResource("Resource_f7jcw")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
+[node name="SpawnerLinker" type="Node" parent="StateMachine/Normal/SpawnEntitiesState/EntitySpawner" index="0" unique_id=502052469]
+script = ExtResource("13_r80mi")
+metadata/_custom_type_script = "uid://ct3ystpgiu6c3"
+
 [node name="WaitForTimeXState" type="Node" parent="StateMachine/Normal" index="1" unique_id=2077457527 node_paths=PackedStringArray("next_state")]
 script = ExtResource("5_51uan")
 wait_time = 2.0
@@ -263,6 +268,10 @@ metadata/_custom_type_script = "uid://c1j50itv0hwo2"
 script = ExtResource("8_vf6tq")
 entity_to_spawn = ExtResource("13_gv7x5")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
+
+[node name="SpawnerLinker" type="Node" parent="StateMachine/LaunchShell/SpawnShell/EntitySpawner" index="0" unique_id=1369616832]
+script = ExtResource("13_r80mi")
+metadata/_custom_type_script = "uid://ct3ystpgiu6c3"
 
 [node name="TurtleNaked" type="Node" parent="StateMachine/LaunchShell" index="2" unique_id=361992033 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("2_0vbof")
@@ -320,7 +329,7 @@ entity_to_spawn = ExtResource("17_tkk3k")
 
 [node name="boss_turtle" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=1575923269 instance=ExtResource("17_4ly7v")]
 
-[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 1700794965) index="0" unique_id=36510235]
+[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 640774844) index="0" unique_id=1755177180]
 surface_material_override/0 = ExtResource("18_0vbof")
 
 [node name="Marker3D" type="Marker3D" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="1" unique_id=2140617436]

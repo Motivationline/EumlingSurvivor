@@ -61,7 +61,7 @@ metadata/_custom_type_script = "uid://bv0063su8u65x"
 
 [node name="WaitForEntityToBeAtDistanceState" type="Node" parent="StateMachine" unique_id=608521491 node_paths=PackedStringArray("next_state")]
 script = ExtResource("4_1e7wv")
-min_distance = 1.5
+min_distance = 2.0
 max_distance = 10.0
 group = "Player"
 next_state = NodePath("../FlockTowardsPlayerState")
@@ -86,9 +86,6 @@ metadata/_custom_type_script = "uid://bv0063su8u65x"
 [node name="WaitCharge" type="Node" parent="StateMachine/AttackEnemy" unique_id=1360179246 node_paths=PackedStringArray("next_state")]
 script = ExtResource("5_jcadt")
 wait_time = 2.0
-random = true
-min_wait_time = 1.0
-max_wait_time = 1.4
 next_state = NodePath("../SpawnEntitiesState")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "charge_start"

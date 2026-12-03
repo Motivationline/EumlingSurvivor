@@ -11,6 +11,8 @@ var difficulty: int:
 	get():
 		return active_mini_eumlings.size()
 var riasec_progress: Dictionary[Enum.EUMLING_TYPE, float]
+var last_stage: bool = false
+var run_completed: bool = false
 
 func _init() -> void:
 	reload()
@@ -77,6 +79,8 @@ func reset():
 	levels_to_load.clear()
 	riasec_progress.clear()
 	unlocked_mini_eumlings.clear()
+	last_stage = false
+	run_completed = false
 
 func get_riasec_progress_as_sorted_array() -> Array:
 	var riasec_progress_array: Array = []

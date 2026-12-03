@@ -38,6 +38,7 @@ const MINI_EUMLING_R = preload("uid://ecxm5futmmj4")
 
 var PORTALS: Dictionary[String, String] = {"Jungle" = "uid://css0jedfj0qmt", "Volcano" = "uid://c5d58pjp1p4bh", "Beach" = "uid://bk5prj6enj3k8"}
 
+const DIFFICULTY_TO_STOP_RUN = 3
 
 ## it's a boss level and the cage has been spawned
 signal cage_spawned
@@ -92,7 +93,7 @@ func _process(_delta: float) -> void:
 			boss_position = boss.global_position
 		var enemies = get_tree().get_nodes_in_group("Enemy")
 		if (enemies.size() <= 0):
-			if is_boss_level:
+			if is_boss_level and not Data.game_data.last_stage:
 				spawn_cage()
 				GlobalMusicManager.request_music(SongList.TRACK.NOTHING, MusicTransition.instant(), true, GlobalMusicManager.current_noise)
 				GlobalMusicManager.request_incidental(SongList.INCIDENTAL.BOSS_DEFEATED, GlobalMusicManager.BUS_ID.MUSIC, 2)
@@ -149,7 +150,11 @@ func clear_level():
 	state = LEVEL_STATE.CLEARED
 	level_cleared.emit()
 	if is_boss_level:
-		await unlock_mini_eumling()
+		if Data.game_data.last_stage:
+			Data.game_data.run_completed = true
+			await get_tree().create_timer(1).timeout
+		else:
+			await unlock_mini_eumling()
 	else:
 		await get_tree().create_timer(1).timeout
 
@@ -161,10 +166,10 @@ func clear_level():
 
 
 func spawn_portals_or_end():
-	if Data.game_data.difficulty < 4:
-		spawn_portals()
-	else:
+	if Data.game_data.run_completed:
 		end_level()
+	else:
+		spawn_portals()
 
 
 func spawn_portals():
@@ -176,7 +181,8 @@ func spawn_portals():
 		var area = areas[index]
 		var portal = load(PORTALS.get(area.name)).instantiate() as BossPortal
 		var pos = portal_positions[index]
-		portal.setup(area.type)
+		if Data.game_data.difficulty < DIFFICULTY_TO_STOP_RUN:
+			portal.setup(area.type)
 		add_child(portal)
 		portal.global_position = pos.global_position
 		portal.global_rotation = pos.global_rotation
@@ -193,7 +199,8 @@ func end_level():
 	prints("level ended", name)
 
 func unlock_mini_eumling():
-	caged_eumling.queue_free()
+	if caged_eumling:
+		caged_eumling.queue_free()
 	var eumling_type: Enum.EUMLING_TYPE
 	if AreaPicker.current_area:
 		eumling_type = AreaPicker.current_area.type
@@ -201,6 +208,8 @@ func unlock_mini_eumling():
 		eumling_type = Enum.EUMLING_TYPE.values().pick_random()
 	Data.add_riasec_progress(eumling_type, 2)
 	Data.unlocked_eumling(eumling_type)
+	if Data.game_data.difficulty >= DIFFICULTY_TO_STOP_RUN:
+		Data.game_data.last_stage = true
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
