@@ -9,8 +9,10 @@
 [ext_resource type="Script" uid="uid://c1j50itv0hwo2" path="res://state_machine/enemy/spawn_entities.gd" id="5_y2li0"]
 [ext_resource type="Script" uid="uid://1e84fd3xrrff" path="res://game/spawner/entity_spawner.gd" id="6_b6kjj"]
 [ext_resource type="PackedScene" uid="uid://cii4n42sv8t0e" path="res://game/hurtbox/hurtbox.tscn" id="6_nw2gf"]
+[ext_resource type="Script" uid="uid://duef27t44qtoy" path="res://strategies/event/adjust_attributes/adjust_attributes_element.gd" id="7_xo882"]
 [ext_resource type="PackedScene" uid="uid://drxpnv8uvkih2" path="res://game/player/abilities/realistic/mini_eumling_robot_aoe.tscn" id="7_y2li0"]
 [ext_resource type="Script" uid="uid://dgi4gidx4vpsn" path="res://state_machine/enemy/move_random_nav_mesh.gd" id="8_b6kjj"]
+[ext_resource type="Script" uid="uid://bmyfqqx031w5a" path="res://game/shared/scaler/difficulty_scaler.gd" id="8_bfuo2"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="12_r4cm2"]
 [ext_resource type="PackedScene" uid="uid://cpbr8uxxklmxm" path="res://game/sound/sfx/sound_presets/enemy_preset.tscn" id="13_jiwas"]
 [ext_resource type="AudioStream" uid="uid://c06ufaf6dd0qa" path="res://assets/characters/eumling/eumling_robot/sounds/repair_loop.wav" id="14_nsfx6"]
@@ -34,25 +36,50 @@
 [ext_resource type="AudioStream" uid="uid://n7j8e0qonhin" path="res://assets/characters/eumling/eumling_robot/sounds/step_9.wav" id="26_jru0j"]
 [ext_resource type="AudioStream" uid="uid://dyl6ci1jl5u1h" path="res://assets/characters/eumling/eumling_robot/sounds/step_10.wav" id="27_vtxel"]
 
+[sub_resource type="Resource" id="Resource_g28q7"]
+script = ExtResource("7_xo882")
+attribute = "damage"
+value = 81
+metadata/_custom_type_script = "uid://duef27t44qtoy"
+
+[sub_resource type="Resource" id="Resource_5t1r3"]
+script = ExtResource("7_xo882")
+attribute = "damage"
+value = 101
+metadata/_custom_type_script = "uid://duef27t44qtoy"
+
+[sub_resource type="Resource" id="Resource_n8wo2"]
+script = ExtResource("7_xo882")
+attribute = "damage"
+value = 91
+metadata/_custom_type_script = "uid://duef27t44qtoy"
+
+[sub_resource type="Resource" id="Resource_j3pel"]
+script = ExtResource("8_bfuo2")
+easy = Array[ExtResource("7_xo882")]([SubResource("Resource_g28q7")])
+medium = Array[ExtResource("7_xo882")]([SubResource("Resource_n8wo2")])
+hard = Array[ExtResource("7_xo882")]([SubResource("Resource_5t1r3")])
+metadata/_custom_type_script = "uid://bmyfqqx031w5a"
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_jmjnl"]
 height = 1.0
-radius = 1.0
+radius = 0.94970703
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_duxek"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_xo882"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6528b"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfuo2"]
 resource_local_to_scene = true
 transparency = 1
 depth_draw_mode = 2
 shading_mode = 0
-albedo_texture = SubResource("ViewportTexture_duxek")
+albedo_texture = SubResource("ViewportTexture_xo882")
 billboard_mode = 3
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_xo882"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_a5dwa"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u7e5b"]
@@ -84,8 +111,8 @@ stream_11/stream = ExtResource("19_4x3rj")
 
 [node name="MiniEumlingRobot" type="CharacterBody3D" unique_id=1814085372 node_paths=PackedStringArray("repair_area", "repaired_state", "broken_state", "level_completed_state", "status_visuals", "sound_player", "hurtbox", "node_with_animation_tree", "state_machine") groups=["Interactable"]]
 script = ExtResource("1_sjb5n")
-max_health = Array[float]([200.0, 400.0, 700.0])
-repair_per_second = Array[float]([50.0, 100.0, 180.0])
+max_health = Array[float]([600.0, 400.0, 700.0])
+repair_per_second = Array[float]([200.0, 140.0, 180.0])
 repair_area = NodePath("RepairArea")
 repaired_state = NodePath("StateMachine/Repaired/RepairAnimation")
 broken_state = NodePath("StateMachine/WaitToBeRepairedState")
@@ -95,6 +122,7 @@ sound_player = NodePath("SoundEffectManager")
 hurtbox = NodePath("Hurtbox")
 node_with_animation_tree = NodePath("Visuals")
 state_machine = NodePath("StateMachine")
+speed = 1.1
 
 [node name="StateMachine" type="Node" parent="." unique_id=550035960 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_ytxv7")
@@ -113,7 +141,6 @@ metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
 [node name="RepairAnimation" type="Node" parent="StateMachine/Repaired" unique_id=389994548 node_paths=PackedStringArray("next_state")]
 script = ExtResource("3_4wctg")
-wait_time = 2.0
 next_state = NodePath("../MoveTowardsEntityState")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "summon"
@@ -124,7 +151,6 @@ metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 script = ExtResource("4_u7e5b")
 wait_time = 0.0
 stop_distance = 1.0
-selection_strategy = "closest"
 entity_group = "Enemy"
 next_state = NodePath("../SpawnEntitiesState")
 animation_trigger = Dictionary[String, Variant]({
@@ -145,7 +171,8 @@ metadata/_custom_type_script = "uid://c1j50itv0hwo2"
 
 [node name="EntitySpawner" type="Node3D" parent="StateMachine/Repaired/SpawnEntitiesState" unique_id=154277291]
 script = ExtResource("6_b6kjj")
-damage = 40.0
+damage = 60.0
+difficulty_scaler = SubResource("Resource_j3pel")
 entity_to_spawn = ExtResource("7_y2li0")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
@@ -187,8 +214,8 @@ shape = SubResource("CylinderShape3D_jmjnl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Sprite3D" parent="StatusVisuals3D" index="0" unique_id=136601365]
-material_override = SubResource("StandardMaterial3D_6528b")
-texture = SubResource("ViewportTexture_xo882")
+material_override = SubResource("StandardMaterial3D_bfuo2")
+texture = SubResource("ViewportTexture_a5dwa")
 
 [node name="ReloadBar" parent="StatusVisuals3D/SubViewport" parent_id_path=PackedInt32Array(444245433, 1922379261) index="1" unique_id=570337419]
 visible = false

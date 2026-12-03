@@ -21,6 +21,8 @@ animation = &"repair"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_g06lv"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kxhmn"]
+
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pjdnt"]
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_xcngg"]
@@ -43,6 +45,7 @@ input_3/break_loop_at_end = false
 input_3/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ns0y1"]
+graph_offset = Vector2(-496.42212, -38.0442)
 nodes/output/position = Vector2(520, 140)
 nodes/Transition/node = SubResource("AnimationNodeTransition_xcngg")
 nodes/Transition/position = Vector2(40, 100)
@@ -60,7 +63,9 @@ nodes/TimeScale/position = Vector2(-500, -60)
 "nodes/Animation 5/position" = Vector2(-720, 340)
 nodes/OneShot/node = SubResource("AnimationNodeOneShot_g06lv")
 nodes/OneShot/position = Vector2(280, 260)
-node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"TimeScale", &"Transition", 1, &"Animation 2", &"Transition", 2, &"Animation 5", &"Transition", 3, &"Animation 3", &"TimeScale", 0, &"Animation", &"OneShot", 0, &"Transition", &"OneShot", 1, &"Animation 4"]
+"nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_kxhmn")
+"nodes/TimeScale 2/position" = Vector2(-490, 140)
+node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"TimeScale", &"Transition", 1, &"TimeScale 2", &"Transition", 2, &"Animation 5", &"Transition", 3, &"Animation 3", &"TimeScale", 0, &"Animation", &"OneShot", 0, &"Transition", &"OneShot", 1, &"Animation 4", &"TimeScale 2", 0, &"Animation 2"]
 
 [node name="eumling_robot" unique_id=1664501692 instance=ExtResource("1_g06lv")]
 script = ExtResource("2_kxhmn")
@@ -75,20 +80,9 @@ parameters/TimeScale/scale = 0.0
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
+"parameters/TimeScale 2/scale" = 2.0
 
-[node name="eumling_robot" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="0" unique_id=1608321798]
-skeleton = NodePath("..")
-
-[node name="Plane_001" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="1" unique_id=159195264]
-skeleton = NodePath("..")
-
-[node name="Plane_002" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="2" unique_id=1470794917]
-skeleton = NodePath("..")
-
-[node name="Plane_003" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="3" unique_id=1454342041]
-skeleton = NodePath("..")
-
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="4" unique_id=2016699446]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1344337158) index="4" unique_id=2016699446]
 transform = Transform3D(1, -2.2204457e-16, -6.617444e-23, -6.617445e-24, -3.5762784e-07, 0.9999999, -2.2204459e-16, -0.9999999, -3.5762784e-07, 4.6867235e-18, 0.307296, 0.04238986)
 bone_name = "DEF_DRIVER"
 bone_idx = 43
@@ -99,7 +93,7 @@ visible = false
 
 [node name="mini_realistisch_geschick" parent="Armature/Skeleton3D/BoneAttachment3D/DriverSeat" index="0" unique_id=1002739651 instance=ExtResource("2_21y6x")]
 
-[node name="Leaf01" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="5" unique_id=260360788]
+[node name="Leaf01" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1344337158) index="5" unique_id=260360788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13305664, 0, 0)
 setting_count = 1
 settings/0/root_bone_name = "DEF_LEAF01_1"
@@ -126,7 +120,7 @@ settings/0/joints/1/bone = 16
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 
-[node name="Leaf02" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="6" unique_id=84286812]
+[node name="Leaf02" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1344337158) index="6" unique_id=84286812]
 setting_count = 1
 settings/0/root_bone_name = "DEF_LEAF02_1"
 settings/0/root_bone = 17
@@ -152,7 +146,7 @@ settings/0/joints/1/bone = 18
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 
-[node name="Leaf03" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1707135771) index="7" unique_id=1166511493]
+[node name="Leaf03" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1344337158) index="7" unique_id=1166511493]
 setting_count = 1
 settings/0/root_bone_name = "DEF_LEAF03_1"
 settings/0/root_bone = 19
