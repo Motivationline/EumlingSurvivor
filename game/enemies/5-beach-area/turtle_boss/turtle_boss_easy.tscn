@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cxy0hm7s41xp3" path="res://state_machine/enemy/look_at_player.gd" id="12_sv3jh"]
 [ext_resource type="PackedScene" uid="uid://bokgqyu6w4pn6" path="res://game/enemies/5-beach-area/turtle_boss/turtle_boss_shell_easy.tscn" id="13_5oich"]
 [ext_resource type="Script" uid="uid://mycfudgv475a" path="res://state_machine/enemy/flee_from_player.gd" id="14_w1u1b"]
+[ext_resource type="Script" uid="uid://ct3ystpgiu6c3" path="res://game/spawner/spawner_linker.gd" id="15_1eb0d"]
 [ext_resource type="Script" uid="uid://dmskxets4soyo" path="res://state_machine/enemy/move_towards_entity.gd" id="15_n1xo5"]
 [ext_resource type="PackedScene" uid="uid://cljujjeeht807" path="res://game/enemies/5-beach-area/turtle_boss/baby_spawn_turtle_green.tscn" id="17_526wk"]
 [ext_resource type="PackedScene" uid="uid://ko8u3dvlq1cu" path="res://assets/characters/enemies/boss_turtle/boss_turtle_prefab.tscn" id="17_c0d6o"]
@@ -286,6 +287,10 @@ script = ExtResource("8_v5lqj")
 entity_to_spawn = ExtResource("13_5oich")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
+[node name="SpawnerLinker" type="Node" parent="StateMachine/LaunchShell/SpawnShell/EntitySpawner" index="0" unique_id=1690852364]
+script = ExtResource("15_1eb0d")
+metadata/_custom_type_script = "uid://ct3ystpgiu6c3"
+
 [node name="TurtleNaked" type="Node" parent="StateMachine/LaunchShell" index="2" unique_id=361992033 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("2_2mmhs")
 events = [NodePath("AdjustAttributesEventStrategy")]
@@ -344,7 +349,7 @@ entity_to_spawn = ExtResource("17_526wk")
 
 [node name="boss_turtle" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=1575923269 instance=ExtResource("17_c0d6o")]
 
-[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 1700794965) index="0" unique_id=36510235]
+[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 640774844) index="0" unique_id=1755177180]
 mesh = SubResource("ArrayMesh_6famx")
 
 [node name="Marker3D" type="Marker3D" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="1" unique_id=2140617436]
