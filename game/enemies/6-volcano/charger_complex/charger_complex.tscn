@@ -266,20 +266,26 @@ next_state = NodePath("../../SetupRun")
 
 [node name="SetupRun" type="Node" parent="StateMachine/Run" index="1" unique_id=979955769 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("3_1nf4a")
-events = [NodePath("../../../Eventlisteners/FastEvent"), NodePath("../../../Eventlisteners/PlaySoundDash")]
+events = [NodePath("../../../Eventlisteners/FastEvent")]
 next_state = NodePath("../WaitForAnimation")
 metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
 
 [node name="WaitForAnimation" type="Node" parent="StateMachine/Run" index="2" unique_id=1821595811 node_paths=PackedStringArray("next_state")]
 script = ExtResource("7_mly75")
 wait_time = 1.5
-next_state = NodePath("../RunForward")
+next_state = NodePath("../PlaySoundDash")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "discover"
 })
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
-[node name="RunForward" type="Node" parent="StateMachine/Run" index="3" unique_id=691377598 node_paths=PackedStringArray("next_state")]
+[node name="PlaySoundDash" type="Node" parent="StateMachine/Run" index="3" unique_id=110374606 node_paths=PackedStringArray("events", "next_state")]
+script = ExtResource("3_1nf4a")
+events = [NodePath("../../../Eventlisteners/PlaySoundDash")]
+next_state = NodePath("../RunForward")
+metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
+
+[node name="RunForward" type="Node" parent="StateMachine/Run" index="4" unique_id=691377598 node_paths=PackedStringArray("next_state")]
 script = ExtResource("7_gckgk")
 next_state = NodePath("../EndRun")
 animation_trigger = Dictionary[String, Variant]({
@@ -287,7 +293,7 @@ animation_trigger = Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://cjkeo3brnvde2"
 
-[node name="EndRun" type="Node" parent="StateMachine/Run" index="4" unique_id=535291080 node_paths=PackedStringArray("events", "next_state")]
+[node name="EndRun" type="Node" parent="StateMachine/Run" index="5" unique_id=535291080 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("3_1nf4a")
 events = [NodePath("../../../Eventlisteners/SlowEvent"), NodePath("../../../Eventlisteners/StopSoundDash")]
 next_state = NodePath("../../MoveNormally/MoveHorizontalVerticalState")
@@ -374,7 +380,7 @@ stream = SubResource("AudioStreamRandomizer_kpvxy")
 
 [node name="Run" parent="SoundEffectManager" parent_id_path=PackedInt32Array(212820490) index="5" unique_id=1903050638 instance=ExtResource("12_46o4k")]
 stream = SubResource("AudioStreamRandomizer_bm6wf")
-volume_db = 21.88
+volume_db = -4.0
 
 [node name="DashLoop" parent="SoundEffectManager" parent_id_path=PackedInt32Array(212820490) index="6" unique_id=195469090 instance=ExtResource("12_46o4k")]
 stream = ExtResource("25_8hflu")
