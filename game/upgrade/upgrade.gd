@@ -41,7 +41,7 @@ func _to_string() -> String:
 
 	var stringified = text % [display_value * display_factor]
 	if stringified.contains(".0 ") or stringified.contains(".0%") :
-		stringified = stringified.remove_chars(".0")
+		stringified = stringified.replace(".0", "")
 	return stringified
 
 # TODO: remove this? or sort first?
