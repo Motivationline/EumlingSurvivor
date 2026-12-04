@@ -21,6 +21,7 @@ func _init(
 	value = _value
 	text = _text
 	display_factor = _display_factor
+	if display_factor == 0: _display_factor = 1
 	milestone = _milestone
 
 func apply(_value: float) -> float:
