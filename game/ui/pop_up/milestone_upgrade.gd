@@ -6,6 +6,7 @@ var accepts_input: bool = false
 @export var stars: Array[Control]
 @export var icons: Array[Control]
 @export var delay_between_cards: float = 0.2
+@export var minimum_display_time_upgrades: float = 0.5
 @onready var upgrade_container: HBoxContainer = %UpgradeContainer
 const UPGRADE_OPTION = preload("uid://b8nr8s04nxds6")
 var possible_upgrades: Array
@@ -32,7 +33,7 @@ func setup(type: Enum.EUMLING_TYPE, level: int):
 	possible_upgrades = JsonData.player_special_upgrades.get(type).duplicate()
 
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(minimum_display_time_upgrades).timeout
 	accepts_input = true
 
 func show_upgrades():
