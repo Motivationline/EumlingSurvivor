@@ -69,6 +69,7 @@ func _setup_player():
 		upgrade.milestone = true # we're doing this so it doesn't count as an upgrade. I know it's stupid and hacky, but there is no time for a proper solution atm.
 		for i in amount:
 			player.add_upgrade(upgrade)
+	player.health = INF # this makes it so all the health upgrades are properly represented, because otherwise it'd wait for the next heal / dmg to trigger
 
 func _load_level():
 	if player.dead:
