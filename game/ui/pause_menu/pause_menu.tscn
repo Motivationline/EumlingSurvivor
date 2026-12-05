@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b4puyhx8d2gim" path="res://assets/ui/Buttons/PlayButton.png" id="5_edo3p"]
 [ext_resource type="Script" uid="uid://cm85q2nrsl7qg" path="res://game/ui/pause_menu/pause_menu_eumling_info.gd" id="12_41g3d"]
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="12_sfmqp"]
+[ext_resource type="Texture2D" uid="uid://bxnhlpgjpy1h3" path="res://assets/ui/Eumlex/eumlex_auswahl.png" id="17_bwtpp"]
 [ext_resource type="Texture2D" uid="uid://c07ob06tikvex" path="res://assets/ui/Eumlex/ButtonStickerSquareMask.png" id="17_sfmqp"]
 [ext_resource type="Texture2D" uid="uid://68x8xf3b1pio" path="res://assets/thumbnails/artistisch_kreativ/kreativ_base.PNG" id="18_8i6dt"]
 [ext_resource type="PackedScene" uid="uid://brdeman0utkgm" path="res://game/ui/battle_overlay/progress_display.tscn" id="20_bwtpp"]
@@ -257,8 +258,10 @@ offset_left = 78.0
 offset_top = 36.0
 offset_right = 210.0
 offset_bottom = 175.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../SettingsButton")
-focus_neighbor_bottom = NodePath("../BackdropBackpack/EumlingSticker2")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("3_utddp")
 
 [node name="AnimatedButton" type="Node" parent="Control/HomeButton" unique_id=2057409802]
@@ -275,7 +278,7 @@ offset_bottom = 175.0
 focus_neighbor_left = NodePath("../SettingsButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../right_arrow")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker2")
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
 
@@ -290,7 +293,9 @@ offset_top = 36.0
 offset_right = 428.0
 offset_bottom = 175.0
 focus_neighbor_left = NodePath("../HomeButton")
+focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("31_3yawr")
 
 [node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
@@ -304,7 +309,7 @@ anchors_preset = 0
 script = ExtResource("12_41g3d")
 unlocked_eumling_stickers = [NodePath("BackdropBackpack/EumlingSticker1"), NodePath("BackdropBackpack/EumlingSticker2"), NodePath("BackdropBackpack/EumlingSticker3")]
 
-[node name="right_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=1292272712 groups=["InputMethodSensitive"]]
+[node name="right_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=1292272712]
 visible = false
 layout_mode = 0
 offset_left = 1767.0
@@ -312,14 +317,16 @@ offset_top = 490.0
 offset_right = 1838.0
 offset_bottom = 572.0
 focus_neighbor_left = NodePath("../left_arrow")
-focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_top = NodePath("../../PlayButton")
+focus_neighbor_right = NodePath("../left_arrow")
+focus_neighbor_bottom = NodePath("../left_arrow")
 texture_normal = ExtResource("25_kq7qj")
 
 [node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/right_arrow" unique_id=1383075594]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="left_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=591294064 groups=["InputMethodSensitive"]]
+[node name="left_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=591294064]
 visible = false
 layout_mode = 0
 offset_left = 981.0
@@ -327,8 +334,9 @@ offset_top = 490.0
 offset_right = 1052.0
 offset_bottom = 572.0
 focus_neighbor_left = NodePath("../BackdropBackpack/EumlingSticker1")
-focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_top = NodePath("../../PlayButton")
 focus_neighbor_right = NodePath("../right_arrow")
+focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("25_kq7qj")
 flip_h = true
 
@@ -368,11 +376,12 @@ offset_right = 504.15445
 offset_bottom = 295.64908
 rotation = 0.06379168
 scale = Vector2(1.6496218, 1.6496218)
-focus_neighbor_left = NodePath("../../SettingsButton")
-focus_neighbor_top = NodePath("../../SettingsButton")
+focus_neighbor_left = NodePath("../../../SettingsButton")
+focus_neighbor_top = NodePath("../../../SettingsButton")
 focus_neighbor_right = NodePath("../EumlingSticker2")
 focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1" unique_id=1222625717]
 clip_children = 1
@@ -409,9 +418,10 @@ rotation = 0.22211742
 scale = Vector2(1.6496216, 1.6496216)
 focus_neighbor_left = NodePath("../EumlingSticker1")
 focus_neighbor_top = NodePath("../EumlingSticker1")
-focus_neighbor_right = NodePath("../../left_arrow")
+focus_neighbor_right = NodePath("../../../PlayButton")
 focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2" unique_id=940783171]
 clip_children = 1
@@ -450,6 +460,7 @@ focus_neighbor_top = NodePath("../EumlingSticker1")
 focus_neighbor_right = NodePath("../EumlingSticker2")
 focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3" unique_id=502465777]
 clip_children = 1

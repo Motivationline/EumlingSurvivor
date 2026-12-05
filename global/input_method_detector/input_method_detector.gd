@@ -41,6 +41,7 @@ func refresh_sensitive_nodes() -> void:
 
 func switch_input_method(_new_method: INPUT_METHOD) -> void:
 	current_input_method = _new_method
+	refresh_sensitive_nodes()
 	match _new_method:
 		INPUT_METHOD.MOBILE:
 			deactivate_button_icons()
@@ -68,8 +69,9 @@ func activate_button_icons() -> void:
 func deactivate_button_icons() -> void:
 	sensitive_nodes = get_tree().get_nodes_in_group("InputMethodSensitive")
 	for node in sensitive_nodes:
-		if node is TextureButton:
-			node.texture_focused = null
+		if node:
+			if node is TextureButton:
+				node.texture_focused = null
 
 
 func crop_button_texture(_reference: Texture2D) -> Texture2D:

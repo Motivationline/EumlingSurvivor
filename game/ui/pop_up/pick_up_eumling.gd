@@ -31,3 +31,6 @@ func completed():
 	get_tree().paused = false
 	done.emit()
 	queue_free()
+
+func free():
+	InputMethodDetector.refresh_sensitive_nodes()
