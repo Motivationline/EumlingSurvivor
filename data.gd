@@ -6,9 +6,9 @@ var is_on_mobile: bool = false
 ## What upgrade bonuses does the player get for each collected mini eumling
 var eumling_boni: Dictionary[Enum.EUMLING_TYPE, Upgrade] = {
 	Enum.EUMLING_TYPE.ARTISTIC: Upgrade.new(Enum.UPGRADE.MOVEMENT_SPEED, Enum.UPGRADE_METHOD.ABSOLUTE, 0.03, "%+.1f Geschwindigkeit", 10),
-	Enum.EUMLING_TYPE.CONVENTIONAL: Upgrade.new(Enum.UPGRADE.ATTACK_COOLDOWN, Enum.UPGRADE_METHOD.MULTIPLIER, 0.99, "%+d Angriffstempo", 10),
+	Enum.EUMLING_TYPE.CONVENTIONAL: Upgrade.new(Enum.UPGRADE.ATTACK_COOLDOWN, Enum.UPGRADE_METHOD.MULTIPLIER, 0.99, "%+.1f Angriffstempo", 10),
 	Enum.EUMLING_TYPE.ENTERPRISING: Upgrade.new(Enum.UPGRADE.RANGE, Enum.UPGRADE_METHOD.ABSOLUTE, 0.03, "%+.1f Reichweite", 10),
-	Enum.EUMLING_TYPE.INVESTIGATIVE: Upgrade.new(Enum.UPGRADE.CRIT_CHANCE, Enum.UPGRADE_METHOD.ABSOLUTE, 0.01, "%+d%% Kritische Trefferchance", 100),
+	Enum.EUMLING_TYPE.INVESTIGATIVE: Upgrade.new(Enum.UPGRADE.CRIT_CHANCE, Enum.UPGRADE_METHOD.ABSOLUTE, 0.01, "%+.1f%% Kritische Trefferchance", 100),
 	Enum.EUMLING_TYPE.REALISTIC: Upgrade.new(Enum.UPGRADE.DAMAGE, Enum.UPGRADE_METHOD.ABSOLUTE, 2, "%+d Schaden"),
 	Enum.EUMLING_TYPE.SOCIAL: Upgrade.new(Enum.UPGRADE.HEALTH, Enum.UPGRADE_METHOD.ABSOLUTE, 5, "%+d Leben"),
 }
@@ -88,6 +88,8 @@ func unlocked_eumling(type: Enum.EUMLING_TYPE):
 	active_eumlings_changed.emit(game_data.active_mini_eumlings)
 
 	var eumling = _unlock_eumling(type)
+	game_data.unlocked_mini_eumlings.append(eumling)
+	game_data.save()
 	eumling_unlocked.emit(eumling)
 
 func _unlock_eumling(type: Enum.EUMLING_TYPE) -> Eumling:
@@ -150,7 +152,7 @@ func get_eumling_amount(type: Enum.EUMLING_TYPE, progress: Enum.EUMLING_UNLOCK_P
 
 #region RIASEC
 func add_riasec_progress(type: Enum.EUMLING_TYPE, level: int):
-	const riasec_values: Array[float] = [1, 10, 30]
+	const riasec_values: Array[float] = [1, 2, 4]
 	if not Enum.EUMLING_TYPE.values().has(type): return
 	var progress = game_data.riasec_progress.get(type, 0)
 	progress += riasec_values[level]

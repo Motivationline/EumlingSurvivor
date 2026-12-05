@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://h0rgp04p765l" path="res://game/aoes/tortoise_complex_aoe/volcano_tortoise_complex/volcano_tortoise_complex_aoe_D1.tscn" id="8_6avld"]
 [ext_resource type="PackedScene" uid="uid://cmvibss2u7woe" path="res://game/hitbox/hitbox.tscn" id="8_s0pvf"]
 [ext_resource type="PackedScene" uid="uid://cii4n42sv8t0e" path="res://game/hurtbox/hurtbox.tscn" id="9_o6qy1"]
+[ext_resource type="Script" uid="uid://bgmrgul0qr2n1" path="res://state_machine/enemy/trigger_event.gd" id="10_2sdw7"]
+[ext_resource type="Script" uid="uid://dc33apjfi7s6v" path="res://strategies/event/enemy/play_sound.gd" id="13_0q7ou"]
 [ext_resource type="Script" uid="uid://dp24h8qvxnoq7" path="res://strategies/event/enemy/play_animation.gd" id="13_3btfv"]
 [ext_resource type="Script" uid="uid://dpcp1l71hgqcc" path="res://game/spawner/strategies/rotation/random_rotation.gd" id="16_0q3fv"]
 [ext_resource type="PackedScene" uid="uid://ck6rqcinpytv1" path="res://game/shared/target_indicators/circular_mesh_textureless/circular_target_indicator.tscn" id="17_a3mrn"]
@@ -354,13 +356,19 @@ wait_time = 0.0
 stop_distance = 1.5
 max_follow_time = 3.0
 speed_override_active = true
-next_state = NodePath("../Charging")
+next_state = NodePath("../PlaySoundCharge")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "walk"
 })
 metadata/_custom_type_script = "uid://dmskxets4soyo"
 
-[node name="Charging" type="Node" parent="StateMachine/Chase_and_Attack" index="1" unique_id=572823494 node_paths=PackedStringArray("next_state")]
+[node name="PlaySoundCharge" type="Node" parent="StateMachine/Chase_and_Attack" index="1" unique_id=1962892423 node_paths=PackedStringArray("events", "next_state")]
+script = ExtResource("10_2sdw7")
+events = [NodePath("../../../Eventlisteners/PlaySoundStompCharge")]
+next_state = NodePath("../Charging")
+metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
+
+[node name="Charging" type="Node" parent="StateMachine/Chase_and_Attack" index="2" unique_id=572823494 node_paths=PackedStringArray("next_state")]
 script = ExtResource("3_3btfv")
 wait_time = 1.5
 next_state = NodePath("../SpawnInnerRing")
@@ -369,7 +377,7 @@ animation_trigger = Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
-[node name="SpawnInnerRing" type="Node" parent="StateMachine/Chase_and_Attack" index="2" unique_id=1622876265 node_paths=PackedStringArray("next_state")]
+[node name="SpawnInnerRing" type="Node" parent="StateMachine/Chase_and_Attack" index="3" unique_id=1622876265 node_paths=PackedStringArray("next_state")]
 script = ExtResource("6_v31ca")
 end_delay = 0.4
 next_state = NodePath("../../DecideDistanceState")
@@ -380,7 +388,13 @@ script = ExtResource("3_xa3cl")
 entity_to_spawn = ExtResource("8_6avld")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
-[node name="SpawnEntitiesEventStrategy" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="2" unique_id=1719796949]
+[node name="PlaySoundStompCharge" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="0" unique_id=117930393 node_paths=PackedStringArray("sound_manager")]
+script = ExtResource("13_0q7ou")
+sound_manager = NodePath("../../SoundEffectManager")
+sound_to_play = Array[String](["StompCharge"])
+metadata/_custom_type_script = "uid://dc33apjfi7s6v"
+
+[node name="SpawnEntitiesEventStrategy" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="3" unique_id=1719796949]
 script = ExtResource("2_bqo06")
 metadata/_custom_type_script = "uid://cpx1eq3gu268a"
 
@@ -393,7 +407,7 @@ target_strategy = SubResource("Resource_gnf5i")
 rotation_strategy = SubResource("Resource_4s4l1")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
-[node name="PlayAnimationEventStrategy" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="3" unique_id=1566656076]
+[node name="PlayAnimationEventStrategy" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="4" unique_id=1566656076]
 script = ExtResource("13_3btfv")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/hurt/request": 1

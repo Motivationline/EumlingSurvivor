@@ -24,6 +24,7 @@ func _restart_tween() -> Tween:
 	if _tween and _tween.is_valid():
 		_tween.kill()
 	_tween = create_tween()
+	_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	return _tween
 
 func _on_anim_button_mouse_entered() -> void:
@@ -40,6 +41,3 @@ func _on_anim_button_button_down() -> void:
 	var tween: Tween = _restart_tween()
 	tween.tween_property(parent, ^"offset_transform_scale", SQUASH_SCALE, SQUASH_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(parent, ^"offset_transform_scale", HOVER_SCALE, HOVER_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) 
-	
-	
-	

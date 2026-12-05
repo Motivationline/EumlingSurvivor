@@ -69,6 +69,7 @@ func _setup_player():
 		upgrade.milestone = true # we're doing this so it doesn't count as an upgrade. I know it's stupid and hacky, but there is no time for a proper solution atm.
 		for i in amount:
 			player.add_upgrade(upgrade)
+	player.health = INF # this makes it so all the health upgrades are properly represented, because otherwise it'd wait for the next heal / dmg to trigger
 
 func _load_level():
 	if player.dead:
@@ -78,7 +79,7 @@ func _load_level():
 		if debug_run:
 			end_run()
 			return
-		if Data.game_data.difficulty >= 4:
+		if Data.game_data.run_completed:
 			$AreaChoiceOverlay/GameCompleteOverlay.show()
 			await get_tree().create_timer(3).timeout
 			$AreaChoiceOverlay/GameCompleteOverlay.hide()
@@ -91,6 +92,7 @@ func _load_level():
 
 	var stage_progress = Data.game_data.difficulty + 4
 	%BaseBattleOverlay.update_visuals(stage_progress, Data.game_data.levels_to_load.size())
+	$GameUI/PauseMenu/ProgressDisplay.update_visuals(stage_progress, Data.game_data.levels_to_load.size())
 
 	get_tree().paused = true
 	var level_info = Data.game_data.levels_to_load.pop_front()
@@ -148,6 +150,7 @@ func level_ended():
 	_load_level()
 
 func end_run():
+	get_tree().paused = true
 	await run_end_riasec()
 	Data.end_game()
 	debug_run = false
@@ -156,6 +159,7 @@ func end_run():
 func return_to_main_menu():
 	GlobalMusicManager.request_music(SongList.TRACK.MENU, MusicTransition.fade_and_start(3, 1))
 	Main.controller.load_scene(Main.controller.main_menu, false)
+	get_tree().paused = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_menu"):

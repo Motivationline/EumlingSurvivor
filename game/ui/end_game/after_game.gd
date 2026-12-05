@@ -16,6 +16,8 @@ func _ready() -> void:
 		result.setup(obj.type, obj.value, max_value)
 		results.append(result)
 	%NewEumlingInfo.hide()
+	%ContinueButton.hide()
+	%Stats/Arrow.hide()
 
 func _click() -> void:
 	if progress < results.size():

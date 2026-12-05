@@ -10,7 +10,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hwnxv"]
 render_priority = 0
 shader = ExtResource("2_nlb1a")
-shader_parameter/paint_color = Color(0.65, 0.2855667, 0.273, 1)
+shader_parameter/paint_color = Color(0.27450982, 0.4862745, 0.6509804, 1)
 shader_parameter/paint_texture = ExtResource("3_na0fo")
 shader_parameter/paint_scale = 0.4
 shader_parameter/paint_offset = Vector2(0, 0)
@@ -24,7 +24,20 @@ shader_parameter/fade = 0.15
 script = ExtResource("3_nlb1a")
 type = 6
 method = 1
-value = 1.5
+value = 2.0
+metadata/_custom_type_script = "uid://b1unwehw2gxjk"
+
+[sub_resource type="Resource" id="Resource_btnkn"]
+script = ExtResource("3_nlb1a")
+type = 5
+method = 1
+value = 2.0
+metadata/_custom_type_script = "uid://b1unwehw2gxjk"
+
+[sub_resource type="Resource" id="Resource_ej5me"]
+script = ExtResource("3_nlb1a")
+type = 9
+value = 0.5
 metadata/_custom_type_script = "uid://b1unwehw2gxjk"
 
 [node name="ArtisticAbilityStrength" unique_id=148235146 node_paths=PackedStringArray("collision_polygon") instance=ExtResource("1_l6lea")]
@@ -37,7 +50,7 @@ material_override = SubResource("ShaderMaterial_hwnxv")
 collision_layer = 256
 collision_mask = 2
 script = ExtResource("2_rl5fb")
-temporary_upgrades = Array[ExtResource("3_nlb1a")]([SubResource("Resource_na0fo")])
+temporary_upgrades = Array[ExtResource("3_nlb1a")]([SubResource("Resource_na0fo"), SubResource("Resource_btnkn"), SubResource("Resource_ej5me")])
 metadata/_custom_type_script = "uid://bt7pqq53wsp6o"
 
 [node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="UpgradeArea" index="0" unique_id=118221227]

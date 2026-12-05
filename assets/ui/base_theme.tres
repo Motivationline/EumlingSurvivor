@@ -20,19 +20,15 @@ bg_color = Color(0.6627046, 0.4965092, 0.932826, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oa6i2"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3pel"]
+atlas = ExtResource("1_srpco")
+region = Rect2(12, 0, 69, 76)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tljjm"]
 atlas = ExtResource("2_vf4fy")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oa6i2"]
 texture = SubResource("AtlasTexture_tljjm")
-expand_margin_top = 15.0
-expand_margin_bottom = 8.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p80ec"]
-atlas = ExtResource("2_vf4fy")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my0ym"]
-texture = SubResource("AtlasTexture_p80ec")
 expand_margin_top = 15.0
 expand_margin_bottom = 8.0
 
@@ -43,6 +39,7 @@ atlas = ExtResource("3_tljjm")
 texture = SubResource("AtlasTexture_oa6i2")
 expand_margin_top = 15.0
 expand_margin_bottom = 8.0
+region_rect = Rect2(0, 0, 544, 31)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa6i2"]
 bg_color = Color(0.85765445, 0.493878, 0.24525294, 1)
@@ -69,12 +66,12 @@ FoldableContainer/fonts/font = ExtResource("1_p80ec")
 FoldableContainer/styles/panel = SubResource("StyleBoxEmpty_uu71a")
 FoldableContainer/styles/title_collapsed_panel = SubResource("StyleBoxEmpty_qfygk")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxEmpty_oa6i2")
-HSlider/constants/center_grabber = 10
-HSlider/icons/grabber = ExtResource("1_srpco")
-HSlider/icons/grabber_disabled = ExtResource("1_srpco")
-HSlider/icons/grabber_highlight = ExtResource("1_srpco")
+HSlider/constants/center_grabber = 0
+HSlider/icons/grabber = SubResource("AtlasTexture_j3pel")
+HSlider/icons/grabber_disabled = SubResource("AtlasTexture_j3pel")
+HSlider/icons/grabber_highlight = SubResource("AtlasTexture_j3pel")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_oa6i2")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_my0ym")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_oa6i2")
 HSlider/styles/slider = SubResource("StyleBoxTexture_p80ec")
 LEGENDARY/base_type = &"PanelContainer"
 LEGENDARY/styles/panel = SubResource("StyleBoxFlat_oa6i2")

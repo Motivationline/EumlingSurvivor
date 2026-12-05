@@ -9,6 +9,7 @@ var player_special_upgrades: Dictionary[Enum.EUMLING_TYPE, Array] = {}
 func _ready():
 	_load_upgrades()
 
+
 func _load_upgrades():
 	var raw_upgrades = _load_json_file(UPGRADE_VALUES).upgrade_values
 	if not raw_upgrades is Dictionary:
@@ -22,7 +23,7 @@ func _load_upgrades():
 		var text = raw_upgrades.get("Text").get(key)
 		if not text: text = "%s"
 		player_upgrade_info.get(key).set("text", text)
-	for key in raw_upgrades.get("Display_Faktor"):
+	for key in raw_upgrades.get("Method"):
 		var value = raw_upgrades.get("Display_Faktor").get(key)
 		if not value: value = 1
 		player_upgrade_info.get(key).set("display_factor", value)

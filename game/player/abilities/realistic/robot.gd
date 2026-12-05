@@ -10,6 +10,7 @@ var _max_health: float = 200
 @export var max_health: Array[float] = [100]
 var _repair_per_second: float = 25
 @export var repair_per_second: Array[float] = [25]
+@export var incoming_damage_multiplier: float = 1.0
 
 @export_group("Functionality Stuff")
 @export var repair_area: Area3D
@@ -107,5 +108,7 @@ func _hurt_by(area: HitBox):
 	if area.owner.is_in_group("EnvironmentTrap"):
 		return
 	var damage_info := area.get_damage_info()
+	damage_info.amount *= incoming_damage_multiplier
+	damage_info.multiplier = incoming_damage_multiplier
 	health -= damage_info.amount
 	Utils.create_damage_number_label(self, damage_info)

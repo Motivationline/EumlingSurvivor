@@ -6,11 +6,13 @@ var accepts_input: bool = false
 @export var stars: Array[Control]
 @export var icons: Array[Control]
 @export var delay_between_cards: float = 0.2
+@export var minimum_display_time_upgrades: float = 0.5
 @onready var upgrade_container: HBoxContainer = %UpgradeContainer
 const UPGRADE_OPTION = preload("uid://b8nr8s04nxds6")
 var possible_upgrades: Array
 
 func setup(type: Enum.EUMLING_TYPE, level: int):
+	%Announcer.show()
 	Data.add_riasec_progress(type, 1)
 	get_tree().paused = true
 	show()
@@ -27,14 +29,14 @@ func setup(type: Enum.EUMLING_TYPE, level: int):
 	stars[level].show()
 	icons[level].show()
 	%CardsOverlay.hide()
+	%Announcer.show()
 	possible_upgrades = JsonData.player_special_upgrades.get(type).duplicate()
 
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(minimum_display_time_upgrades).timeout
 	accepts_input = true
 
 func show_upgrades():
-	%CardsOverlay.show()
 
 	Utils.remove_all_children(upgrade_container)
 
@@ -46,6 +48,8 @@ func show_upgrades():
 		upgrade_container.add_child(upgrade_option)
 		upgrade_option.setup_multiple(possible_upgrades[i], i * delay_between_cards, -1 + i * 2)
 		upgrade_option.pressed.connect(_choose.bind(possible_upgrades[i]))
+	%Announcer.hide()
+	%CardsOverlay.show()
 
 func _choose(chosen_upgrades: Array):
 	upgrade_chosen.emit(chosen_upgrades)

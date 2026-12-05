@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://mycfudgv475a" path="res://state_machine/enemy/flee_from_player.gd" id="12_2wn3u"]
 [ext_resource type="Script" uid="uid://cxy0hm7s41xp3" path="res://state_machine/enemy/look_at_player.gd" id="12_6p51q"]
 [ext_resource type="Script" uid="uid://dmskxets4soyo" path="res://state_machine/enemy/move_towards_entity.gd" id="14_7nljg"]
+[ext_resource type="Script" uid="uid://ct3ystpgiu6c3" path="res://game/spawner/spawner_linker.gd" id="15_b4k5a"]
 [ext_resource type="PackedScene" uid="uid://cljujjeeht807" path="res://game/enemies/5-beach-area/turtle_boss/baby_spawn_turtle_green.tscn" id="17_hisvg"]
 [ext_resource type="Material" uid="uid://b0n6j2o6h1iq3" path="res://assets/characters/enemies/boss_turtle/material/cell_shader-boss_turtle.tres" id="18_xpc6d"]
 [ext_resource type="PackedScene" uid="uid://cpbr8uxxklmxm" path="res://game/sound/sfx/sound_presets/enemy_preset.tscn" id="20_oe1bn"]
@@ -100,8 +101,8 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s16t0"]
-radius = 0.69921875
-height = 1.9130859
+radius = 0.4946289
+height = 1.5898438
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w3w5t"]
 radius = 0.7871094
@@ -287,6 +288,10 @@ script = ExtResource("3_vbct3")
 entity_to_spawn = ExtResource("11_wbfbl")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
+[node name="SpawnerLinker" type="Node" parent="StateMachine/LaunchShell/SpawnShell/EntitySpawner" index="0" unique_id=506692918]
+script = ExtResource("15_b4k5a")
+metadata/_custom_type_script = "uid://ct3ystpgiu6c3"
+
 [node name="TurtleNaked" type="Node" parent="StateMachine/LaunchShell" index="2" unique_id=361992033 node_paths=PackedStringArray("events", "next_state")]
 script = ExtResource("8_w3w5t")
 events = [NodePath("AdjustAttributesEventStrategy")]
@@ -343,7 +348,7 @@ entity_to_spawn = ExtResource("17_hisvg")
 
 [node name="boss_turtle" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=1575923269 instance=ExtResource("4_7yf88")]
 
-[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 1700794965) index="0" unique_id=36510235]
+[node name="shell" parent="Visuals/boss_turtle/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575923269, 333574581) index="0" unique_id=389860006]
 mesh = SubResource("ArrayMesh_6famx")
 
 [node name="Marker3D" type="Marker3D" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="1" unique_id=2140617436]
@@ -351,7 +356,7 @@ mesh = SubResource("ArrayMesh_6famx")
 [node name="Hitbox" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="2" unique_id=2070853154 instance=ExtResource("9_geoho")]
 collision_layer = 32
 collision_mask = 8
-damage = 50.0
+damage = 40.0
 attached_to = 6
 can_hit = 4
 

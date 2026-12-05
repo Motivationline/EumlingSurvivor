@@ -54,9 +54,9 @@ func _on_eumlex_button_pressed() -> void:
 
 func update_continue_button():
 	if Data.game_data and Data.game_data.levels_to_load.size() > 0:
-		find_child("ContinueButton").show()
+		%ContinueButton.show()
 	else:
-		find_child("ContinueButton").hide()
+		%ContinueButton.hide()
 
 
 func _on_end_game_button_pressed() -> void:
@@ -67,4 +67,4 @@ func _on_debug_level_chosen(levels) -> void:
 	game.play_select_levels(levels)
 
 func get_focus():
-	$UIOverlay/StaticUI/VBoxContainer/PlayButton.grab_focus()
+	%PlayButton.grab_focus()

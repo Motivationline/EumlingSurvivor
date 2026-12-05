@@ -4,12 +4,15 @@ var player_health: float = 100
 var player_upgrades: Dictionary[Enum.UPGRADE, float] = {}
 var total_upgrades: int = 0
 var active_mini_eumlings: Array[Enum.EUMLING_TYPE] = []
+var unlocked_mini_eumlings: Array[Eumling] = []
 var upgrade_path_progress: Dictionary[Enum.EUMLING_TYPE, int]
 var levels_to_load: Array = []
 var difficulty: int:
 	get():
 		return active_mini_eumlings.size()
 var riasec_progress: Dictionary[Enum.EUMLING_TYPE, float]
+var last_stage: bool = false
+var run_completed: bool = false
 
 func _init() -> void:
 	reload()
@@ -41,6 +44,15 @@ func reload() -> void:
 	if data.has("riasec_progress"): 
 		for key in data.riasec_progress.keys():
 			riasec_progress.set(float(key), data.riasec_progress[key])
+	if data.has("unlocked_mini_eumlings"):
+		for id in data.unlocked_mini_eumlings:
+			for type in Data.eumlings.keys():
+				var eumling_candidates: Array = Data.eumlings.get(type)
+				var index = eumling_candidates.find_custom(func(eumling: Eumling): return eumling.id == id)
+				if index >= 0:
+					unlocked_mini_eumlings.append(eumling_candidates[index])
+					break;
+		prints(unlocked_mini_eumlings)
 
 
 func save():
@@ -53,6 +65,7 @@ func save():
 			"upgrade_path_progress": upgrade_path_progress.duplicate(),
 			"levels_to_load": levels_to_load.duplicate(),
 			"riasec_progress": riasec_progress.duplicate(),
+			"unlocked_mini_eumlings": unlocked_mini_eumlings.map(func(element: Eumling): return element.id)
 		}
 	)
 
@@ -65,6 +78,9 @@ func reset():
 	total_upgrades = 0
 	levels_to_load.clear()
 	riasec_progress.clear()
+	unlocked_mini_eumlings.clear()
+	last_stage = false
+	run_completed = false
 
 func get_riasec_progress_as_sorted_array() -> Array:
 	var riasec_progress_array: Array = []

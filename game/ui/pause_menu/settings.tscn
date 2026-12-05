@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_56xd6"]
 [ext_resource type="Script" uid="uid://dggffdy8hawqu" path="res://game/ui/pause_menu/settings_menu.gd" id="1_n7cf7"]
+[ext_resource type="Script" uid="uid://bh6df4epm0x8" path="res://game/ui/pause_menu/settings.gd" id="1_ovxw3"]
 [ext_resource type="Shader" uid="uid://hbik3r043k2r" path="res://assets/ui/pauseMenueBlurr.gdshader" id="1_tc4lx"]
 [ext_resource type="Texture2D" uid="uid://cgt1ocwb3ddwk" path="res://assets/ui/Buttons/tabellen_backdrop.png" id="2_j7yhf"]
 [ext_resource type="Texture2D" uid="uid://dfd8lhk8oxa8i" path="res://assets/ui/Buttons/tabellen_tab.png" id="3_lxw05"]
@@ -66,7 +67,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_n7cf7")
+script = ExtResource("1_ovxw3")
+full_background_blur = NodePath("FullBackgroundBlur")
+gui_background_blur = NodePath("GUIBackgroundBlur")
 
 [node name="Blurr" type="Panel" parent="." unique_id=817766911]
 material = SubResource("ShaderMaterial_n7cf7")
@@ -97,26 +100,26 @@ current_tab = 0
 tabs_rearrange_group = 0
 tab_focus_mode = 0
 
-[node name="Graphics" type="TabBar" parent="SettingsTabContainer" unique_id=937972443 groups=["InputMethodSensitive"]]
+[node name="Graphics" parent="SettingsTabContainer" unique_id=590519214 instance=ExtResource("5_tc4lx")groups=["InputMethodSensitive"]]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-theme_override_constants/h_separation = 4
-theme_override_fonts/font = ExtResource("4_ovxw3")
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 metadata/_tab_index = 0
 
-[node name="GraphicsSettings" parent="SettingsTabContainer/Graphics" unique_id=1082587673 instance=ExtResource("5_tc4lx")]
-unique_name_in_owner = true
-layout_mode = 1
-offset_left = 42.011375
-offset_top = 38.341248
-offset_right = -31.187927
-offset_bottom = -14.644409
-scale = Vector2(0.9188551, 0.9188551)
 
-[node name="Sound" type="TabBar" parent="SettingsTabContainer" unique_id=426099189 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player") groups=["InputMethodSensitive"]]
+
+[node name="Sound" type="MarginContainer" parent="SettingsTabContainer" unique_id=1624838640 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player") groups=["InputMethodSensitive"]]
 visible = false
 layout_mode = 2
 focus_mode = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 script = ExtResource("6_n7cf7")
 vol_min = -30.0
 vol_max = 2.0
@@ -207,10 +210,10 @@ texture = ExtResource("8_xialn")
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1931970425 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1710.0
+offset_left = 1709.0
 offset_top = 36.0
-offset_right = 1850.0
-offset_bottom = 180.0
+offset_right = 1841.0
+offset_bottom = 175.0
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 shortcut = SubResource("Shortcut_uv6iu")
@@ -227,6 +230,7 @@ volume_db = -8.0
 max_polyphony = 5
 bus = &"SFXUI"
 
+[connection signal="tab_changed" from="SettingsTabContainer" to="." method="_on_settings_tab_container_tab_changed"]
 [node name="LeftCycleButtonIcon" type="Control" parent="." unique_id=1881445999 node_paths=PackedStringArray("controller_nodes", "mouse_keyboard_nodes", "mobile_nodes")]
 anchors_preset = 0
 offset_left = 48.0
@@ -292,7 +296,6 @@ expand_mode = 1
 stretch_mode = 4
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
-[connection signal="tab_changed" from="SettingsTabContainer" to="." method="on_tab_changed"]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/MusicContainer/MusicSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Music"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]

@@ -21,6 +21,7 @@ func _init(
 	value = _value
 	text = _text
 	display_factor = _display_factor
+	if display_factor == 0: _display_factor = 1
 	milestone = _milestone
 
 func apply(_value: float) -> float:
@@ -37,7 +38,11 @@ func _to_string() -> String:
 	var display_value := value
 	if type == Enum.UPGRADE.ATTACK_COOLDOWN:
 		display_value = 1 - value
-	return text % [display_value * display_factor]
+
+	var stringified = text % [display_value * display_factor]
+	if stringified.contains(".0 ") or stringified.contains(".0%") :
+		stringified = stringified.replace(".0", "")
+	return stringified
 
 # TODO: remove this? or sort first?
 static func apply_all(_value: float, all: Array[Upgrade]) -> float:

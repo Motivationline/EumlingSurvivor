@@ -13,6 +13,9 @@
 [ext_resource type="PackedScene" uid="uid://cii4n42sv8t0e" path="res://game/hurtbox/hurtbox.tscn" id="7_xjhl8"]
 [ext_resource type="PackedScene" uid="uid://b0fft6v6hkb26" path="res://game/enemies/5-beach-area/ninja_starfish/baby_spawn_starfish.tscn" id="9_177fm"]
 [ext_resource type="PackedScene" uid="uid://cpbr8uxxklmxm" path="res://game/sound/sfx/sound_presets/enemy_preset.tscn" id="9_avvva"]
+[ext_resource type="Script" uid="uid://dl3af38o4df2f" path="res://state_machine/interrupts/interrupt.gd" id="9_n1rvc"]
+[ext_resource type="Script" uid="uid://ctkt4x4xj18wn" path="res://state_machine/interrupts/conditions/line_of_sight_to_player.gd" id="10_a7exr"]
+[ext_resource type="Script" uid="uid://dr4u5rsf5xoa6" path="res://state_machine/interrupts/conditions/not.gd" id="10_guxkb"]
 [ext_resource type="AudioStream" uid="uid://b18c4mfuks8ox" path="res://assets/characters/enemies/ninja_starfish/sounds/attack_1.wav" id="10_mntns"]
 [ext_resource type="AudioStream" uid="uid://dmgmp1fcpyika" path="res://assets/characters/enemies/ninja_starfish/sounds/attack_2.wav" id="11_62xe7"]
 [ext_resource type="AudioStream" uid="uid://bsjdkgm8dqoqm" path="res://assets/characters/enemies/ninja_starfish/sounds/attack_3.wav" id="12_xxsie"]
@@ -192,6 +195,7 @@ metadata/_custom_type_script = "uid://pxcyq4sjjhtw"
 script = ExtResource("5_62xe7")
 max_distance = 3.0
 max_time = 3.0
+stop_when_running_into_something = false
 speed_override = 2.0
 speed_override_active = true
 next_state = NodePath("../LookAtPlayerState")
@@ -222,12 +226,36 @@ metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 
 [node name="BreakAfterAttack" type="Node" parent="StateMachine" index="9" unique_id=1243693146 node_paths=PackedStringArray("next_state")]
 script = ExtResource("2_bjcf0")
-wait_time = 3.0
-next_state = NodePath("../WaitForAttackAnimation")
+wait_time = 2.0
+next_state = NodePath("../InterruptableBreak")
 animation_trigger = Dictionary[String, Variant]({
 "parameters/Transition/transition_request": "idle"
 })
 metadata/_custom_type_script = "uid://cd6d7qdolbapn"
+
+[node name="InterruptableBreak" type="Node" parent="StateMachine" index="10" unique_id=192994407 node_paths=PackedStringArray("next_state", "interrupts")]
+script = ExtResource("2_bjcf0")
+next_state = NodePath("../WaitForAttackAnimation")
+animation_trigger = Dictionary[String, Variant]({
+"parameters/Transition/transition_request": "idle"
+})
+interrupts = [NodePath("Interrupt")]
+metadata/_custom_type_script = "uid://cd6d7qdolbapn"
+
+[node name="Interrupt" type="Node" parent="StateMachine/InterruptableBreak" index="0" unique_id=724887467 node_paths=PackedStringArray("state_to_go_to", "condition")]
+script = ExtResource("9_n1rvc")
+state_to_go_to = NodePath("..")
+condition = NodePath("NotInterruptCondition")
+metadata/_custom_type_script = "uid://dl3af38o4df2f"
+
+[node name="NotInterruptCondition" type="Node" parent="StateMachine/InterruptableBreak/Interrupt" index="0" unique_id=1495596145 node_paths=PackedStringArray("condition")]
+script = ExtResource("10_guxkb")
+condition = NodePath("LineOfSightToPlayerInterruptCondition")
+metadata/_custom_type_script = "uid://dr4u5rsf5xoa6"
+
+[node name="LineOfSightToPlayerInterruptCondition" type="Node" parent="StateMachine/InterruptableBreak/Interrupt/NotInterruptCondition" index="0" unique_id=1559193511]
+script = ExtResource("10_a7exr")
+metadata/_custom_type_script = "uid://ctkt4x4xj18wn"
 
 [node name="EntitySpawner" parent="Eventlisteners/SpawnFriendlyMob" parent_id_path=PackedInt32Array(935622948) index="0" unique_id=2045474360]
 entity_to_spawn = ExtResource("9_177fm")
