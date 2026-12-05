@@ -8,13 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://b4puyhx8d2gim" path="res://assets/ui/Buttons/PlayButton.png" id="5_edo3p"]
 [ext_resource type="Script" uid="uid://cm85q2nrsl7qg" path="res://game/ui/pause_menu/pause_menu_eumling_info.gd" id="12_41g3d"]
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="12_sfmqp"]
+[ext_resource type="Texture2D" uid="uid://bxnhlpgjpy1h3" path="res://assets/ui/Eumlex/eumlex_auswahl.png" id="17_bwtpp"]
 [ext_resource type="Texture2D" uid="uid://c07ob06tikvex" path="res://assets/ui/Eumlex/ButtonStickerSquareMask.png" id="17_sfmqp"]
 [ext_resource type="Texture2D" uid="uid://68x8xf3b1pio" path="res://assets/thumbnails/artistisch_kreativ/kreativ_base.PNG" id="18_8i6dt"]
 [ext_resource type="PackedScene" uid="uid://brdeman0utkgm" path="res://game/ui/battle_overlay/progress_display.tscn" id="20_bwtpp"]
 [ext_resource type="PackedScene" uid="uid://54ec674jmwbg" path="res://game/ui/pause_menu/settings.tscn" id="20_qd2kc"]
-[ext_resource type="Script" uid="uid://0ev8qorbgey0" path="res://game/ui/input_method_detector/input_method_detector.gd" id="21_bwtpp"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="21_huhjg"]
-[ext_resource type="Texture2D" uid="uid://rvydbyntrvex" path="res://assets/ui/Buttons/focus_button.png" id="22_41g3d"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="22_nmosl"]
 [ext_resource type="AudioStream" uid="uid://cybo744j6vhtf" path="res://assets/sound/ui/pause/open.wav" id="23_1tpup"]
 [ext_resource type="AudioStream" uid="uid://dmw7tqg7s60xk" path="res://assets/sound/ui/pause/close.wav" id="24_7cjl0"]
@@ -259,6 +258,10 @@ offset_left = 78.0
 offset_top = 36.0
 offset_right = 210.0
 offset_bottom = 175.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../SettingsButton")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("3_utddp")
 
 [node name="AnimatedButton" type="Node" parent="Control/HomeButton" unique_id=2057409802]
@@ -266,11 +269,16 @@ script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="PlayButton" type="TextureButton" parent="Control" unique_id=555258968 groups=["InputMethodSensitive"]]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1709.0
 offset_top = 36.0
 offset_right = 1841.0
 offset_bottom = 175.0
+focus_neighbor_left = NodePath("../SettingsButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker2")
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
 
@@ -284,6 +292,10 @@ offset_left = 296.0
 offset_top = 36.0
 offset_right = 428.0
 offset_bottom = 175.0
+focus_neighbor_left = NodePath("../HomeButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("31_3yawr")
 
 [node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
@@ -304,6 +316,10 @@ offset_left = 1767.0
 offset_top = 490.0
 offset_right = 1838.0
 offset_bottom = 572.0
+focus_neighbor_left = NodePath("../left_arrow")
+focus_neighbor_top = NodePath("../../PlayButton")
+focus_neighbor_right = NodePath("../left_arrow")
+focus_neighbor_bottom = NodePath("../left_arrow")
 texture_normal = ExtResource("25_kq7qj")
 
 [node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/right_arrow" unique_id=1383075594]
@@ -317,6 +333,10 @@ offset_left = 981.0
 offset_top = 490.0
 offset_right = 1052.0
 offset_bottom = 572.0
+focus_neighbor_left = NodePath("../BackdropBackpack/EumlingSticker1")
+focus_neighbor_top = NodePath("../../PlayButton")
+focus_neighbor_right = NodePath("../right_arrow")
+focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("25_kq7qj")
 flip_h = true
 
@@ -356,7 +376,12 @@ offset_right = 504.15445
 offset_bottom = 295.64908
 rotation = 0.06379168
 scale = Vector2(1.6496218, 1.6496218)
+focus_neighbor_left = NodePath("../../../SettingsButton")
+focus_neighbor_top = NodePath("../../../SettingsButton")
+focus_neighbor_right = NodePath("../EumlingSticker2")
+focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1" unique_id=1222625717]
 clip_children = 1
@@ -391,7 +416,12 @@ offset_right = 858.46857
 offset_bottom = 440.64996
 rotation = 0.22211742
 scale = Vector2(1.6496216, 1.6496216)
+focus_neighbor_left = NodePath("../EumlingSticker1")
+focus_neighbor_top = NodePath("../EumlingSticker1")
+focus_neighbor_right = NodePath("../../../PlayButton")
+focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2" unique_id=940783171]
 clip_children = 1
@@ -425,7 +455,12 @@ offset_right = 386.5059
 offset_bottom = 725.2019
 rotation = -0.20999965
 scale = Vector2(1.6496218, 1.6496218)
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../EumlingSticker1")
+focus_neighbor_right = NodePath("../EumlingSticker2")
+focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
+texture_focused = ExtResource("17_bwtpp")
 
 [node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3" unique_id=502465777]
 clip_children = 1
@@ -451,15 +486,11 @@ texture = ExtResource("18_8i6dt")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Settings" parent="." unique_id=1695909775 instance=ExtResource("20_qd2kc")]
+[node name="Settings" parent="." unique_id=1059387530 instance=ExtResource("20_qd2kc")]
+unique_name_in_owner = true
 visible = false
 z_index = 2
 layout_mode = 1
-
-[node name="InputMethodDetector" type="Node" parent="." unique_id=947817077]
-script = ExtResource("21_bwtpp")
-button_icon_layer = ExtResource("22_41g3d")
-metadata/_custom_type_script = "uid://0ev8qorbgey0"
 
 [node name="ProgressDisplay" parent="." unique_id=1266569373 instance=ExtResource("20_bwtpp")]
 unique_name_in_owner = true
@@ -471,6 +502,5 @@ animate = false
 [connection signal="pressed" from="Control/HomeButton" to="." method="_on_home_button_pressed"]
 [connection signal="pressed" from="Control/PlayButton" to="." method="_on_resume_button_pressed"]
 [connection signal="visibility_changed" from="Control/PlayButton" to="Control/PlayButton" method="grab_focus"]
-[connection signal="pressed" from="Control/SettingsButton" to="Control" method="hide"]
-[connection signal="pressed" from="Control/SettingsButton" to="Settings" method="show"]
+[connection signal="pressed" from="Control/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="hidden" from="Settings" to="Control" method="show"]

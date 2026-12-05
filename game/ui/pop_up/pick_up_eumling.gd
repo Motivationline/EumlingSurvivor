@@ -10,6 +10,7 @@ var currently_visible_text: Label
 
 
 func setup(eumling: Eumling):
+	InputMethodDetector.refresh_sensitive_nodes()
 	get_tree().paused = true
 	var eumling_scene = eumlings.get(eumling.type)
 	if eumling_scene:
@@ -30,3 +31,6 @@ func completed():
 	get_tree().paused = false
 	done.emit()
 	queue_free()
+
+func free():
+	InputMethodDetector.refresh_sensitive_nodes()

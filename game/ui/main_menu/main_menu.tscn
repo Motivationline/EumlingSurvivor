@@ -78,7 +78,6 @@
 [ext_resource type="Texture2D" uid="uid://qgfjxkbrmbcl" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0034.png" id="37_8ting"]
 [ext_resource type="Texture2D" uid="uid://bnk0bmvuyy7ix" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0035.png" id="38_dorjg"]
 [ext_resource type="Texture2D" uid="uid://dk4wr5gquy58s" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0036.png" id="39_vwa4j"]
-[ext_resource type="Script" uid="uid://0ev8qorbgey0" path="res://game/ui/input_method_detector/input_method_detector.gd" id="40_a6ejo"]
 [ext_resource type="Texture2D" uid="uid://d3uqgoa6tr3ow" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0037.png" id="40_dh6he"]
 [ext_resource type="Texture2D" uid="uid://cmltmwqa2xoic" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0038.png" id="41_48uoo"]
 [ext_resource type="Texture2D" uid="uid://b7klkir7u00fe" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0039.png" id="42_vnmnk"]
@@ -997,7 +996,7 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 1479.0
 offset_top = 28.0
-offset_right = 1913.977
+offset_right = 1913.9773
 offset_bottom = 374.0
 texture = ExtResource("9_egypv")
 stretch_mode = 2
@@ -1018,7 +1017,6 @@ focus_neighbor_top = NodePath("../SettingsButton")
 focus_neighbor_right = NodePath("../PlayButton")
 focus_previous = NodePath("../PlayButton")
 texture_normal = ExtResource("11_orue0")
-texture_focused = ExtResource("11_egypv")
 
 [node name="NumberCircle" type="TextureRect" parent="UIOverlay/StaticUI/EumlexButton" unique_id=1441941658]
 visible = false
@@ -1194,6 +1192,7 @@ script = ExtResource("128_auv8r")
 metadata/_custom_type_script = "uid://cdan1jdi30uor"
 
 [node name="IntroButton" type="TextureButton" parent="UIOverlay/StaticUI" unique_id=1424059844 node_paths=PackedStringArray("video_parent") groups=["InputMethodSensitive"]]
+process_mode = 3
 layout_mode = 0
 offset_left = 292.0
 offset_top = 33.0
@@ -1261,6 +1260,7 @@ metadata/_custom_type_script = "uid://bvuab5udah8xt"
 mouse_filter = 2
 
 [node name="Settings" parent="UIOverlay" unique_id=1695909775 instance=ExtResource("24_a6ejo")]
+unique_name_in_owner = true
 visible = false
 
 [node name="Background_Tile" type="Node3D" parent="." unique_id=272850613]
@@ -1524,17 +1524,11 @@ transform = Transform3D(-0.4885124, -0.34995764, 0.7993032, 0.027202994, 0.90949
 [node name="main_menu_sozial" parent="." unique_id=451026336 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.46461144, 0, -0.18475986, 0, 0.5, 0, 0.18475986, 0, 0.46461144, 9.027449, 0.0061601102, 1.9727275)
 
-[node name="InputMethodDetector" type="Node" parent="." unique_id=2058164604]
-script = ExtResource("40_a6ejo")
-button_icon_layer = ExtResource("11_egypv")
-metadata/_custom_type_script = "uid://0ev8qorbgey0"
-
 [connection signal="tree_entered" from="." to="UIOverlay/StaticUI/PlayButton" method="grab_focus" flags=3 binds= [false]]
 [connection signal="pressed" from="UIOverlay/StaticUI/EumlexButton" to="." method="_on_eumlex_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/ContinueButton" to="." method="_on_continue_button_pressed"]
-[connection signal="pressed" from="UIOverlay/StaticUI/SettingsButton" to="UIOverlay/StaticUI" method="hide"]
-[connection signal="pressed" from="UIOverlay/StaticUI/SettingsButton" to="UIOverlay/Settings" method="show"]
+[connection signal="pressed" from="UIOverlay/StaticUI/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EndGameButton" to="." method="_on_end_game_button_pressed"]
 [connection signal="area_chosen" from="UIOverlay/AreaPicker" to="." method="_on_debug_level_chosen"]
 [connection signal="hidden" from="UIOverlay/Settings" to="UIOverlay/StaticUI" method="show"]
