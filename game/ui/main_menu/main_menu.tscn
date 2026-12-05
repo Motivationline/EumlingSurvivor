@@ -1524,14 +1524,10 @@ transform = Transform3D(-0.4885124, -0.34995764, 0.7993032, 0.027202994, 0.90949
 [node name="main_menu_sozial" parent="." unique_id=451026336 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.46461144, 0, -0.18475986, 0, 0.5, 0, 0.18475986, 0, 0.46461144, 9.027449, 0.0061601102, 1.9727275)
 
-
 [connection signal="tree_entered" from="." to="UIOverlay/StaticUI/PlayButton" method="grab_focus" flags=3 binds= [false]]
-[connection signal="pressed" from="UIOverlay/StaticUI/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UIOverlay/StaticUI/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EumlexButton" to="." method="_on_eumlex_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/ContinueButton" to="." method="_on_continue_button_pressed"]
-[connection signal="pressed" from="UIOverlay/StaticUI/Settings" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EndGameButton" to="." method="_on_end_game_button_pressed"]
 [connection signal="area_chosen" from="UIOverlay/AreaPicker" to="." method="_on_debug_level_chosen"]
 [connection signal="hidden" from="UIOverlay/Settings" to="UIOverlay/StaticUI" method="show"]
