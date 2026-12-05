@@ -35,11 +35,16 @@ func _get_property_list():
 		"hint": PROPERTY_HINT_RESOURCE_TYPE,
 		"hint_string": "MusicTransition"
 		})
+		
+		var enum_strings = []
+		for key in SongList.TRACK.keys():
+			enum_strings.append(key + ":" + str(SongList.TRACK[key]))
+
 		properties.append({
 		"name": "track",
 		"type": TYPE_INT,
 		"hint": PROPERTY_HINT_ENUM,
-		"hint_string": ",".join(SongList.TRACK.keys())
+		"hint_string": ",".join(enum_strings)
 		})
 
 	
