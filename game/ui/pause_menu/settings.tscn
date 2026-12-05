@@ -2,12 +2,10 @@
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_56xd6"]
 [ext_resource type="Script" uid="uid://dggffdy8hawqu" path="res://game/ui/pause_menu/settings_menu.gd" id="1_n7cf7"]
-[ext_resource type="Script" uid="uid://bh6df4epm0x8" path="res://game/ui/pause_menu/settings.gd" id="1_ovxw3"]
 [ext_resource type="Shader" uid="uid://hbik3r043k2r" path="res://assets/ui/pauseMenueBlurr.gdshader" id="1_tc4lx"]
 [ext_resource type="Texture2D" uid="uid://cgt1ocwb3ddwk" path="res://assets/ui/Buttons/tabellen_backdrop.png" id="2_j7yhf"]
 [ext_resource type="Texture2D" uid="uid://dfd8lhk8oxa8i" path="res://assets/ui/Buttons/tabellen_tab.png" id="3_lxw05"]
-[ext_resource type="FontFile" uid="uid://lxs3304evxr3" path="res://assets/ui/fonts/CherryBombOne-Regular.ttf" id="4_ovxw3"]
-[ext_resource type="PackedScene" uid="uid://dg7idf87kxejo" path="res://game/ui/start_screen/graphics_settings.tscn" id="5_tc4lx"]
+[ext_resource type="PackedScene" uid="uid://dg7idf87kxejo" path="res://game/ui/pause_menu/graphics_settings.tscn" id="5_tc4lx"]
 [ext_resource type="Script" uid="uid://ch5ysq2vooxck" path="res://game/ui/pause_menu/sound_settings.gd" id="6_n7cf7"]
 [ext_resource type="Theme" uid="uid://u1iy4y0s7n01" path="res://assets/ui/base_theme.tres" id="7_gt121"]
 [ext_resource type="Texture2D" uid="uid://cat8pebbs6orm" path="res://assets/ui/Eumlex/SquareFrame.png" id="8_xialn"]
@@ -60,18 +58,19 @@ random_pitch = 1.2599211
 streams_count = 1
 stream_0/stream = ExtResource("14_brhd5")
 
-[node name="Settings" type="Control" unique_id=1695909775]
+[node name="Settings" type="Control" unique_id=1695909775 node_paths=PackedStringArray("full_background_blur", "gui_background_blur")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ovxw3")
+script = ExtResource("1_n7cf7")
 full_background_blur = NodePath("FullBackgroundBlur")
 gui_background_blur = NodePath("GUIBackgroundBlur")
 
-[node name="Blurr" type="Panel" parent="." unique_id=817766911]
+[node name="FullBackgroundBlur" type="Panel" parent="." unique_id=21197587]
+visible = false
 material = SubResource("ShaderMaterial_n7cf7")
 layout_mode = 1
 anchors_preset = 15
@@ -79,6 +78,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="GUIBackgroundBlur" type="Polygon2D" parent="." unique_id=1034530057]
+material = SubResource("ShaderMaterial_n7cf7")
+polygon = PackedVector2Array(125, 71, 384, 68, 383, 145, 455, 145, 455, 68, 650, 70, 655, 144, 821, 147, 839, 165, 839.4545, 546.81177, 840, 1005, 819, 1020, 99, 1021, 84, 1001, 82, 170, 106, 146, 122, 144)
 
 [node name="SettingsTabContainer" type="TabContainer" parent="." unique_id=888222557]
 unique_name_in_owner = true
@@ -100,22 +103,18 @@ current_tab = 0
 tabs_rearrange_group = 0
 tab_focus_mode = 0
 
-[node name="Graphics" parent="SettingsTabContainer" unique_id=590519214 instance=ExtResource("5_tc4lx")groups=["InputMethodSensitive"]]
+[node name="Graphics" parent="SettingsTabContainer" unique_id=590519214 groups=["InputMethodSensitive"] instance=ExtResource("5_tc4lx")]
 unique_name_in_owner = true
 layout_mode = 2
-focus_mode = 0
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 metadata/_tab_index = 0
 
-
-
 [node name="Sound" type="MarginContainer" parent="SettingsTabContainer" unique_id=1624838640 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player") groups=["InputMethodSensitive"]]
 visible = false
 layout_mode = 2
-focus_mode = 0
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
@@ -132,11 +131,7 @@ slider_tick_stream_player = NodePath("../../SoundEffectManager/SliderTick")
 metadata/_tab_index = 1
 
 [node name="SliderContainer" type="VBoxContainer" parent="SettingsTabContainer/Sound" unique_id=1241287887]
-layout_mode = 0
-offset_left = 75.17822
-offset_top = 40.552505
-offset_right = 571.1782
-offset_bottom = 530.5524
+layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="MusicContainer" type="VBoxContainer" parent="SettingsTabContainer/Sound/SliderContainer" unique_id=1759492201]
@@ -230,7 +225,6 @@ volume_db = -8.0
 max_polyphony = 5
 bus = &"SFXUI"
 
-[connection signal="tab_changed" from="SettingsTabContainer" to="." method="_on_settings_tab_container_tab_changed"]
 [node name="LeftCycleButtonIcon" type="Control" parent="." unique_id=1881445999 node_paths=PackedStringArray("controller_nodes", "mouse_keyboard_nodes", "mobile_nodes")]
 anchors_preset = 0
 offset_left = 48.0
@@ -296,6 +290,7 @@ expand_mode = 1
 stretch_mode = 4
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="tab_changed" from="SettingsTabContainer" to="." method="_on_settings_tab_container_tab_changed"]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/MusicContainer/MusicSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Music"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/SFXContainer/SFXSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" flags=3 binds= ["SFX"]]
 [connection signal="value_changed" from="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer/AmbienceSlider" to="SettingsTabContainer/Sound" method="on_slider_changed" binds= ["Ambience"]]
