@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://dg7idf87kxejo" path="res://game/ui/pause_menu/graphics_settings.tscn" id="5_tc4lx"]
 [ext_resource type="Script" uid="uid://ch5ysq2vooxck" path="res://game/ui/pause_menu/sound_settings.gd" id="6_n7cf7"]
 [ext_resource type="Theme" uid="uid://u1iy4y0s7n01" path="res://assets/ui/base_theme.tres" id="7_gt121"]
-[ext_resource type="Texture2D" uid="uid://cat8pebbs6orm" path="res://assets/ui/Eumlex/SquareFrame.png" id="8_xialn"]
 [ext_resource type="Texture2D" uid="uid://c2gddpasfcois" path="res://assets/ui/Buttons/close_button.png" id="9_13vpv"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="10_n7cf7"]
+[ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="10_tc4lx"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="11_gt121"]
 [ext_resource type="AudioStream" uid="uid://c4xw8a6a2lao0" path="res://assets/sound/ui/pause/slider_tick.wav" id="14_brhd5"]
 [ext_resource type="Script" uid="uid://0665lxypw0is" path="res://game/ui/input_method_sensitive_control/input_method_shifter.gd" id="15_6q4fc"]
@@ -88,7 +88,7 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 71.99994
 offset_top = 59.0
-offset_right = 859.89685
+offset_right = 646.1549
 offset_bottom = 776.0
 scale = Vector2(1.3567766, 1.3567766)
 theme_override_constants/side_margin = 30
@@ -194,14 +194,6 @@ focus_neighbor_bottom = NodePath(".")
 theme = ExtResource("7_gt121")
 value = 100.0
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=878371569]
-layout_mode = 0
-offset_left = 1182.0
-offset_top = 152.0
-offset_right = 1862.0
-offset_bottom = 1023.0
-texture = ExtResource("8_xialn")
-
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1931970425 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
 layout_mode = 0
@@ -213,6 +205,10 @@ focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 shortcut = SubResource("Shortcut_uv6iu")
 texture_normal = ExtResource("9_13vpv")
+
+[node name="AnimatedButton" type="Node" parent="CloseButton" unique_id=2125766643]
+script = ExtResource("10_tc4lx")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="SoundEffectManager" type="Node3D" parent="." unique_id=312119658]
 process_mode = 2
