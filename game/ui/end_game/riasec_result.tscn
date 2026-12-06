@@ -7,10 +7,19 @@
 [ext_resource type="Texture2D" uid="uid://dnatt3uej2715" path="res://assets/ui/Eumlex/IconI.png" id="5_vb6fc"]
 [ext_resource type="Texture2D" uid="uid://8gogno32qkaf" path="res://assets/ui/Eumlex/IconR.png" id="6_cjjev"]
 [ext_resource type="Texture2D" uid="uid://sbq7w3rqne2i" path="res://assets/ui/Eumlex/IconS.png" id="7_aieuj"]
+[ext_resource type="AudioStream" uid="uid://ceqlh5u4tktso" path="res://assets/sound/ui/results_screen/HitA.wav" id="8_7vut8"]
 [ext_resource type="Texture2D" uid="uid://bap27mbaoeso7" path="res://assets/ui/Buttons/progress_bar_endscreen_backdrop.png" id="8_aieuj"]
 [ext_resource type="Texture2D" uid="uid://ucuqs21dxaw4" path="res://assets/ui/Buttons/progress_bar_endscreen_frame.png" id="9_d74w0"]
+[ext_resource type="AudioStream" uid="uid://jjbnhs3v0q64" path="res://assets/sound/ui/results_screen/HitC.wav" id="9_gjohf"]
 [ext_resource type="Texture2D" uid="uid://xm468it100he" path="res://assets/ui/Buttons/progress_bar_endscreen.png" id="10_gabra"]
+[ext_resource type="AudioStream" uid="uid://cgrd82ilsrqbg" path="res://assets/sound/ui/results_screen/HitE.wav" id="10_n55c5"]
 [ext_resource type="Texture2D" uid="uid://cu4ddi8m1m5i3" path="res://assets/ui/Buttons/circle_backdrop.png" id="11_ku6mo"]
+[ext_resource type="AudioStream" uid="uid://dhqks5w0rsljb" path="res://assets/sound/ui/results_screen/HitI.wav" id="11_l205x"]
+[ext_resource type="AudioStream" uid="uid://bwc8htp5d4is2" path="res://assets/sound/ui/results_screen/HitR.wav" id="12_044gy"]
+[ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="12_ku6mo"]
+[ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="13_pengv"]
+[ext_resource type="AudioStream" uid="uid://cr8nakhoni0x0" path="res://assets/sound/ui/results_screen/HitS.wav" id="13_ts1i0"]
+[ext_resource type="AudioStream" uid="uid://dt6vmynu7dgb" path="res://assets/sound/ui/results_screen/Bar.wav" id="14_ee5hn"]
 
 [node name="RIASEC_Result" type="Control" unique_id=886686473]
 layout_mode = 3
@@ -24,6 +33,14 @@ icons = Dictionary[int, Texture]({
 3: ExtResource("5_vb6fc"),
 4: ExtResource("6_cjjev"),
 5: ExtResource("7_aieuj")
+})
+sounds = Dictionary[int, AudioStream]({
+0: ExtResource("8_7vut8"),
+1: ExtResource("9_gjohf"),
+2: ExtResource("10_n55c5"),
+3: ExtResource("11_l205x"),
+4: ExtResource("12_044gy"),
+5: ExtResource("13_ts1i0")
 })
 
 [node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=443250041]
@@ -65,3 +82,16 @@ grow_vertical = 2
 scale = Vector2(1.4966134, 1.4966134)
 texture = ExtResource("2_p1u4f")
 stretch_mode = 2
+
+[node name="SoundEffectManager" type="Node3D" parent="." unique_id=1906979426]
+unique_name_in_owner = true
+script = ExtResource("12_ku6mo")
+metadata/_custom_type_script = "uid://fxqs1lioec3e"
+
+[node name="Hit" parent="SoundEffectManager" unique_id=451995016 instance=ExtResource("13_pengv")]
+unique_name_in_owner = true
+volume_db = -4.0
+
+[node name="Bar" parent="SoundEffectManager" unique_id=38322148 instance=ExtResource("13_pengv")]
+stream = ExtResource("14_ee5hn")
+volume_db = -4.0

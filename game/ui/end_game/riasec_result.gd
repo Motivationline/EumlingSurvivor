@@ -1,6 +1,7 @@
 class_name RIASECResult extends Control 
 
 @export var icons: Dictionary[Enum.EUMLING_TYPE, Texture]
+@export var sounds: Dictionary[Enum.EUMLING_TYPE, AudioStream]
 @export var fillup_duration: float = 0.3
 
 var original_modulate: Color
@@ -12,6 +13,7 @@ func _ready() -> void:
 
 func setup(type: Enum.EUMLING_TYPE, amount: float, max_value: float):
 	%Icon.texture = icons.get(type)
+	%Hit.stream = sounds.get(type)
 	%ProgressBar.max_value = max_value
 	progress_value = amount
 	
@@ -21,10 +23,13 @@ func appear() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, ^"scale", Vector2.ONE, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
 	tween.tween_property(%ProgressBar, "value", progress_value, fillup_duration)
+	%SoundEffectManager.play_sound("Hit")
+	%SoundEffectManager.play_sound("Bar")
 	await tween.finished
 	idle()
 
 func idle() -> void:
+	
 	var circlebackdrop_position = %circle_backdrop.position
 	var progressbar_position = %ProgressBar.position
 
@@ -47,7 +52,7 @@ func idle() -> void:
 	bar_tween.tween_property(%ProgressBar, "position", progressbar_position + Vector2(0, 8), 1.2)
 	bar_tween.tween_property(%ProgressBar, "position", progressbar_position, 1.2)
 	
-	
+	bar_tween.finished.connect(%SoundEffectManager.stop_sound.bind("Hit"))
 	
 	
 	

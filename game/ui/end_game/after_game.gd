@@ -17,6 +17,7 @@ func _ready() -> void:
 	%NewEumlingInfo.hide()
 	%ContinueButton.hide()
 	%Stats/Arrow.hide()
+	GlobalMusicManager.request_music(SongList.TRACK.RESULTS_SCREEN,MusicTransition.instant())
 
 func _click() -> void:
 	if progress < results.size():
@@ -24,6 +25,7 @@ func _click() -> void:
 		results[progress].appear()
 	elif progress == results.size():
 		# show eumling page result
+		%SoundEffectManager.play_sound("PageTurn")
 		%NewEumlingInfo.show()
 		%ContinueButton.show()
 		%Stats.hide()
@@ -53,11 +55,13 @@ func _on_continue_button_pressed() -> void:
 	closed.emit()
 
 func _on_forward_arrow_pressed() -> void:
+	%SoundEffectManager.play_sound("PageTurn")
 	%NewEumlingInfo.show()
 	%Stats.hide()
 	%NewEumlingInfo/Arrow.grab_focus()
 
 func _on_back_arrow_pressed() -> void:
+	%SoundEffectManager.play_sound("PageTurn")
 	%NewEumlingInfo.hide()
 	%Stats.show()
 	%Stats/Arrow.grab_focus()

@@ -19,6 +19,12 @@
 [ext_resource type="Script" uid="uid://ce3uevtwoe7te" path="res://global/settings/graphics_settings_component_global_illumination.gd" id="9_nlk6d"]
 [ext_resource type="Texture2D" uid="uid://rvydbyntrvex" path="res://assets/ui/Buttons/focus_button.png" id="10_j7gi6"]
 [ext_resource type="Script" uid="uid://b12g0nyew0m0i" path="res://global/settings/graphics_settings_component_shadow.gd" id="10_voslj"]
+[ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="20_8645g"]
+[ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="21_mv8yi"]
+[ext_resource type="AudioStream" uid="uid://bqld1bdh6vsr0" path="res://assets/sound/ui/eumlex/turn_page_1.wav" id="22_y4pqu"]
+[ext_resource type="AudioStream" uid="uid://c566ln2yrk8qp" path="res://assets/sound/ui/eumlex/turn_page_2.wav" id="23_7n7ge"]
+[ext_resource type="AudioStream" uid="uid://dhqks5w0rsljb" path="res://assets/sound/ui/results_screen/HitI.wav" id="23_8b870"]
+[ext_resource type="AudioStream" uid="uid://clwklgmnbplu2" path="res://assets/sound/ui/eumlex/turn_page_3.wav" id="24_k1fqk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j7gi6"]
 shader = ExtResource("2_m0551")
@@ -60,6 +66,12 @@ metadata/_custom_type_script = "uid://pamwcg5vfvvr"
 
 [sub_resource type="Compositor" id="Compositor_7n7ge"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_1mmqs"), SubResource("CompositorEffect_y8sgn")])
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nlk6d"]
+streams_count = 3
+stream_0/stream = ExtResource("22_y4pqu")
+stream_1/stream = ExtResource("23_7n7ge")
+stream_2/stream = ExtResource("24_k1fqk")
 
 [node name="AfterGame" type="CanvasLayer" unique_id=736744720]
 process_mode = 3
@@ -334,6 +346,18 @@ text = "Work in Progress - Definitiv Nicht Finales Aussehen"
 script = ExtResource("9_ahwhd")
 button_icon_layer = ExtResource("10_j7gi6")
 metadata/_custom_type_script = "uid://0ev8qorbgey0"
+
+[node name="SoundEffectManager" type="Node3D" parent="." unique_id=1564125050]
+unique_name_in_owner = true
+script = ExtResource("20_8645g")
+metadata/_custom_type_script = "uid://fxqs1lioec3e"
+
+[node name="PageTurn" parent="SoundEffectManager" unique_id=451995016 instance=ExtResource("21_mv8yi")]
+stream = SubResource("AudioStreamRandomizer_nlk6d")
+volume_db = -4.0
+
+[node name="HitI" parent="SoundEffectManager" unique_id=726762757 instance=ExtResource("21_mv8yi")]
+stream = ExtResource("23_8b870")
 
 [connection signal="pressed" from="BaseControl/Stats/Arrow" to="." method="_on_forward_arrow_pressed"]
 [connection signal="pressed" from="BaseControl/NewEumlingInfo/Arrow" to="." method="_on_back_arrow_pressed"]
