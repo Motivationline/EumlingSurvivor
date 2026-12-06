@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://8psix5aubo38" path="res://assets/characters/eumling/mini_eumling/sozial_sozial/reveal/mini_sozial_sozial_reveal.tscn" id="5_lx5mc"]
 [ext_resource type="PackedScene" uid="uid://b4dado5k8g86y" path="res://assets/characters/eumling/mini_eumling/entrepreneurual_ehrgeiz/reveal/mini_entre_ehrgeiz_reveal.tscn" id="6_ejpd8"]
 [ext_resource type="PackedScene" uid="uid://cps3kdcef7kl1" path="res://assets/characters/eumling/mini_eumling/conventional_logik/reveal/mini_conventional_logik_reveal.tscn" id="7_dmcye"]
+[ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="8_dmcye"]
+[ext_resource type="AudioStream" uid="uid://c0yuvlj8g3tkq" path="res://assets/sound/obstacle_sound_effects/exit_area/portal_loop.ogg" id="9_g7jyp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.3779297, 1.8508301, 1)
@@ -47,3 +49,15 @@ shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="MiniEumlingParent" type="Node3D" parent="." unique_id=1284548403]
 transform = Transform3D(0.17073223, 0, -0.98531747, 0, 1, 0, 0.98531747, 0, 0.17073223, 0.014624417, 1.764204, -0.6474045)
+
+[node name="SoundEffectManager" type="Node3D" parent="." unique_id=1178189496]
+script = ExtResource("8_dmcye")
+metadata/_custom_type_script = "uid://fxqs1lioec3e"
+
+[node name="PortalLoop" type="AudioStreamPlayer3D" parent="SoundEffectManager" unique_id=1916586153]
+stream = ExtResource("9_g7jyp")
+volume_db = -8.0
+autoplay = true
+panning_strength = 2.0
+bus = &"SFXAll"
+attenuation_filter_cutoff_hz = 20500.0
