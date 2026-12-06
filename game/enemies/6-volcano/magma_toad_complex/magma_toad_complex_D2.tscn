@@ -23,9 +23,11 @@
 [ext_resource type="Material" uid="uid://bl46tp3s7w71l" path="res://assets/vfx/buffed_assets/buffed_overlay_shader.tres" id="15_uy04u"]
 [ext_resource type="AudioStream" uid="uid://dhj41c6f3q7xe" path="res://assets/characters/enemies/toad/sounds/death_1.wav" id="16_5yy20"]
 [ext_resource type="PackedScene" uid="uid://b4cjsuw0w7wgq" path="res://assets/vfx/buffed_assets/buffed_vfx.tscn" id="16_e60ta"]
+[ext_resource type="Script" uid="uid://bgmrgul0qr2n1" path="res://state_machine/enemy/trigger_event.gd" id="16_kh41v"]
 [ext_resource type="AudioStream" uid="uid://6vdufmbcl37m" path="res://assets/characters/enemies/toad/sounds/death_2.wav" id="17_3ntgq"]
 [ext_resource type="PackedScene" uid="uid://vcqnsk3e2lxc" path="res://game/enemies/6-volcano/magma_toad/baby_spawn_magma_toad.tscn" id="17_pia2t"]
 [ext_resource type="AudioStream" uid="uid://vlq3ry4emg84" path="res://assets/characters/enemies/toad/sounds/death_3.wav" id="18_e60ta"]
+[ext_resource type="Script" uid="uid://dc33apjfi7s6v" path="res://strategies/event/enemy/play_sound.gd" id="19_e2sp0"]
 [ext_resource type="AudioStream" uid="uid://ckp5qw3vlg43t" path="res://assets/characters/enemies/toad/sounds/death_4.wav" id="19_ium2c"]
 [ext_resource type="AudioStream" uid="uid://dkxeflfjttqol" path="res://assets/characters/enemies/toad/sounds/death_5.wav" id="20_antwl"]
 [ext_resource type="AudioStream" uid="uid://dvodrmw3y5orh" path="res://assets/characters/enemies/toad/sounds/death_6.wav" id="21_wx8qo"]
@@ -41,6 +43,9 @@
 [ext_resource type="AudioStream" uid="uid://c4eaulurdeiha" path="res://assets/characters/enemies/toad/sounds/jump_4.wav" id="32_phl2b"]
 [ext_resource type="AudioStream" uid="uid://m1vdvsp51t4b" path="res://assets/characters/enemies/toad/sounds/jump_5.wav" id="33_7orkx"]
 [ext_resource type="AudioStream" uid="uid://duop4a5gh50b4" path="res://assets/characters/enemies/toad/sounds/jump_6.wav" id="34_pia2t"]
+[ext_resource type="AudioStream" uid="uid://cedq85lxxop0u" path="res://assets/characters/enemies/toad/sounds/big_explosion_1.wav" id="36_vcyjb"]
+[ext_resource type="AudioStream" uid="uid://bkobvfy5ql56s" path="res://assets/characters/enemies/toad/sounds/big_explosion_2.wav" id="37_q8ddm"]
+[ext_resource type="AudioStream" uid="uid://bgfp5c2ah8w4c" path="res://assets/characters/enemies/toad/sounds/big_explosion_3.wav" id="38_igkkh"]
 
 [sub_resource type="Resource" id="Resource_o4imh"]
 script = ExtResource("2_dafou")
@@ -132,6 +137,12 @@ stream_2/stream = ExtResource("24_s8ba6")
 stream_3/stream = ExtResource("25_phl2b")
 stream_4/stream = ExtResource("26_7orkx")
 stream_5/stream = ExtResource("27_pia2t")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_24dis"]
+streams_count = 3
+stream_0/stream = ExtResource("36_vcyjb")
+stream_1/stream = ExtResource("37_q8ddm")
+stream_2/stream = ExtResource("38_igkkh")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n30et"]
 streams_count = 6
@@ -273,10 +284,16 @@ max_follow_time = 0.65
 selection_strategy = 1
 speed_override = 4.0
 speed_override_active = true
-next_state = NodePath("../SpawnEntitiesState")
+next_state = NodePath("../ExplosionSound")
 metadata/_custom_type_script = "uid://dmskxets4soyo"
 
-[node name="SpawnEntitiesState" type="Node" parent="StateMachine/JumpAway" index="3" unique_id=1459287978 node_paths=PackedStringArray("next_state")]
+[node name="ExplosionSound" type="Node" parent="StateMachine/JumpAway" index="3" unique_id=2000179783 node_paths=PackedStringArray("events", "next_state")]
+script = ExtResource("16_kh41v")
+events = [NodePath("../../../Eventlisteners/PlaySoundExplosion")]
+next_state = NodePath("../SpawnEntitiesState")
+metadata/_custom_type_script = "uid://bgmrgul0qr2n1"
+
+[node name="SpawnEntitiesState" type="Node" parent="StateMachine/JumpAway" index="4" unique_id=1459287978 node_paths=PackedStringArray("next_state")]
 script = ExtResource("5_15uhc")
 end_delay = 0.4
 next_state = NodePath("../JumpEndWait")
@@ -287,7 +304,7 @@ script = ExtResource("6_o4imh")
 entity_to_spawn = ExtResource("11_6w0aa")
 metadata/_custom_type_script = "uid://1e84fd3xrrff"
 
-[node name="JumpEndWait" type="Node" parent="StateMachine/JumpAway" index="4" unique_id=656108359 node_paths=PackedStringArray("next_state")]
+[node name="JumpEndWait" type="Node" parent="StateMachine/JumpAway" index="5" unique_id=656108359 node_paths=PackedStringArray("next_state")]
 script = ExtResource("3_s5vfd")
 wait_time = 0.1
 next_state = NodePath("../../Attack/LookAtPlayerState")
@@ -296,9 +313,15 @@ metadata/_custom_type_script = "uid://cd6d7qdolbapn"
 [node name="EntitySpawner" parent="Eventlisteners/SpawnFriendlyMob" parent_id_path=PackedInt32Array(935622948) index="0" unique_id=2045474360]
 entity_to_spawn = ExtResource("17_pia2t")
 
+[node name="PlaySoundExplosion" type="Node" parent="Eventlisteners" parent_id_path=PackedInt32Array(1073347732) index="3" unique_id=448536635 node_paths=PackedStringArray("sound_manager")]
+script = ExtResource("19_e2sp0")
+sound_manager = NodePath("../../SoundEffectManager")
+sound_to_play = Array[String](["Explode"])
+metadata/_custom_type_script = "uid://dc33apjfi7s6v"
+
 [node name="Toad" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=1388801067 instance=ExtResource("12_ons1q")]
 
-[node name="Toad_Mesh" parent="Visuals/Toad/Armature_TOAD/Skeleton3D" parent_id_path=PackedInt32Array(1388801067, 19789670) index="0" unique_id=1828767945]
+[node name="Toad_Mesh" parent="Visuals/Toad/Armature_TOAD/Skeleton3D" parent_id_path=PackedInt32Array(1388801067, 68226989) index="0" unique_id=1226544523]
 material_overlay = ExtResource("15_uy04u")
 
 [node name="BuffedVFX" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="1" unique_id=1554862748 instance=ExtResource("16_e60ta")]
@@ -311,7 +334,10 @@ volume_db = 0.0
 stream = SubResource("AudioStreamRandomizer_mk2yw")
 volume_db = -4.0
 
-[node name="Jump" parent="SoundEffectManager" parent_id_path=PackedInt32Array(212820490) index="4" unique_id=1370793813 instance=ExtResource("15_rg0m5")]
+[node name="Explode" parent="SoundEffectManager" parent_id_path=PackedInt32Array(212820490) index="4" unique_id=803322461 instance=ExtResource("15_rg0m5")]
+stream = SubResource("AudioStreamRandomizer_24dis")
+
+[node name="Jump" parent="SoundEffectManager" parent_id_path=PackedInt32Array(212820490) index="5" unique_id=1370793813 instance=ExtResource("15_rg0m5")]
 stream = SubResource("AudioStreamRandomizer_n30et")
 volume_db = -4.0
 
