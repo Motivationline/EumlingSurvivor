@@ -164,6 +164,7 @@
 [ext_resource type="Texture2D" uid="uid://ybeihim1j2o0" path="res://assets/ui/startScreen/animated_paper/animated_paper0059.png" id="122_v45i6"]
 [ext_resource type="Texture2D" uid="uid://dyv3i8xpelj4l" path="res://assets/ui/startScreen/animated_paper/animated_paper0060.png" id="123_7kp0e"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="128_auv8r"]
+[ext_resource type="Texture2D" uid="uid://vxp35wsb3lwk" path="res://assets/ui/Map/BackdropMap.png" id="155_3h2ta"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_0bhyy"]
 dof_blur_far_distance = 54.35
@@ -753,6 +754,9 @@ instance_count = 15
 mesh = SubResource("ArrayMesh_1hlq1")
 buffer = PackedFloat32Array(-0.91970104, 0, 0.39515954, -9.91856, 0, 1.001, 0, 0.119257934, -0.39515954, 0, -0.91970104, 55.841244, -0.4382436, 0, -0.8999687, 3.7382445, 0, 1.001, 0, 0.11925793, 0.8999687, 0, -0.4382436, 43.83337, -0.9383022, 0, -0.3486976, -0.43881416, 0, 1.001, 0, 0.11925793, 0.3486976, 0, -0.9383022, 31.29158, -0.52625054, 0, -0.8515054, 0.89855075, 0, 1.001, 0, 0.11925792, 0.8515054, 0, -0.52625054, 52.094, -0.106647626, 0, -0.9953027, 8.843484, 0, 1.001, 0, 0.11925793, 0.9953027, 0, -0.106647626, 37.876053, -0.7334071, 0, -0.68126, 9.815065, 0, 1.001, 0, 0.119257934, 0.68126, 0, -0.7334071, 19.871777, -0.99873763, 0, 0.067262255, -6.840424, 0, 1.001, 0, 0.11925793, -0.067262255, 0, -0.99873763, 36.76376, -0.22368656, 0, -0.97568715, 4.820176, 0, 1.001, 0, 0.11925793, 0.97568715, 0, -0.22368656, 59.10316, -0.964862, 0, 0.26653785, 6.151283, 0, 1.001, 0, 0.11925793, -0.26653785, 0, -0.964862, 25.89653, -1.0000571, 0, -0.043437377, -0.3403616, 0, 1.001, 0, 0.11925793, 0.043437377, 0, -1.0000571, 36.9351, -0.5284971, 0, -0.8501129, 7.5497513, 0, 1.001, 0, 0.11925793, 0.8501129, 0, -0.5284971, 44.708923, 0.012215681, 0, -1.0009255, 6.947336, 0, 1.001, 0, 0.11925793, 1.0009255, 0, 0.012215681, 45.969315, 0.06137289, 0, -0.99911684, 2.481739, 0, 1.001, 0, 0.11925793, 0.99911684, 0, 0.06137289, 61.695946, -0.88655335, 0, -0.46478418, -8.5582485, 0, 1.001, 0, 0.11925793, 0.46478418, 0, -0.88655335, 22.236706, -0.8728809, 0, 0.48997974, -1.376339, 0, 1.001, 0, 0.11925793, -0.48997974, 0, -0.8728809, 41.29662)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgavr"]
+albedo_color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+
 [sub_resource type="Gradient" id="Gradient_i63cf"]
 colors = PackedColorArray(0, 0, 0, 0, 2.6034334, 2.4371238, 1.7718855, 1)
 
@@ -764,6 +768,7 @@ fill_to = Vector2(0.18376069, 0.017094018)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxl6k"]
 transparency = 1
 shading_mode = 0
+albedo_color = Color(0.27199998, 0.5644, 0.68, 1)
 albedo_texture = SubResource("GradientTexture2D_oup2s")
 disable_receive_shadows = true
 
@@ -870,7 +875,7 @@ offsets = PackedFloat32Array(0, 0.4558233)
 colors = PackedColorArray(0.16, 0.16, 0.16, 1, 0.49, 0.49, 0.49, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mkp5f"]
-sky_top_color = Color(1, 1, 1, 1)
+sky_top_color = Color(0.2766396, 0.18115896, 0.3288186, 1)
 sky_horizon_color = Color(0.13725491, 0.29411766, 0.60784316, 1)
 sky_curve = 2.8540971
 ground_bottom_color = Color(0, 0.07233333, 0.14, 1)
@@ -896,11 +901,11 @@ glow_blend_mode = 0
 glow_hdr_luminance_cap = 0.72
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.28971514, 0.500926, 0.76537263, 1)
+fog_light_color = Color(0.03941858, 0.112990506, 0.20290452, 1)
 fog_density = 0.3268
 fog_aerial_perspective = 0.562
 fog_height = -194.09
-fog_depth_curve = 0.46340942
+fog_depth_curve = 0.15825915
 fog_depth_begin = 7.0
 fog_depth_end = 164.9
 
@@ -929,6 +934,7 @@ metadata/_custom_type_script = "uid://ce3uevtwoe7te"
 [node name="UIOverlay" type="CanvasLayer" parent="." unique_id=1636785078]
 
 [node name="leafOverlay" type="TextureRect" parent="UIOverlay" unique_id=293391998]
+modulate = Color(0.36, 0.57333344, 1, 1)
 offset_right = 1922.0
 offset_bottom = 1080.0
 texture = ExtResource("6_k3ypk")
@@ -942,11 +948,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="AnimatedTree" type="AnimatedSprite2D" parent="UIOverlay/StaticUI" unique_id=1949088347]
-position = Vector2(852.00006, 517)
+position = Vector2(897, 517)
 scale = Vector2(1.1235498, 0.9959561)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-autoplay = "default"
-frame_progress = 0.20501173
+frame = 52
+frame_progress = 0.73142886
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UIOverlay/StaticUI" unique_id=1204911458]
 position = Vector2(1077, 609)
@@ -1284,7 +1290,7 @@ modulate = Color(0.58479995, 0.86, 0.03440002, 1)
 texture = ExtResource("18_fkgrk")
 
 [node name="Sprite3D3" type="Sprite3D" parent="Background_Tile/MeshInstance3D" unique_id=1927001101]
-transform = Transform3D(-0.19010486, 0.46245012, 2.021433e-08, -0.46245012, -0.19010486, -3.0165438e-08, -2.0214337e-08, -3.0165435e-08, 0.49999997, 1.6712165, 5.8020535, 0.010200721)
+transform = Transform3D(-0.19010486, 0.46245012, 2.021433e-08, -0.46245012, -0.19010486, -3.0165438e-08, -2.0214337e-08, -3.0165435e-08, 0.49999997, 1.6712165, 5.8020535, -0.08397071)
 cast_shadow = 0
 modulate = Color(0.76, 0.32933334, 0, 1)
 texture = ExtResource("19_nekgt")
@@ -1334,37 +1340,40 @@ multimesh = SubResource("MultiMesh_oup2s")
 
 [node name="Sprite3D" type="Sprite3D" parent="Background_Tile/Bushes" unique_id=1355177284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57628155, 5.0246053, 7.807886)
+modulate = Color(0.53312635, 0.41119885, 0.627792, 1)
 texture = ExtResource("6_k3ypk")
 
 [node name="Sprite3D4" type="Sprite3D" parent="Background_Tile/Bushes" unique_id=1605874187]
-transform = Transform3D(0.67, 0, 0, 0, 0.67, 0, 0, 0, 0.67, 1.7145786, 3.4710073, 4.3554134)
+transform = Transform3D(0.67, 0, 0, 0, 0.67, 0, 0, 0, 0.67, 1.790822, 3.4501112, 4.3141)
 cast_shadow = 0
 flip_h = true
-modulate = Color(0.42328137, 0.93510866, 3.85046e-07, 1)
+modulate = Color(0.52415544, 0.4625001, 0.6904172, 1)
 texture = ExtResource("6_k3ypk")
 
 [node name="Sprite3D5" type="Sprite3D" parent="Background_Tile/Bushes" unique_id=169851700]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 1.2603235, 1.1230652, -1.3889332)
 cast_shadow = 0
-modulate = Color(0.42328137, 0.93510866, 3.85046e-07, 1)
+modulate = Color(0.93749034, 0.50955516, 0.71406865, 1)
 texture = ExtResource("6_k3ypk")
 
 [node name="Sprite3D2" type="Sprite3D" parent="Background_Tile/Bushes" unique_id=395224767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4403887, 4.795501, 11.220575)
 flip_h = true
-modulate = Color(0.99999994, 0.96205777, 0.8252595, 1)
+modulate = Color(0.24050346, 0.37862477, 0.61504114, 1)
 texture = ExtResource("6_k3ypk")
 
 [node name="Sprite3D3" type="Sprite3D" parent="Background_Tile/Bushes" unique_id=1219547504]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -46.680588, 26.216795, 74.78391)
+transform = Transform3D(-6.5354557, 0, 4.371139e-07, 0, 5, 0, -5.713477e-07, 0, -5, 1.7949905, 7.7826633, 74.78391)
+material_override = SubResource("StandardMaterial3D_vgavr")
 flip_h = true
-texture = ExtResource("6_k3ypk")
+texture = ExtResource("155_3h2ta")
 
 [node name="Godrays" type="Node3D" parent="Background_Tile" unique_id=584159429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7447424, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="Background_Tile/Godrays" unique_id=25606216]
-transform = Transform3D(1.7048795, 0, 0, 0, 1.7048795, 0, 0, 0, 1.7048795, 5.7804904, 1.8239207, 4.6555843)
+transform = Transform3D(3.3258142, 0, 0, 0, 5.1129823, 0, 0, 0, 1.7048795, 5.6414557, 1.8239207, 4.6555843)
+visible = false
 flip_h = true
 modulate = Color(1, 0.8980392, 0.5882353, 1)
 texture = ExtResource("18_i63cf")
@@ -1372,21 +1381,22 @@ texture = ExtResource("18_i63cf")
 [node name="Sprite3D2" type="Sprite3D" parent="Background_Tile/Godrays" unique_id=1920598039]
 transform = Transform3D(8.254814, -1.5748392, 0, 1.5748392, 8.254814, 0, 0, 0, 8.403694, 8.744492, 0.995203, 16.963144)
 flip_h = true
-modulate = Color(1, 0.8975, 0.59000003, 1)
+modulate = Color(0.66257256, 0.8625251, 0.94447, 1)
 texture = ExtResource("18_i63cf")
 
 [node name="Sprite3D3" type="Sprite3D" parent="Background_Tile/Godrays" unique_id=608100590]
 transform = Transform3D(8.116205, -2.179286, 0, 2.179286, 8.116205, 0, 0, 0, 8.403694, 8.687639, 1.5245333, 29.298445)
-modulate = Color(1, 0.8975, 0.59000003, 1)
+visible = false
+modulate = Color(0.8506184, 0.9116581, 0.9777201, 1)
 texture = ExtResource("18_i63cf")
 
 [node name="Sprite3D4" type="Sprite3D" parent="Background_Tile/Godrays" unique_id=600255690]
 transform = Transform3D(2.616307, -0.70250577, 0, 0.70250577, 2.616307, 0, 0, 0, 2.4872887, 11.981687, 2.7195153, 8.87799)
-modulate = Color(1, 0.8975, 0.59000003, 1)
+modulate = Color(0.93141663, 0.8866027, 0.93821263, 1)
 texture = ExtResource("18_i63cf")
 
 [node name="SkyFaker" type="MeshInstance3D" parent="Background_Tile" unique_id=584438695]
-transform = Transform3D(-0.02243594, 0.3672451, 0.92985356, -0.9981391, -0.060978867, 0, 0.056701418, -0.9281232, 0.3679298, -16.00502, 2.540493, 30.584131)
+transform = Transform3D(-0.02243594, 0.3672451, 1.789568, -0.9981391, -0.060978867, 0, 0.056701418, -0.9281232, 0.70810646, -84.47691, 2.6763625, 3.4818516)
 material_override = SubResource("StandardMaterial3D_jxl6k")
 mesh = SubResource("PlaneMesh_06kjt")
 
@@ -1492,6 +1502,7 @@ color_ramp = SubResource("Gradient_njswq")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=190124401]
 transform = Transform3D(0.79785764, -0.14380313, -0.5854434, 0.52080613, -0.32468256, 0.7895204, -0.30361876, -0.9348272, -0.1841569, 2.2258372, 4.583892, 0)
+visible = false
 light_color = Color(1.0845727, 0.9450516, 0.74972194, 1)
 light_bake_mode = 1
 shadow_enabled = true
@@ -1504,13 +1515,14 @@ directional_shadow_mode = 0
 script = ExtResource("7_cwbgs")
 metadata/_custom_type_script = "uid://b12g0nyew0m0i"
 
-[node name="OmniLight3D" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1661053577]
-transform = Transform3D(0.9999999, 2.9802322e-08, -2.0116568e-07, -2.9802322e-08, 1, -2.9802322e-08, 2.1979213e-07, 2.9802322e-08, 0.99999994, -1.7517011, 0.77608204, -8.11125)
-visible = false
-light_color = Color(0.9254902, 0.3372549, 0, 1)
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1200937058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.247637, 0.506049, 1.2746272)
+light_color = Color(1, 0.62666667, 0.44, 1)
+light_energy = 3.5
 shadow_enabled = true
-omni_range = 4.61
-omni_attenuation = 0.054
+shadow_opacity = 0.34
+shadow_blur = 10.0
+omni_range = 4.3589835
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1859118858]
 environment = SubResource("Environment_0p1rw")
@@ -1537,7 +1549,10 @@ transform = Transform3D(-0.49909365, 0, -0.030091748, 0, 0.5, 0, 0.030091748, 0,
 transform = Transform3D(-0.2732786, 0, -0.41871086, 0, 0.5, 0, 0.41871086, 0, -0.2732786, 8.647492, -0.0018101931, -0.6806793)
 
 [node name="main_menu_sozial8" parent="." unique_id=645466715 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.16721699, 0, 0.4712096, 0, 0.5, 0, -0.4712096, 0, -0.16721699, 9.9282465, -0.0018101931, 0.14168143)
+transform = Transform3D(-0.34800214, 0, 0.3590188, 0, 0.5, 0, -0.3590188, 0, -0.34800214, 9.546269, -0.0018101931, 0.8848824)
+
+[node name="main_menu_sozial12" parent="." unique_id=672877034 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.084361896, 0, -0.49283165, 0, 0.5, 0, 0.49283165, 0, -0.084361896, 9.114471, -0.0018101931, 0.81638885)
 
 [node name="main_menu_sozial5" parent="." unique_id=1908644326 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.18098348, 0, -0.46609545, 0, 0.5, 0, 0.46609545, 0, -0.18098348, 9.3100195, -0.0018102527, -1.4737428)
