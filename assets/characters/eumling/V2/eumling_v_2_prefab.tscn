@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bdx5nmy7mmesh" path="res://assets/characters/eumling/mini_eumling/conventional_logik/mini_conventional_logik_visual.tscn" id="3_kkceb"]
 [ext_resource type="PackedScene" uid="uid://ci076xieq67c" path="res://game/shared/shadow/decal_shadow.tscn" id="3_rna07"]
 [ext_resource type="PackedScene" uid="uid://xx1ogf8cudcr" path="res://assets/characters/eumling/mini_eumling/artistisch_kreativ/mini_eumling_artistisch_kreativ_visual.tscn" id="3_xpqnk"]
+[ext_resource type="PackedScene" uid="uid://bid6fx3h6o33g" path="res://assets/vfx/paint_buff_vfx/paint_buff_vfx.tscn" id="6_4icu7"]
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_lyv7g"]
 filters = ["SoundEffectManager"]
@@ -81,6 +82,7 @@ node_connections = [&"output", 0, &"DeathOneShot", &"Shoot", 0, &"Idle-Walk", &"
 [node name="Eumling_v2" unique_id=1253576350 node_paths=PackedStringArray("anim_tree") instance=ExtResource("1_qpw4l")]
 script = ExtResource("2_2pu6i")
 anim_tree = NodePath("AnimationTree")
+paint_buff = ExtResource("6_4icu7")
 
 [node name="spring_bone_one" type="SpringBoneSimulator3D" parent="Eumling_Armature/Skeleton3D" parent_id_path=PackedInt32Array(786728158) index="1" unique_id=1304950153]
 transform = Transform3D(-0.9984086, -0.055527166, -0.009837801, -0.052501827, 0.8516094, 0.52154064, -0.020581663, 0.5212274, -0.8531691, 0.011468625, 0.13743576, 0.11815087)
@@ -243,3 +245,6 @@ parameters/GetHitOneShot/request = 0
 
 [node name="DecalShadow" parent="." index="3" unique_id=1002455412 instance=ExtResource("3_rna07")]
 size = Vector3(0.5, 0.05, 0.5)
+
+[node name="PaintBuffAnchor" type="Node3D" parent="." index="4" unique_id=1359183969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24652463, 0)
