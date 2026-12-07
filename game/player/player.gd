@@ -89,6 +89,7 @@ var hurtbox_start_sizes: Vector2 = Vector2()
 var _abilities: Dictionary = {}
 
 var mini_eumling_slots: Array[Node3D] = []
+@export var backpack_eumling_scenes: Dictionary[Enum.EUMLING_TYPE, PackedScene]
 
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "starting_values":
@@ -114,9 +115,9 @@ func _ready() -> void:
 	Player.player = self
 
 	mini_eumling_slots = [
-		eumling_visuals.find_child("attachment_one"),
-		eumling_visuals.find_child("attachment_two"),
-		eumling_visuals.find_child("attachment_three"),
+		eumling_visuals.find_child("anchor_one"),
+		eumling_visuals.find_child("anchor_two"),
+		eumling_visuals.find_child("anchor_three"),
 	]
 	Data.active_eumlings_changed.connect(update_eumling_visuals)
 	update_eumling_visuals(Data.game_data.active_mini_eumlings)
@@ -202,7 +203,7 @@ func _physics_process(_delta: float) -> void:
 			# look at closest enemy to shoot
 			var enemies = get_tree().get_nodes_in_group("Enemy")
 			if enemies.size() > 0:
-				Utils.sort_array_by_distance(enemies, self )
+				Utils.sort_array_by_distance(enemies, self)
 				eumling_visuals.look_at(enemies[0].global_position)
 				eumling_visuals.rotation.x = 0
 		shoot()
@@ -228,7 +229,7 @@ func _input(_event: InputEvent) -> void:
 	pass
 
 func spawn_bullet():
-	spawner.spawn(self , eumling_visuals)
+	spawner.spawn(self, eumling_visuals)
 
 
 func activate_shield() -> void:
@@ -293,7 +294,7 @@ func die():
 	dead = true
 	anim_player.set("parameters/DeathOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	hurtbox.process_mode = Node.PROCESS_MODE_DISABLED
-	GlobalMusicManager.fade_out(4,0)
+	GlobalMusicManager.fade_out(4, 0)
 	await get_tree().create_timer(2).timeout
 	died.emit()
 
@@ -320,7 +321,7 @@ func shoot():
 	anim_player.set("parameters/Shoot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	var cooldown = get_value(Enum.UPGRADE.ATTACK_COOLDOWN)
 	attack_cooldown.start(cooldown)
-	attack_spawner.spawn(self , eumling_visuals)
+	attack_spawner.spawn(self, eumling_visuals)
 	%AttackVisual.on_cooldown = true
 	attacked.emit()
 
@@ -364,7 +365,15 @@ func update_eumling_visuals(active_mini_eumlings: Array[Enum.EUMLING_TYPE]):
 	for eumling in active_mini_eumlings:
 		if eumling == Enum.EUMLING_TYPE.ENTERPRISING or eumling == Enum.EUMLING_TYPE.REALISTIC: continue
 		if index >= mini_eumling_slots.size(): break
-		mini_eumling_slots[index].show()
+		
+		var slot: Node3D = mini_eumling_slots[index]
+		Utils.remove_all_children(slot)
+		var scene: PackedScene = backpack_eumling_scenes.get(eumling)
+		if not scene: continue
+		var instance = scene.instantiate()
+		slot.add_child(instance)
+		slot.show()
+
 		index += 1
 
 var upgrade_area_upgrades: Dictionary[Upgrade, int] = {}
