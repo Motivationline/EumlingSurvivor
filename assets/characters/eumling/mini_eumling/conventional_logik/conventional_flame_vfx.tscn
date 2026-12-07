@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b4qy88rj7e7fg"]
+
+[ext_resource type="Texture2D" uid="uid://cc7jd3p1iwvpq" path="res://assets/vfx/fireball/flame.png" id="1_5jupp"]
+[ext_resource type="Texture2D" uid="uid://bu8auxyk3gmp4" path="res://assets/vfx/fireball/flare.png" id="2_tq73g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hld1v"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_5jupp")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_246bn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_talkm"]
+curve = SubResource("Curve_246bn")
+
+[sub_resource type="Gradient" id="Gradient_oknsj"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.4558233, 0.67469877)
+colors = PackedColorArray(1, 0.7666667, 0, 1, 1, 0.4616667, 0.050000012, 1, 0.73, 0.051099997, 0.051099997, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eya0d"]
+gradient = SubResource("Gradient_oknsj")
+
+[sub_resource type="Curve" id="Curve_bntwx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3827073), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_u3sb7"]
+curve = SubResource("Curve_bntwx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7kb2"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+angle_min = -19.99999
+angle_max = 20.000011
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.5
+initial_velocity_max = 0.79999995
+gravity = Vector3(0, 0, 0)
+damping_min = 0.2
+damping_max = 1.0
+scale_min = 0.19999999
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_u3sb7")
+color_ramp = SubResource("GradientTexture1D_eya0d")
+alpha_curve = SubResource("CurveTexture_talkm")
+
+[sub_resource type="QuadMesh" id="QuadMesh_d7anh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_246bn"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_tq73g")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_talkm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5248092, 0.20304751), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6equv"]
+curve = SubResource("Curve_talkm")
+
+[sub_resource type="Gradient" id="Gradient_eya0d"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.4558233)
+colors = PackedColorArray(0.16, 0.16, 0.16, 1, 0.49, 0.49, 0.49, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bntwx"]
+gradient = SubResource("Gradient_eya0d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u3sb7"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.39999998
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
+damping_min = 0.2
+damping_max = 1.0
+scale_min = 0.29999998
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_u3sb7")
+color_ramp = SubResource("GradientTexture1D_bntwx")
+alpha_curve = SubResource("CurveTexture_6equv")
+
+[node name="Flame" type="GPUParticles3D" unique_id=412218891]
+transform = Transform3D(-0.8425021, 0.005894868, -0.013573462, -0.0070606824, 0.7497404, 0.7371359, 0.011139415, 0.79093754, -0.71355397, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_hld1v")
+amount = 5
+lifetime = 0.4
+randomness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_s7kb2")
+draw_pass_1 = SubResource("QuadMesh_d7anh")
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=758648404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 8.731149e-11, 0.1343599, 9.313227e-10)
+material_override = SubResource("StandardMaterial3D_246bn")
+amount = 12
+lifetime = 0.8
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_u3sb7")
+draw_pass_1 = SubResource("QuadMesh_d7anh")

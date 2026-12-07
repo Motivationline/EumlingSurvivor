@@ -1,107 +1,8 @@
 [gd_scene format=3 uid="uid://bdx5nmy7mmesh"]
 
 [ext_resource type="PackedScene" uid="uid://dqru3ipa22rvk" path="res://assets/characters/eumling/mini_eumling/conventional_logik/mini_conventional_logik.glb" id="1_aciid"]
-[ext_resource type="Texture2D" uid="uid://cc7jd3p1iwvpq" path="res://assets/vfx/fireball/flame.png" id="2_hld1v"]
 [ext_resource type="PackedScene" uid="uid://ktelomi1407x" path="res://assets/characters/eumling/mini_eumling/celebrate_spawner.tscn" id="2_m1eu0"]
-[ext_resource type="Texture2D" uid="uid://bu8auxyk3gmp4" path="res://assets/vfx/fireball/flare.png" id="3_oknsj"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hld1v"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_texture = ExtResource("2_hld1v")
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="Curve" id="Curve_246bn"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_talkm"]
-curve = SubResource("Curve_246bn")
-
-[sub_resource type="Gradient" id="Gradient_oknsj"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.4558233, 0.67469877)
-colors = PackedColorArray(1, 0.7666667, 0, 1, 1, 0.4616667, 0.050000012, 1, 0.73, 0.051099997, 0.051099997, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_eya0d"]
-gradient = SubResource("Gradient_oknsj")
-
-[sub_resource type="Curve" id="Curve_bntwx"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3827073), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_u3sb7"]
-curve = SubResource("Curve_bntwx")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7kb2"]
-emission_shape = 1
-emission_sphere_radius = 0.05
-angle_min = -19.99999
-angle_max = 20.000011
-direction = Vector3(0, 1, 0)
-spread = 15.0
-initial_velocity_min = 0.5
-initial_velocity_max = 0.79999995
-gravity = Vector3(0, 0, 0)
-damping_min = 0.2
-damping_max = 1.0
-scale_min = 0.19999999
-scale_max = 0.39999998
-scale_curve = SubResource("CurveTexture_u3sb7")
-color_ramp = SubResource("GradientTexture1D_eya0d")
-alpha_curve = SubResource("CurveTexture_talkm")
-
-[sub_resource type="QuadMesh" id="QuadMesh_d7anh"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_246bn"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_texture = ExtResource("3_oknsj")
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="Curve" id="Curve_talkm"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5248092, 0.20304751), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_6equv"]
-curve = SubResource("Curve_talkm")
-
-[sub_resource type="Gradient" id="Gradient_eya0d"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.4558233)
-colors = PackedColorArray(0.16, 0.16, 0.16, 1, 0.49, 0.49, 0.49, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_bntwx"]
-gradient = SubResource("Gradient_eya0d")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u3sb7"]
-emission_shape = 1
-emission_sphere_radius = 0.05
-direction = Vector3(0, 1, 0)
-spread = 15.0
-initial_velocity_min = 0.39999998
-initial_velocity_max = 0.5
-gravity = Vector3(0, 0, 0)
-damping_min = 0.2
-damping_max = 1.0
-scale_min = 0.29999998
-scale_max = 0.39999998
-scale_curve = SubResource("CurveTexture_u3sb7")
-color_ramp = SubResource("GradientTexture1D_bntwx")
-alpha_curve = SubResource("CurveTexture_6equv")
+[ext_resource type="PackedScene" uid="uid://b4qy88rj7e7fg" path="res://assets/characters/eumling/mini_eumling/conventional_logik/conventional_flame_vfx.tscn" id="2_oknsj"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_few7l"]
 animation = &"mini_eumling_run"
@@ -155,33 +56,16 @@ node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"Animation", &"
 
 [node name="mini_conventional_logik" unique_id=1636597265 instance=ExtResource("1_aciid")]
 
-[node name="mini_eumling_conventional_logik" parent="Aramture_conventiona_logik/Skeleton3D" parent_id_path=PackedInt32Array(369322548) index="0" unique_id=542085561]
+[node name="mini_eumling_conventional_logik" parent="Aramture_conventiona_logik/Skeleton3D" parent_id_path=PackedInt32Array(729142314) index="0" unique_id=10505027]
 layers = 2
-skeleton = NodePath("..")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Aramture_conventiona_logik/Skeleton3D" parent_id_path=PackedInt32Array(369322548) index="1" unique_id=1385156741]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Aramture_conventiona_logik/Skeleton3D" parent_id_path=PackedInt32Array(729142314) index="1" unique_id=1385156741]
 transform = Transform3D(-0.9999999, -1.6423867e-15, -6.2783306e-07, -2.8317373e-07, 0.89250666, 0.45103335, 5.603454e-07, 0.45103323, -0.8925067, -8.84882e-16, 0.19358656, -0.01190386)
 bone_name = "DEF_BODY"
 bone_idx = 1
 
-[node name="Flame" type="GPUParticles3D" parent="Aramture_conventiona_logik/Skeleton3D/BoneAttachment3D" index="0" unique_id=571950624]
-transform = Transform3D(-0.8425021, 0.005894868, -0.013573462, -0.0070606824, 0.7497404, 0.7371359, 0.011139415, 0.79093754, -0.71355397, -0.0009211966, 0.14567144, 0.05887807)
-material_override = SubResource("StandardMaterial3D_hld1v")
-amount = 5
-lifetime = 0.4
-randomness = 1.0
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_s7kb2")
-draw_pass_1 = SubResource("QuadMesh_d7anh")
-
-[node name="Smoke" type="GPUParticles3D" parent="Aramture_conventiona_logik/Skeleton3D/BoneAttachment3D/Flame" index="0" unique_id=209005446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 8.731149e-11, 0.1343599, 9.313227e-10)
-material_override = SubResource("StandardMaterial3D_246bn")
-amount = 12
-lifetime = 0.8
-randomness = 1.0
-process_material = SubResource("ParticleProcessMaterial_u3sb7")
-draw_pass_1 = SubResource("QuadMesh_d7anh")
+[node name="Flame" parent="Aramture_conventiona_logik/Skeleton3D/BoneAttachment3D" index="0" unique_id=412218891 instance=ExtResource("2_oknsj")]
+transform = Transform3D(-0.8425021, 0.0041747573, -0.015571037, -0.0070606824, 0.7497269, 0.74460995, 0.011139389, 0.7909614, -0.7057098, -0.0009211966, 0.14567144, 0.05887807)
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1854397974]
 tree_root = SubResource("AnimationNodeBlendTree_aciid")

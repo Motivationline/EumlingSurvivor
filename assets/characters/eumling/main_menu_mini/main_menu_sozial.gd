@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var meshes:Array[Mesh]
+@export var meshes:Dictionary[String,Mesh]
 
 
 func _ready() -> void:
@@ -8,7 +8,12 @@ func _ready() -> void:
 	remesh()
 
 func remesh():
-	$Aramture_sozial/Skeleton3D/mini_eumling_sozial.mesh = meshes[randi()%meshes.size()]
+	var random_mesh_key = meshes.keys().pick_random()
+	$Aramture_sozial/Skeleton3D/mini_eumling_sozial.mesh = meshes[random_mesh_key]
+	if random_mesh_key == "C":
+		%FlameAnchor.show()
+	else:
+		%FlameAnchor.hide()
 
 #debug
 func _input(event: InputEvent) -> void:

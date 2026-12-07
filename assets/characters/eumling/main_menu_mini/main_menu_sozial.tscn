@@ -6,10 +6,20 @@
 [ext_resource type="ArrayMesh" uid="uid://ibhe0stbqtiv" path="res://assets/models/cage/mini_eumling_dummy/mini_eumling_model.res" id="3_8hq8f"]
 [ext_resource type="ArrayMesh" uid="uid://b0thccc1f00c0" path="res://assets/characters/eumling/mini_eumling/sozial_sozial/main_menu/sozial_mini_eumling_main_menu_mesh.res" id="5_pdxuy"]
 [ext_resource type="ArrayMesh" uid="uid://dhrcdvdkd5hgk" path="res://assets/characters/eumling/mini_eumling/realistisch_geschick/main_menu/mini_realistisch_main_menu_mesh.res" id="6_j0j45"]
+[ext_resource type="ArrayMesh" uid="uid://5lbdtegyfvo6" path="res://assets/characters/eumling/mini_eumling/conventional_logik/main_menu/conventional_mini_main_menu_mesh.res" id="7_ygeqr"]
+[ext_resource type="PackedScene" uid="uid://b4qy88rj7e7fg" path="res://assets/characters/eumling/mini_eumling/conventional_logik/conventional_flame_vfx.tscn" id="8_24uko"]
+[ext_resource type="ArrayMesh" uid="uid://dcl4af2pe0v4r" path="res://assets/characters/eumling/mini_eumling/investigativ_forschend/main_menu/investigativ_mini_main_menu_mesh.res" id="8_sijhe"]
 
 [node name="main_menu_sozial" unique_id=451026336 instance=ExtResource("1_i057j")]
 script = ExtResource("2_qbo4y")
-meshes = Array[Mesh]([ExtResource("3_8hq8f"), ExtResource("2_pntok"), ExtResource("5_pdxuy"), ExtResource("6_j0j45")])
+meshes = Dictionary[String, Mesh]({
+"A": ExtResource("3_8hq8f"),
+"C": ExtResource("7_ygeqr"),
+"E": ExtResource("2_pntok"),
+"I": ExtResource("8_sijhe"),
+"R": ExtResource("6_j0j45"),
+"S": ExtResource("5_pdxuy")
+})
 
 [node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Aramture_sozial/Skeleton3D" parent_id_path=PackedInt32Array(2119051333) index="1" unique_id=209898014]
 setting_count = 1
@@ -40,6 +50,18 @@ settings/0/joints/3/bone_name = "DEF_LEAF04"
 settings/0/joints/3/bone = 6
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Aramture_sozial/Skeleton3D" parent_id_path=PackedInt32Array(2119051333) index="2" unique_id=660828979]
+transform = Transform3D(-0.9999999, -1.6423867e-15, -6.2783306e-07, -2.8317373e-07, 0.89250666, 0.45103335, 5.603454e-07, 0.45103323, -0.8925067, -8.84882e-16, 0.19358656, -0.01190386)
+bone_name = "DEF_BODY"
+bone_idx = 1
+
+[node name="FlameAnchor" type="Node3D" parent="Aramture_sozial/Skeleton3D/BoneAttachment3D" index="0" unique_id=575510320]
+unique_name_in_owner = true
+transform = Transform3D(-0.8425021, 0.0041747573, -0.015571037, -0.0070606824, 0.7497269, 0.74460995, 0.011139389, 0.7909614, -0.7057098, -0.0009211966, 0.14567144, 0.05887807)
+visible = false
+
+[node name="Flame" parent="Aramture_sozial/Skeleton3D/BoneAttachment3D/FlameAnchor" index="0" unique_id=412218891 instance=ExtResource("8_24uko")]
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1992696736]
 autoplay = &"dance"
