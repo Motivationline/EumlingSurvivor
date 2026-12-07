@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dnpkx1sg04yw3"]
+
+[ext_resource type="PackedScene" uid="uid://prmdja25l6ej" path="res://assets/characters/eumling/main_menu_mini/main_menu_sozial.glb" id="1_i057j"]
+[ext_resource type="ArrayMesh" uid="uid://cnyfsnt0thjqy" path="res://assets/characters/eumling/mini_eumling/entrepreneurual_ehrgeiz/main_menu/entre_ehrgeiz_mesh.res" id="2_pntok"]
+[ext_resource type="Script" uid="uid://bn1433u1uoxrc" path="res://assets/characters/eumling/main_menu_mini/main_menu_sozial.gd" id="2_qbo4y"]
+[ext_resource type="ArrayMesh" uid="uid://ibhe0stbqtiv" path="res://assets/models/cage/mini_eumling_dummy/mini_eumling_model.res" id="3_8hq8f"]
+[ext_resource type="ArrayMesh" uid="uid://b0thccc1f00c0" path="res://assets/characters/eumling/mini_eumling/sozial_sozial/main_menu/sozial_mini_eumling_main_menu_mesh.res" id="5_pdxuy"]
+[ext_resource type="ArrayMesh" uid="uid://dhrcdvdkd5hgk" path="res://assets/characters/eumling/mini_eumling/realistisch_geschick/main_menu/mini_realistisch_main_menu_mesh.res" id="6_j0j45"]
+
+[node name="main_menu_sozial" unique_id=451026336 instance=ExtResource("1_i057j")]
+script = ExtResource("2_qbo4y")
+meshes = Array[Mesh]([ExtResource("3_8hq8f"), ExtResource("2_pntok"), ExtResource("5_pdxuy"), ExtResource("6_j0j45")])
+
+[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Aramture_sozial/Skeleton3D" parent_id_path=PackedInt32Array(2119051333) index="1" unique_id=209898014]
+setting_count = 1
+settings/0/root_bone_name = "DEF_LEAF01"
+settings/0/root_bone = 3
+settings/0/end_bone_name = "DEF_LEAF04"
+settings/0/end_bone = 6
+settings/0/extend_end_bone = false
+settings/0/center_from = 0
+settings/0/individual_config = false
+settings/0/rotation_axis = 3
+settings/0/radius/value = 0.02
+settings/0/radius/damping_curve = null
+settings/0/stiffness/value = 1.0
+settings/0/stiffness/damping_curve = null
+settings/0/drag/value = 0.4
+settings/0/drag/damping_curve = null
+settings/0/gravity/value = 0.0
+settings/0/gravity/damping_curve = null
+settings/0/gravity/direction = Vector3(0, -1, 0)
+settings/0/joints/0/bone_name = "DEF_LEAF01"
+settings/0/joints/0/bone = 3
+settings/0/joints/1/bone_name = "DEF_LEAF02"
+settings/0/joints/1/bone = 4
+settings/0/joints/2/bone_name = "DEF_LEAF03"
+settings/0/joints/2/bone = 5
+settings/0/joints/3/bone_name = "DEF_LEAF04"
+settings/0/joints/3/bone = 6
+settings/0/enable_all_child_collisions = true
+settings/0/exclude_collision_count = 0
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1992696736]
+autoplay = &"dance"
