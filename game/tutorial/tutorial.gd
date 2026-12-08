@@ -73,7 +73,7 @@ func initialize() -> void:
 	main_menu_instance = main_menu.instantiate()
 	main_menu_instance.find_child("EumlexButton").hide()
 	main_menu_instance.find_child("SettingsButton").hide()
-	main_menu_instance.find_child("paperOverlay").hide()
+	main_menu_instance.find_child("PaperOverlay").hide()
 	main_menu_instance.find_child("arrowOverlay").hide()
 	main_menu_instance.find_child("eumlingLogo").hide()
 	main_menu_instance.find_child("eumlingLogo2").hide()
@@ -173,7 +173,7 @@ func eumlex_close():
 
 func run_start():
 	progress = PROGRESS.START_RUN
-	main_menu_instance.find_child("paperOverlay").show()
+	main_menu_instance.find_child("PaperOverlay").show()
 	main_menu_instance.find_child("arrowOverlay").show()
 
 	var button = main_menu_instance.find_child("PlayButton")
