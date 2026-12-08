@@ -6,7 +6,7 @@ var is_on_mobile: bool = false
 ## What upgrade bonuses does the player get for each collected mini eumling
 var eumling_boni: Dictionary[Enum.EUMLING_TYPE, Upgrade] = {
 	Enum.EUMLING_TYPE.ARTISTIC: Upgrade.new(Enum.UPGRADE.MOVEMENT_SPEED, Enum.UPGRADE_METHOD.ABSOLUTE, 0.03, "%+.1f Geschwindigkeit", 10),
-	Enum.EUMLING_TYPE.CONVENTIONAL: Upgrade.new(Enum.UPGRADE.ATTACK_COOLDOWN, Enum.UPGRADE_METHOD.MULTIPLIER, 0.99, "%+.1f Angriffstempo", 10),
+	Enum.EUMLING_TYPE.CONVENTIONAL: Upgrade.new(Enum.UPGRADE.ATTACKS_PER_SECOND, Enum.UPGRADE_METHOD.ABSOLUTE, 0.1, "%+.1f Angriffe pro Sekunde"),
 	Enum.EUMLING_TYPE.ENTERPRISING: Upgrade.new(Enum.UPGRADE.RANGE, Enum.UPGRADE_METHOD.ABSOLUTE, 0.03, "%+.1f Reichweite", 10),
 	Enum.EUMLING_TYPE.INVESTIGATIVE: Upgrade.new(Enum.UPGRADE.CRIT_CHANCE, Enum.UPGRADE_METHOD.ABSOLUTE, 0.01, "%+.1f%% Kritische Trefferchance", 100),
 	Enum.EUMLING_TYPE.REALISTIC: Upgrade.new(Enum.UPGRADE.DAMAGE, Enum.UPGRADE_METHOD.ABSOLUTE, 2, "%+d Schaden"),

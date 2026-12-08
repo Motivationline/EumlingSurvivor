@@ -319,7 +319,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 func shoot():
 	if not attack_cooldown.is_stopped(): return
 	anim_player.set("parameters/Shoot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	var cooldown = get_value(Enum.UPGRADE.ATTACK_COOLDOWN)
+	var cooldown = 1.0 / get_value(Enum.UPGRADE.ATTACKS_PER_SECOND)
 	attack_cooldown.start(cooldown)
 	attack_spawner.spawn(self, eumling_visuals)
 	%AttackVisual.on_cooldown = true
@@ -341,7 +341,7 @@ func level_completed(level: Level) -> void:
 		if ability is Ability:
 			ability.level_completed()
 
-func level_start() -> void:
+func level_start() -> void:                                                                                                 
 	clear_temporary_upgrades()
 	for ability in %SpecialAbilities.get_children():
 		if ability is Ability:
