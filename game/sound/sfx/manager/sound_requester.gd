@@ -1,7 +1,6 @@
 class_name SoundRequester extends Node
 
 @export var anim_tree:AnimationTree
-@export var paint_buff:PackedScene
 signal play_sound(sound:Variant, focus: bool, persistent: bool)
 signal stop_sound(sound:Variant)
 

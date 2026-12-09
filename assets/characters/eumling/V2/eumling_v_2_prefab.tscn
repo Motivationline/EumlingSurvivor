@@ -82,7 +82,6 @@ node_connections = [&"output", 0, &"DeathOneShot", &"Shoot", 0, &"Idle-Walk", &"
 [node name="Eumling_v2" unique_id=1253576350 node_paths=PackedStringArray("anim_tree") instance=ExtResource("1_qpw4l")]
 script = ExtResource("2_2pu6i")
 anim_tree = NodePath("AnimationTree")
-paint_buff = ExtResource("6_4icu7")
 
 [node name="spring_bone_one" type="SpringBoneSimulator3D" parent="Eumling_Armature/Skeleton3D" parent_id_path=PackedInt32Array(786728158) index="1" unique_id=1304950153]
 transform = Transform3D(-0.9984086, -0.055527166, -0.009837801, -0.052501827, 0.8516094, 0.52154064, -0.020581663, 0.5212274, -0.8531691, 0.011468625, 0.13743576, 0.11815087)
@@ -248,3 +247,6 @@ size = Vector3(0.5, 0.05, 0.5)
 
 [node name="PaintBuffAnchor" type="Node3D" parent="." index="4" unique_id=1359183969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24652463, 0)
+visible = false
+
+[node name="PaintBuffVFX" parent="PaintBuffAnchor" index="0" unique_id=2074811854 instance=ExtResource("6_4icu7")]
