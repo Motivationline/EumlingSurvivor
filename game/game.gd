@@ -80,9 +80,8 @@ func _load_level():
 			end_run()
 			return
 		if Data.game_data.run_completed:
-			$AreaChoiceOverlay/GameCompleteOverlay.show()
-			await get_tree().create_timer(3).timeout
-			$AreaChoiceOverlay/GameCompleteOverlay.hide()
+			%WinScreen.setup()
+			await %WinScreen.close
 			end_run()
 			return
 		Data.game_data.levels_to_load = [ {id = "res://game/levels/start_level.tscn", difficulty = 0}]
