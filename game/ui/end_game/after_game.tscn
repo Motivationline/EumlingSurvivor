@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://ce3uevtwoe7te" path="res://global/settings/graphics_settings_component_global_illumination.gd" id="9_nlk6d"]
 [ext_resource type="Texture2D" uid="uid://rvydbyntrvex" path="res://assets/ui/Buttons/focus_button.png" id="10_j7gi6"]
 [ext_resource type="Script" uid="uid://b12g0nyew0m0i" path="res://global/settings/graphics_settings_component_shadow.gd" id="10_voslj"]
+[ext_resource type="Texture2D" uid="uid://d0cgb15dxsdbc" path="res://assets/ui/pop_up/star_icon.png" id="18_7n7ge"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="20_8645g"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="21_mv8yi"]
 [ext_resource type="AudioStream" uid="uid://bqld1bdh6vsr0" path="res://assets/sound/ui/eumlex/turn_page_1.wav" id="22_y4pqu"]
@@ -67,6 +68,10 @@ metadata/_custom_type_script = "uid://pamwcg5vfvvr"
 [sub_resource type="Compositor" id="Compositor_7n7ge"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_1mmqs"), SubResource("CompositorEffect_y8sgn")])
 
+[sub_resource type="Gradient" id="Gradient_k1fqk"]
+offsets = PackedFloat32Array(0, 0.61764705, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nlk6d"]
 streams_count = 3
 stream_0/stream = ExtResource("22_y4pqu")
@@ -87,8 +92,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LeavesParticle" parent="BaseControl" unique_id=1150521916 instance=ExtResource("2_ppt3b")]
+z_index = -3
 
 [node name="background_blurr" type="ColorRect" parent="BaseControl" unique_id=1722698020]
+z_index = -2
 material = SubResource("ShaderMaterial_j7gi6")
 layout_mode = 1
 anchors_preset = 15
@@ -262,6 +269,7 @@ grow_vertical = 2
 
 [node name="EumlexInfoPage" parent="BaseControl/NewEumlingInfo" unique_id=1340831237 instance=ExtResource("4_21ups")]
 unique_name_in_owner = true
+self_modulate = Color(1.1401925, 1.1401925, 1.1401925, 1)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -285,6 +293,37 @@ flip_h = true
 [node name="AnimatedButton" type="Node" parent="BaseControl/NewEumlingInfo/Arrow" unique_id=1836947568]
 script = ExtResource("6_6ekap")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="FrameReveal" type="TextureRect" parent="BaseControl/NewEumlingInfo" unique_id=1654121800]
+clip_children = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47300002
+anchor_top = 0.12100001
+anchor_right = 0.90000004
+anchor_bottom = 0.952
+offset_left = -0.16003418
+offset_top = 0.31999207
+offset_right = -36.000122
+offset_bottom = -58.160034
+scale = Vector2(1.0470295, 1.0470295)
+mouse_filter = 2
+texture = ExtResource("3_k4jjj")
+
+[node name="RevealFlash" type="ColorRect" parent="BaseControl/NewEumlingInfo/FrameReveal" unique_id=1938621693]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.98013353
+anchor_bottom = 1.0116451
+offset_right = 15.575317
+offset_bottom = -9.770203
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.98013353, 1.0116451)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="ContinueButton" type="TextureButton" parent="BaseControl" unique_id=1771217320 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
@@ -333,6 +372,28 @@ metadata/_custom_type_script = "uid://ciiwsqka3sxfa"
 [node name="AnimatedButton" type="Node" parent="BaseControl/ContinueButton" unique_id=732913281]
 script = ExtResource("6_6ekap")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="RevealParticles" type="CPUParticles2D" parent="BaseControl" unique_id=2137829921]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(1311, 487)
+emitting = false
+amount = 20
+texture = ExtResource("18_7n7ge")
+lifetime = 3.0
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.3
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+scale_amount_min = 0.3
+scale_amount_max = 0.8
+color_ramp = SubResource("Gradient_k1fqk")
 
 [node name="WorkInProgressLabel" type="Label" parent="." unique_id=1614086895]
 visible = false
