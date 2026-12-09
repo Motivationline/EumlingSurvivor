@@ -167,13 +167,12 @@ radius = 0.2175806
 [sub_resource type="SphereShape3D" id="SphereShape3D_jdal5"]
 radius = 0.29232824
 
-[node name="Charger_Complex" unique_id=1898691 node_paths=PackedStringArray("hitbox", "hurtbox", "additional_hurtboxes") instance=ExtResource("1_ryjt0")]
+[node name="Charger_Complex" unique_id=1898691 node_paths=PackedStringArray("hitbox", "hurtbox") instance=ExtResource("1_ryjt0")]
 collision_mask = 513
 health = 250.0
 difficulty_scaler = SubResource("Resource_jdal5")
 hitbox = NodePath("hitboxBase")
 hurtbox = NodePath("Hurtbox")
-additional_hurtboxes = [NodePath("Hurtbox")]
 
 [node name="StateMachine" parent="." index="1" unique_id=2093753398 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("MoveNormally/MoveHorizontalVerticalState")
