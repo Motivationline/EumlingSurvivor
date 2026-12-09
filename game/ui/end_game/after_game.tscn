@@ -23,8 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="21_mv8yi"]
 [ext_resource type="AudioStream" uid="uid://bqld1bdh6vsr0" path="res://assets/sound/ui/eumlex/turn_page_1.wav" id="22_y4pqu"]
 [ext_resource type="AudioStream" uid="uid://c566ln2yrk8qp" path="res://assets/sound/ui/eumlex/turn_page_2.wav" id="23_7n7ge"]
-[ext_resource type="AudioStream" uid="uid://dhqks5w0rsljb" path="res://assets/sound/ui/results_screen/HitI.wav" id="23_8b870"]
 [ext_resource type="AudioStream" uid="uid://clwklgmnbplu2" path="res://assets/sound/ui/eumlex/turn_page_3.wav" id="24_k1fqk"]
+[ext_resource type="AudioStream" uid="uid://c73wrendbsmb4" path="res://assets/sound/ui/results_screen/Fanfare.wav" id="25_y4pqu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j7gi6"]
 shader = ExtResource("2_m0551")
@@ -356,8 +356,9 @@ metadata/_custom_type_script = "uid://fxqs1lioec3e"
 stream = SubResource("AudioStreamRandomizer_nlk6d")
 volume_db = -4.0
 
-[node name="HitI" parent="SoundEffectManager" unique_id=726762757 instance=ExtResource("21_mv8yi")]
-stream = ExtResource("23_8b870")
+[node name="Fanfare" parent="SoundEffectManager" unique_id=726762757 instance=ExtResource("21_mv8yi")]
+stream = ExtResource("25_y4pqu")
+volume_db = 0.0
 
 [connection signal="pressed" from="BaseControl/Stats/Arrow" to="." method="_on_forward_arrow_pressed"]
 [connection signal="pressed" from="BaseControl/NewEumlingInfo/Arrow" to="." method="_on_back_arrow_pressed"]

@@ -25,7 +25,8 @@ func _click() -> void:
 		results[progress].appear()
 	elif progress == results.size():
 		# show eumling page result
-		%SoundEffectManager.play_sound("PageTurn")
+		%SoundEffectManager.play_sound(["PageTurn", "Fanfare"])
+		
 		%NewEumlingInfo.show()
 		%ContinueButton.show()
 		%Stats.hide()
