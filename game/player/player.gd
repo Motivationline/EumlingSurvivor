@@ -382,6 +382,8 @@ func upgrade_area_enter(upgrade: Upgrade) -> void:
 	if amount == 0:
 		add_upgrade(upgrade, true)
 	upgrade_area_upgrades.set(upgrade, amount + 1)
+	if upgrade.type == Enum.UPGRADE.DAMAGE:
+		eumling_visuals.find_child("PaintBuffAnchor").show()
 
 func upgrade_area_exit(upgrade: Upgrade) -> void:
 	if not upgrade_area_upgrades.has(upgrade): return
@@ -392,3 +394,5 @@ func upgrade_area_exit(upgrade: Upgrade) -> void:
 		remove_temporary_upgrade(upgrade)
 	else:
 		upgrade_area_upgrades.set(upgrade, amount - 1)
+	if upgrade.type == Enum.UPGRADE.DAMAGE:
+		eumling_visuals.find_child("PaintBuffAnchor").hide()
