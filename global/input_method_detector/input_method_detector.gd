@@ -33,16 +33,7 @@ func _input(event):
 
 func refresh_sensitive_nodes() -> void:
 	sensitive_nodes = get_tree().get_nodes_in_group("InputMethodSensitive")
-	if current_input_method == INPUT_METHOD.CONTROLLER:
-		activate_button_icons()
-	else:
-		deactivate_button_icons()
-
-
-func switch_input_method(_new_method: INPUT_METHOD) -> void:
-	current_input_method = _new_method
-	refresh_sensitive_nodes()
-	match _new_method:
+	match current_input_method:
 		INPUT_METHOD.MOBILE:
 			deactivate_button_icons()
 			#print("switching to mobile")
@@ -52,6 +43,11 @@ func switch_input_method(_new_method: INPUT_METHOD) -> void:
 		INPUT_METHOD.KEYBOARD:
 			deactivate_button_icons()
 			#print("switching to keyboard and mouse")
+
+
+func switch_input_method(_new_method: INPUT_METHOD) -> void:
+	current_input_method = _new_method
+	refresh_sensitive_nodes()
 	update_shifters()
 
 
