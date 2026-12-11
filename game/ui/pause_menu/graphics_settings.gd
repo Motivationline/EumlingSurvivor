@@ -103,3 +103,7 @@ func _on_depth_of_field_option_item_selected(index: int) -> void:
 func _on_global_illumination_option_item_selected(index: int) -> void:
 	var option_value = global_illumination_option.get_item_id(index)
 	GraphicsSettings.set_setting(GraphicsSettings.SETTING.GLOBAL_ILLUMINATION, option_value)
+
+
+func _on_foldable_container_focus_entered():
+	%ScrollContainer.scroll_vertical = 0
