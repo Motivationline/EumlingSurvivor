@@ -22,22 +22,22 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nrix6"]
 render_priority = 0
 shader = ExtResource("2_sru0f")
+shader_parameter/billboard = false
 shader_parameter/backlight = Color(0.5, 0.5, 0.5, 1)
 shader_parameter/color_tip = Color(0, 0.23899674, 2.4065375e-08, 1)
 shader_parameter/color_base = Color(0.081022345, 0.124861084, 0.0019904112, 1)
 shader_parameter/blade_bend_angle = 0.0
 shader_parameter/blade_width = 1.0
 shader_parameter/variation_noise = SubResource("NoiseTexture2D_pmikj")
-shader_parameter/variation_noise_scale = 5.0
+shader_parameter/variation_frequency = 0.2
 shader_parameter/blade_size_min = 1.55
 shader_parameter/blade_size_max = 0.445
 shader_parameter/wind_noise = SubResource("NoiseTexture2D_qyh7c")
-shader_parameter/wind_noise_scale = 0.1
-shader_parameter/wind_direction = Vector3(3, 3, 0)
+shader_parameter/wind_frequency = 0.1
 shader_parameter/wind_speed = 0.0770000036575
 shader_parameter/wind_bend_angle = 2.60000003874312
 
 [node name="grass__v2" unique_id=1004214924 instance=ExtResource("1_vdf5s")]
 
-[node name="Plane_004" parent="." index="0" unique_id=402263627]
+[node name="Plane_004" parent="." index="0" unique_id=1905007909]
 surface_material_override/0 = SubResource("ShaderMaterial_nrix6")

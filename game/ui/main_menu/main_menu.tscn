@@ -164,12 +164,6 @@
 [ext_resource type="Texture2D" uid="uid://dyv3i8xpelj4l" path="res://assets/ui/startScreen/animated_paper/animated_paper0060.png" id="123_7kp0e"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="128_auv8r"]
 [ext_resource type="Texture2D" uid="uid://vxp35wsb3lwk" path="res://assets/ui/Map/BackdropMap.png" id="155_3h2ta"]
-[ext_resource type="ArrayMesh" uid="uid://ibhe0stbqtiv" path="res://assets/models/cage/mini_eumling_dummy/mini_eumling_model.res" id="165_sv62k"]
-[ext_resource type="ArrayMesh" uid="uid://cnyfsnt0thjqy" path="res://assets/characters/eumling/mini_eumling/entrepreneurual_ehrgeiz/main_menu/entre_ehrgeiz_mesh.res" id="166_0luw7"]
-[ext_resource type="ArrayMesh" uid="uid://b0thccc1f00c0" path="res://assets/characters/eumling/mini_eumling/sozial_sozial/main_menu/sozial_mini_eumling_main_menu_mesh.res" id="167_rd6x8"]
-[ext_resource type="ArrayMesh" uid="uid://rpy7xlru4itw" path="res://assets/characters/eumling/mini_eumling/conventional_logik/main_menu/conventional_mini_main_menu_mesh.res" id="168_gpqlk"]
-[ext_resource type="ArrayMesh" uid="uid://c2hi5iiu27ur5" path="res://assets/characters/eumling/mini_eumling/realistisch_geschick/main_menu/mini_realistisch_main_menu_mesh.res" id="169_g8q5s"]
-[ext_resource type="ArrayMesh" uid="uid://c0iwnwy0uhy8a" path="res://assets/characters/eumling/mini_eumling/investigativ_forschend/main_menu/investigativ_mini_main_menu_mesh.res" id="170_i5s5f"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_0bhyy"]
 dof_blur_far_distance = 54.35
@@ -790,9 +784,6 @@ vertex_color_is_srgb = true
 albedo_texture = ExtResource("19_oup2s")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_hutre"]
 
@@ -815,9 +806,6 @@ vertex_color_is_srgb = true
 albedo_texture = ExtResource("24_705nu")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_d7anh"]
 
@@ -843,9 +831,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("25_nekgt")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 
@@ -866,9 +851,6 @@ vertex_color_is_srgb = true
 albedo_texture = ExtResource("25_w4r1y")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="Curve" id="Curve_w4r1y"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3827073), 0.0, 0.0, 0, 0]
@@ -1541,135 +1523,39 @@ transform = Transform3D(-0.4885124, -0.34995764, 0.7993032, 0.027202994, 0.90949
 
 [node name="main_menu_sozial" parent="." unique_id=451026336 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.25645596, 0, 0.42922062, 0, 0.5, 0, -0.42922062, 0, 0.25645596, 9.027449, 0.0061601102, 1.9727275)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial2" parent="." unique_id=932399574 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.15688312, 0, -0.4747501, 0, 0.5, 0, 0.4747501, 0, 0.15688312, 8.597811, 0.0061601102, 1.0317231)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial3" parent="." unique_id=82487284 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.49002707, 0, -0.09936528, 0, 0.5, 0, 0.09936528, 0, -0.49002707, 8.9747095, -0.0018102229, -1.3254862)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial4" parent="." unique_id=939321372 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.49909365, 0, -0.030091748, 0, 0.5, 0, 0.030091748, 0, -0.49909365, 9.110779, -0.0018101931, -1.2310749)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial7" parent="." unique_id=1400942652 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.2732786, 0, -0.41871086, 0, 0.5, 0, 0.41871086, 0, -0.2732786, 8.647492, -0.0018101931, -0.6806793)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial8" parent="." unique_id=645466715 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.34800214, 0, 0.3590188, 0, 0.5, 0, -0.3590188, 0, -0.34800214, 9.546269, -0.0018101931, 0.8848824)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial12" parent="." unique_id=672877034 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.084361896, 0, -0.49283165, 0, 0.5, 0, 0.49283165, 0, -0.084361896, 9.114471, -0.0018101931, 0.81638885)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial5" parent="." unique_id=1908644326 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.18098348, 0, -0.46609545, 0, 0.5, 0, 0.46609545, 0, -0.18098348, 9.3100195, -0.0018102527, -1.4737428)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial6" parent="." unique_id=1251016149 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.2567985, 0, 0.42901576, 0, 0.5, 0, -0.42901576, 0, 0.2567985, 9.580549, -0.0018102527, -1.2101526)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial9" parent="." unique_id=269315679 instance=ExtResource("23_hutre")]
 transform = Transform3D(-0.22014894, 0, 0.44892585, 0, 0.5, 0, -0.44892585, 0, -0.22014894, 10.501202, -0.0018099546, 1.3099597)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial11" parent="." unique_id=2070686715 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.36065894, 0, -0.34630206, 0, 0.5, 0, 0.34630206, 0, 0.36065894, 10.333593, -0.0018099546, 1.6273385)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [node name="main_menu_sozial10" parent="." unique_id=749123073 instance=ExtResource("23_hutre")]
 transform = Transform3D(0.09987986, 0, -0.48992246, 0, 0.5, 0, 0.48992246, 0, 0.09987986, 8.646859, -0.0018102527, 2.1455097)
-meshes = Dictionary[String, Mesh]({
-"A": ExtResource("165_sv62k"),
-"C": ExtResource("168_gpqlk"),
-"E": ExtResource("166_0luw7"),
-"I": ExtResource("170_i5s5f"),
-"R": ExtResource("169_g8q5s"),
-"S": ExtResource("167_rd6x8")
-})
 
 [connection signal="tree_entered" from="." to="UIOverlay/StaticUI/PlayButton" method="grab_focus" flags=3 binds= [false]]
 [connection signal="pressed" from="UIOverlay/StaticUI/EumlexButton" to="." method="_on_eumlex_button_pressed"]

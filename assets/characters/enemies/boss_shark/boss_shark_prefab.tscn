@@ -26,9 +26,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = SubResource("AnimatedTexture_jtk2f")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="Curve" id="Curve_qrcxc"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.800247, 0.0, 0, 0]
@@ -160,9 +157,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("6_jtk2f")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_kl2jc"]
 
@@ -181,9 +175,6 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="PrismMesh" id="PrismMesh_dw5fl"]
 
@@ -217,8 +208,7 @@ colors = PackedColorArray(1.7121319, 0.76296145, 0, 1, 1.753959, 0.4108141, 0, 1
 [node name="BossShark" unique_id=600562415 instance=ExtResource("1_f8085")]
 script = ExtResource("2_dw5fl")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(225970840) index="0" unique_id=1624408568]
-transform = Transform3D(1, -4.5696025e-16, -1.7763568e-15, 1.7763568e-15, 1.6817792e-08, 1, -4.569602e-16, -1, 1.6817792e-08, 7.3285915e-16, -0.00031661987, -2.1370606)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(740412130) index="0" unique_id=1624408568]
 bone_name = "DEF_TAILFIN"
 bone_idx = 5
 
@@ -230,10 +220,7 @@ lifetime = 0.3
 process_material = SubResource("ParticleProcessMaterial_tdynr")
 draw_pass_1 = SubResource("QuadMesh_mwvhb")
 
-[node name="shark_mesh" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(225970840) index="1" unique_id=116822943]
-skeleton = NodePath("..")
-
-[node name="AnimationPlayer" parent="." index="1" unique_id=686731500]
+[node name="AnimationPlayer" parent="." index="1" unique_id=166281398]
 autoplay = &"fin_walk"
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=75202033]
@@ -242,6 +229,7 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/Transition/current_state = "fin_walk"
 parameters/Transition/transition_request = ""
 parameters/Transition/current_index = 1
+parameters/Transition/observer = null
 
 [node name="Swimtrail" type="Node3D" parent="." index="3" unique_id=726906561]
 

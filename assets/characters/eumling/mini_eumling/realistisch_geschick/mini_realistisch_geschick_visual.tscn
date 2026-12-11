@@ -55,10 +55,33 @@ node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"Animation", &"
 
 [node name="mini_realistisch_geschick" unique_id=534649951 instance=ExtResource("1_d0mpk")]
 
-[node name="mini_eumling_geschick" parent="Aramture_geschick/Skeleton3D" parent_id_path=PackedInt32Array(560760195) index="0" unique_id=2102713894]
+[node name="Skeleton3D" parent="Aramture_geschick" parent_id_path=PackedInt32Array(1443623282) index="0" unique_id=973502362]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+
+[node name="mini_eumling_geschick" parent="Aramture_geschick/Skeleton3D" index="0" unique_id=1415396083]
 layers = 2
 
-[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Aramture_geschick/Skeleton3D" parent_id_path=PackedInt32Array(560760195) index="1" unique_id=167951660]
+[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Aramture_geschick/Skeleton3D" index="1" unique_id=167951660]
 setting_count = 1
 settings/0/root_bone_name = "DEF_LEAF01"
 settings/0/root_bone = 3
@@ -94,8 +117,10 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/Transition/current_state = "idle"
 parameters/Transition/transition_request = ""
 parameters/Transition/current_index = 0
+parameters/Transition/observer = null
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
+parameters/OneShot/observer = null
 
 [node name="CelebrateSpawner" parent="." index="3" unique_id=1338398834 instance=ExtResource("2_2wgch")]

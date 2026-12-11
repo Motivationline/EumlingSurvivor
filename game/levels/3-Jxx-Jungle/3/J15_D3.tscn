@@ -6,14 +6,18 @@
 
 [node name="Level" unique_id=1578328013 instance=ExtResource("1_lqg5i")]
 
-[node name="sniper_complex_D2" parent="Enemies" parent_id_path=PackedInt32Array(1090473868) index="2" unique_id=1334356367 instance=ExtResource("3_22fxt")]
+[node name="sniper_complex_D2" parent="Enemies" parent_id_path=PackedInt32Array(1090473868) index="2" unique_id=1334356367 node_paths=PackedStringArray("on_hurt") instance=ExtResource("3_22fxt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.003963, 0, -3.0092676)
+on_hurt = [null, NodePath("Eventlisteners/PlayAnimationHurt")]
 
-[node name="sniper_complex_D2 2" parent="Enemies" parent_id_path=PackedInt32Array(1090473868) index="3" unique_id=1898691 instance=ExtResource("3_22fxt")]
+[node name="sniper_complex_D2 2" parent="Enemies" parent_id_path=PackedInt32Array(1090473868) index="3" unique_id=1898691 node_paths=PackedStringArray("on_hurt") instance=ExtResource("3_22fxt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9779158, 4.7683716e-07, 2.8454597)
+on_hurt = [null, NodePath("Eventlisteners/PlayAnimationHurt")]
 
 [node name="bomber_complex_D2" parent="Enemies" parent_id_path=PackedInt32Array(1090473868) index="4" unique_id=549142439 instance=ExtResource("3_wjob0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3014336, 4.7683716e-07, -1.714468)
 
 [node name="MiniEumlingRobot" parent="Robot" parent_id_path=PackedInt32Array(9488913) index="0" unique_id=1814085372]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.2967569, -4.7683716e-07, 4.2581086)
+
+[editable path="OffscreenViewport"]
