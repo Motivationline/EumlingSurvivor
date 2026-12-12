@@ -11,14 +11,14 @@ func _ready() -> void:
 
 
 func shift(_method: InputMethodDetector.INPUT_METHOD) -> void:
-	controller_nodes.hide()
-	mouse_keyboard_nodes.hide()
-	mobile_nodes.hide()
+	if controller_nodes: controller_nodes.hide()
+	if mouse_keyboard_nodes: mouse_keyboard_nodes.hide()
+	if mobile_nodes: mobile_nodes.hide()
 
 	match _method:
 		InputMethodDetector.INPUT_METHOD.CONTROLLER:
-			controller_nodes.show()
+			if controller_nodes: controller_nodes.show()
 		InputMethodDetector.INPUT_METHOD.KEYBOARD:
-			mouse_keyboard_nodes.show()
+			if mouse_keyboard_nodes: mouse_keyboard_nodes.show()
 		InputMethodDetector.INPUT_METHOD.MOBILE:
-			mobile_nodes.show()
+			if mobile_nodes: mobile_nodes.show()
