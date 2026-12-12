@@ -232,6 +232,7 @@ func run_shoot():
 		quest_text += " indem du mit einer der Schultertasten schießt"
 	show_quest(quest_text)
 	var rock = tutorial_level.find_child("Breakables").get_child(0)
+	rock.health = 100.0
 	rock.died.connect(func():
 		await complete_quest()
 		run_hit()
