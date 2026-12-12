@@ -91,9 +91,9 @@ func _shortcut_input(event) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible:
-		if event.is_action_pressed("cycle_ui_left"):
+		if Input.is_action_just_pressed_by_event("cycle_ui_left", event):
 			cycle_page(-1)
-		elif event.is_action_pressed("cycle_ui_right"):
+		elif Input.is_action_just_pressed_by_event("cycle_ui_right", event):
 			cycle_page(1)
 		if event.is_action_pressed("close_menu"):
 			_on_close_button_pressed()

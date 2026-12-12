@@ -17,7 +17,6 @@ func _ready() -> void:
 	%CloseButton.focus_neighbor_bottom = %Graphics.quality_preset_option.get_path()
 	
 	
-	
 	graphics_settings_controls = [
 		%Graphics.quality_preset_option,
 		%Graphics.render_scale_slider,
@@ -47,7 +46,7 @@ func _on_settings_tab_container_tab_changed(tab: int) -> void:
 
 func _unhandled_input(event):
 	if visible:
-		if event.is_action_pressed("cycle_ui_left") or event.is_action_pressed("cycle_ui_right"):
+		if Input.is_action_just_pressed_by_event("cycle_ui_left", event) or Input.is_action_just_pressed_by_event("cycle_ui_right", event):
 			if tabContainer.current_tab == TABS.GRAPHICS:
 				tabContainer.current_tab = TABS.SOUND
 			else:
