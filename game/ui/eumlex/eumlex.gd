@@ -19,15 +19,19 @@ var close_button_neighbours: Array[EumlingButton]
 
 func _on_tab_pressed(tab: TextureButton):
 	if not tab: return
+	sound_effect_manager.play_sound("TurnPage")
 	current_tab = tab
+	show_tab(tab)
+
+
+
+func show_tab(tab:TextureButton) -> void:
 	var panel = tabs_and_containers.get(tab)
 	if not panel: return
 	highlight_marker(tab)
 	show_page(panel)
-	sound_effect_manager.play_sound("TurnPage")
 	panel.find_child("GridContainer").get_child(0).grab_focus()
 
-	
 # Display active page
 func show_page(active_page):
 	for page in tabs_and_containers.values():
@@ -62,8 +66,11 @@ func _on_close_button_pressed() -> void:
 
 func update_visuals():
 	sound_effect_manager.play_sound("Open")
+	
+	
 	_update_buttons()
 	_update_type_counters_and_new_markings()
+	show_tab(current_tab)
 	close_button.grab_focus()
 
 func _update_buttons():
@@ -138,6 +145,7 @@ func select_eumling(btn: EumlingButton, eumling: Eumling):
 		%EumlexInfo/EumlexInfoPage.show()
 		%EumlexInfo/EumlexInfoPage.set_info(eumling)
 		%EumlexInfo/EumlexInfoPageMissing.hide()
+		%EumlexInfo/EumlexInfoPage.activation_target = btn
 
 	if eumling.progress == Enum.EUMLING_UNLOCK_PROGRESS.UNLOCKED:
 		# reveal_new_eumling(eumling, btn)
@@ -151,6 +159,7 @@ func select_eumling(btn: EumlingButton, eumling: Eumling):
 # func _unhandled_key_input(event: InputEvent) -> void:
 # 	if event.is_action_pressed("debug_gamble"):
 # 		unlock_new_eumlings([randi_range(0, 5) as Enum.EUMLING_TYPE])
+
 
 func _update_type_counters_and_new_markings():
 	for type in eumling_type_and_container.keys():
