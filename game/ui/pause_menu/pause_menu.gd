@@ -8,6 +8,7 @@ signal return_home
 func _ready():
 	close ()
 	settings_menu.hidden.connect(get_focus)
+	settings_menu.hidden.connect(%BackpackScreen.show)
 	
 func _unhandled_input(event):
 	if event.is_action_pressed("scribbleOverlayUpgrade"):
@@ -48,5 +49,6 @@ func _on_home_button_pressed() -> void:
 	return_home.emit()
 
 func _on_settings_button_pressed() -> void:
+	%BackpackScreen.hide()
 	settings_menu.show()
 	settings_menu.get_focus()

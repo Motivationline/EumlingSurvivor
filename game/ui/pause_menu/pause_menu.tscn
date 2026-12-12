@@ -205,9 +205,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_062ls")
-sound_effect_manager = NodePath("Control/SoundEffectManager")
+sound_effect_manager = NodePath("BackpackScreen/SoundEffectManager")
 
-[node name="Control" type="Control" parent="." unique_id=379942321]
+[node name="BackpackScreen" type="Control" parent="." unique_id=379942321]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -215,7 +216,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundBlur" type="TextureRect" parent="Control" unique_id=1806676172]
+[node name="BackgroundBlur" type="TextureRect" parent="BackpackScreen" unique_id=1806676172]
 material = SubResource("ShaderMaterial_edo3p")
 layout_mode = 1
 anchors_preset = 15
@@ -225,31 +226,31 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CanvasTexture_7phrv")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=778095160]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackpackScreen" unique_id=778095160]
 root_node = NodePath("../EumlingInfo/BackdropBackpack")
 libraries/ = SubResource("AnimationLibrary_8i6dt")
 autoplay = &"animation_stickers"
 speed_scale = 0.488
 
-[node name="SoundEffectManager" type="Node3D" parent="Control" unique_id=939590480]
+[node name="SoundEffectManager" type="Node3D" parent="BackpackScreen" unique_id=939590480]
 process_mode = 2
 script = ExtResource("21_huhjg")
 metadata/_custom_type_script = "uid://fxqs1lioec3e"
 
-[node name="Open" parent="Control/SoundEffectManager" unique_id=451995016 instance=ExtResource("22_nmosl")]
+[node name="Open" parent="BackpackScreen/SoundEffectManager" unique_id=451995016 instance=ExtResource("22_nmosl")]
 stream = ExtResource("23_1tpup")
 volume_db = -6.0
 
-[node name="Close" parent="Control/SoundEffectManager" unique_id=1085865123 instance=ExtResource("22_nmosl")]
+[node name="Close" parent="BackpackScreen/SoundEffectManager" unique_id=1085865123 instance=ExtResource("22_nmosl")]
 stream = ExtResource("24_7cjl0")
 volume_db = -6.0
 
-[node name="SliderTick" parent="Control/SoundEffectManager" unique_id=1234115200 instance=ExtResource("22_nmosl")]
+[node name="SliderTick" parent="BackpackScreen/SoundEffectManager" unique_id=1234115200 instance=ExtResource("22_nmosl")]
 stream = SubResource("AudioStreamRandomizer_huhjg")
 volume_db = -8.0
 max_polyphony = 5
 
-[node name="HomeButton" type="TextureButton" parent="Control" unique_id=816544524 groups=["InputMethodSensitive"]]
+[node name="HomeButton" type="TextureButton" parent="BackpackScreen" unique_id=816544524 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 36.0
@@ -261,11 +262,11 @@ focus_neighbor_right = NodePath("../SettingsButton")
 focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("3_utddp")
 
-[node name="AnimatedButton" type="Node" parent="Control/HomeButton" unique_id=2057409802]
+[node name="AnimatedButton" type="Node" parent="BackpackScreen/HomeButton" unique_id=2057409802]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="PlayButton" type="TextureButton" parent="Control" unique_id=555258968 groups=["InputMethodSensitive"]]
+[node name="PlayButton" type="TextureButton" parent="BackpackScreen" unique_id=555258968 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1709.0
@@ -279,11 +280,11 @@ focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker
 shortcut = SubResource("Shortcut_vyndw")
 texture_normal = ExtResource("5_edo3p")
 
-[node name="AnimatedButton" type="Node" parent="Control/PlayButton" unique_id=356671733]
+[node name="AnimatedButton" type="Node" parent="BackpackScreen/PlayButton" unique_id=356671733]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="SettingsButton" type="TextureButton" parent="Control" unique_id=1715319797 groups=["InputMethodSensitive"]]
+[node name="SettingsButton" type="TextureButton" parent="BackpackScreen" unique_id=1715319797 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 296.0
 offset_top = 36.0
@@ -295,18 +296,18 @@ focus_neighbor_right = NodePath("../PlayButton")
 focus_neighbor_bottom = NodePath("../EumlingInfo/BackdropBackpack/EumlingSticker1")
 texture_normal = ExtResource("31_3yawr")
 
-[node name="AnimatedButton" type="Node" parent="Control/SettingsButton" unique_id=391459793]
+[node name="AnimatedButton" type="Node" parent="BackpackScreen/SettingsButton" unique_id=391459793]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="EumlingInfo" type="Control" parent="Control" unique_id=363656534 node_paths=PackedStringArray("unlocked_eumling_stickers")]
+[node name="EumlingInfo" type="Control" parent="BackpackScreen" unique_id=363656534 node_paths=PackedStringArray("unlocked_eumling_stickers")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 0
 script = ExtResource("12_41g3d")
 unlocked_eumling_stickers = [NodePath("BackdropBackpack/EumlingSticker1"), NodePath("BackdropBackpack/EumlingSticker2"), NodePath("BackdropBackpack/EumlingSticker3")]
 
-[node name="right_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=1292272712]
+[node name="right_arrow" type="TextureButton" parent="BackpackScreen/EumlingInfo" unique_id=1292272712]
 visible = false
 layout_mode = 0
 offset_left = 1767.0
@@ -319,11 +320,11 @@ focus_neighbor_right = NodePath("../left_arrow")
 focus_neighbor_bottom = NodePath("../left_arrow")
 texture_normal = ExtResource("25_kq7qj")
 
-[node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/right_arrow" unique_id=1383075594]
+[node name="AnimatedButton" type="Node" parent="BackpackScreen/EumlingInfo/right_arrow" unique_id=1383075594]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="left_arrow" type="TextureButton" parent="Control/EumlingInfo" unique_id=591294064]
+[node name="left_arrow" type="TextureButton" parent="BackpackScreen/EumlingInfo" unique_id=591294064]
 visible = false
 layout_mode = 0
 offset_left = 981.0
@@ -337,11 +338,11 @@ focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("25_kq7qj")
 flip_h = true
 
-[node name="AnimatedButton" type="Node" parent="Control/EumlingInfo/left_arrow" unique_id=1154368121]
+[node name="AnimatedButton" type="Node" parent="BackpackScreen/EumlingInfo/left_arrow" unique_id=1154368121]
 script = ExtResource("12_sfmqp")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="ripped_out_page" parent="Control/EumlingInfo" unique_id=1028725752 instance=ExtResource("29_kq7qj")]
+[node name="ripped_out_page" parent="BackpackScreen/EumlingInfo" unique_id=1028725752 instance=ExtResource("29_kq7qj")]
 layout_mode = 1
 offset_left = 1411.0001
 offset_top = 559.0
@@ -349,7 +350,7 @@ offset_right = 1411.0001
 offset_bottom = 559.0
 scale = Vector2(0.8381038, 0.8381038)
 
-[node name="BackdropBackpack" type="TextureRect" parent="Control/EumlingInfo" unique_id=860696233]
+[node name="BackdropBackpack" type="TextureRect" parent="BackpackScreen/EumlingInfo" unique_id=860696233]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -365,7 +366,7 @@ grow_vertical = 2
 scale = Vector2(0.7309895, 0.7309895)
 texture = ExtResource("1_1rr57")
 
-[node name="EumlingSticker1" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=963138109]
+[node name="EumlingSticker1" type="TextureButton" parent="BackpackScreen/EumlingInfo/BackdropBackpack" unique_id=963138109]
 layout_mode = 0
 offset_left = 361.15442
 offset_top = 143.64084
@@ -380,14 +381,14 @@ focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
 texture_focused = ExtResource("17_bwtpp")
 
-[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1" unique_id=1222625717]
+[node name="Mask" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker1" unique_id=1222625717]
 clip_children = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("17_sfmqp")
 
-[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker1/Mask" unique_id=2091649393]
+[node name="EumlingIcon" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker1/Mask" unique_id=2091649393]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -405,7 +406,7 @@ texture = ExtResource("18_8i6dt")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EumlingSticker2" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=1925753235]
+[node name="EumlingSticker2" type="TextureButton" parent="BackpackScreen/EumlingInfo/BackdropBackpack" unique_id=1925753235]
 layout_mode = 0
 offset_left = 715.46857
 offset_top = 288.6499
@@ -420,14 +421,14 @@ focus_neighbor_bottom = NodePath("../EumlingSticker3")
 texture_normal = ExtResource("2_062ls")
 texture_focused = ExtResource("17_bwtpp")
 
-[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2" unique_id=940783171]
+[node name="Mask" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker2" unique_id=940783171]
 clip_children = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("17_sfmqp")
 
-[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker2/Mask" unique_id=1339273512]
+[node name="EumlingIcon" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker2/Mask" unique_id=1339273512]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -444,7 +445,7 @@ texture = ExtResource("18_8i6dt")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EumlingSticker3" type="TextureButton" parent="Control/EumlingInfo/BackdropBackpack" unique_id=2089497161]
+[node name="EumlingSticker3" type="TextureButton" parent="BackpackScreen/EumlingInfo/BackdropBackpack" unique_id=2089497161]
 layout_mode = 0
 offset_left = 243.5055
 offset_top = 573.1957
@@ -455,18 +456,18 @@ scale = Vector2(1.6496218, 1.6496218)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../EumlingSticker1")
 focus_neighbor_right = NodePath("../EumlingSticker2")
-focus_neighbor_bottom = NodePath("../EumlingSticker3")
+focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("2_062ls")
 texture_focused = ExtResource("17_bwtpp")
 
-[node name="Mask" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3" unique_id=502465777]
+[node name="Mask" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker3" unique_id=502465777]
 clip_children = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("17_sfmqp")
 
-[node name="EumlingIcon" type="TextureRect" parent="Control/EumlingInfo/BackdropBackpack/EumlingSticker3/Mask" unique_id=1687189592]
+[node name="EumlingIcon" type="TextureRect" parent="BackpackScreen/EumlingInfo/BackdropBackpack/EumlingSticker3/Mask" unique_id=1687189592]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -496,8 +497,7 @@ offset_top = 934.0
 offset_bottom = 934.0
 animate = false
 
-[connection signal="pressed" from="Control/HomeButton" to="." method="_on_home_button_pressed"]
-[connection signal="pressed" from="Control/PlayButton" to="." method="_on_resume_button_pressed"]
-[connection signal="visibility_changed" from="Control/PlayButton" to="Control/PlayButton" method="grab_focus"]
-[connection signal="pressed" from="Control/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="hidden" from="Settings" to="Control" method="show"]
+[connection signal="pressed" from="BackpackScreen/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="BackpackScreen/PlayButton" to="." method="_on_resume_button_pressed"]
+[connection signal="visibility_changed" from="BackpackScreen/PlayButton" to="BackpackScreen/PlayButton" method="grab_focus"]
+[connection signal="pressed" from="BackpackScreen/SettingsButton" to="." method="_on_settings_button_pressed"]
