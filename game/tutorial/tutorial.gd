@@ -135,6 +135,7 @@ func eumlex_show():
 	progress = PROGRESS.EUMLEX_INTRO
 	eumlex_instance = eumlex.instantiate()
 	add_child(eumlex_instance)
+	eumlex_instance.close_button.disabled = true
 	await complete_quest()
 	await show_dialogue("eumlex_intro", false)
 	eumlex_click()
@@ -163,6 +164,7 @@ func eumlex_find():
 
 func eumlex_close():
 	progress = PROGRESS.EUMLEX_CLOSE
+	eumlex_instance.close_button.disabled = false
 	var button = eumlex_instance.find_child("CloseButton")
 	var pressed = func():
 		remove_child(eumlex_instance)
@@ -337,6 +339,9 @@ func player_died():
 	run_move()
 
 
+
+
+
 func darken_input_highlight_element(element: Control, callable: Callable, animate: bool = true) -> Callable:
 	var overlay = blocking_overlay.instantiate()
 	add_child(overlay)
@@ -356,6 +361,10 @@ func darken_input_highlight_element(element: Control, callable: Callable, animat
 		duplicated_element.pressed.connect(cleanup)
 
 	overlay.add_child(duplicated_element)
+	duplicated_element.focus_neighbor_bottom = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_left = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_right = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_top = duplicated_element.get_path()
 	duplicated_element.set_global_position(element.global_position)
 	duplicated_element.set_size(element.size)
 	duplicated_element.call_deferred("grab_focus")
