@@ -23,6 +23,8 @@ func reload() -> void:
 	player_upgrades.clear()
 	active_mini_eumlings.clear()
 	upgrade_path_progress.clear()
+	unlocked_mini_eumlings.clear()
+	
 	levels_to_load.clear()
 	total_upgrades = 0
 	
@@ -46,7 +48,6 @@ func reload() -> void:
 		for key in data.riasec_progress.keys():
 			riasec_progress.set(float(key), data.riasec_progress[key])
 	if data.has("unlocked_mini_eumlings"):
-		unlocked_mini_eumlings.clear()
 		for id in data.unlocked_mini_eumlings:
 			for type in Data.eumlings.keys():
 				var eumling_candidates: Array = Data.eumlings.get(type)
