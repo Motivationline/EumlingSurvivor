@@ -12,6 +12,7 @@ var difficulty: int:
 		return active_mini_eumlings.size()
 var riasec_progress: Dictionary[Enum.EUMLING_TYPE, float]
 var last_stage: bool = false
+var run_started: bool = false
 var run_completed: bool = false
 
 func _init() -> void:
@@ -45,6 +46,7 @@ func reload() -> void:
 		for key in data.riasec_progress.keys():
 			riasec_progress.set(float(key), data.riasec_progress[key])
 	if data.has("unlocked_mini_eumlings"):
+		unlocked_mini_eumlings.clear()
 		for id in data.unlocked_mini_eumlings:
 			for type in Data.eumlings.keys():
 				var eumling_candidates: Array = Data.eumlings.get(type)
@@ -52,7 +54,9 @@ func reload() -> void:
 				if index >= 0:
 					unlocked_mini_eumlings.append(eumling_candidates[index])
 					break;
-		prints(unlocked_mini_eumlings)
+	if data.has("run_started"):
+		run_started = data.run_started
+
 
 
 func save():
@@ -65,9 +69,11 @@ func save():
 			"upgrade_path_progress": upgrade_path_progress.duplicate(),
 			"levels_to_load": levels_to_load.duplicate(),
 			"riasec_progress": riasec_progress.duplicate(),
-			"unlocked_mini_eumlings": unlocked_mini_eumlings.map(func(element: Eumling): return element.id)
+			"unlocked_mini_eumlings": unlocked_mini_eumlings.map(func(element: Eumling): return element.id),
+			"run_started": run_started
 		}
 	)
+
 
 func get_eumling_amount(type: Enum.EUMLING_TYPE) -> int:
 	return active_mini_eumlings.count(type)
@@ -81,6 +87,7 @@ func reset():
 	unlocked_mini_eumlings.clear()
 	last_stage = false
 	run_completed = false
+	run_started = false
 
 func get_riasec_progress_as_sorted_array() -> Array:
 	var riasec_progress_array: Array = []
