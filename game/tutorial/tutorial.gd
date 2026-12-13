@@ -78,6 +78,7 @@ func initialize() -> void:
 	main_menu_instance.find_child("eumlingLogo").hide()
 	main_menu_instance.find_child("eumlingLogo2").hide()
 	main_menu_instance.find_child("PlayButton").hide()
+	main_menu_instance.find_child("ContinueButton").hide()
 	main_menu_instance.find_child("main_menu_sozial").hide()
 	dialogue = load("uid://byfbiojxgb3wn")
 	eumlex = load("uid://ba2ayes40wtdh")
@@ -112,7 +113,6 @@ func start() -> void:
 	await video_instance.finished
 	GlobalMusicManager.request_music(SongList.TRACK.TUTORIAL,MusicTransition.fade_and_start(1),true,SongList.ENVNOISE.NOTHING)
 	add_child(main_menu_instance)
-	main_menu_instance.find_child("ContinueButton").hide()
 	remove_child(video_instance)
 	main_menu_instance.find_child("IntroButton").hide()
 	main_menu_instance.find_child("Settings").hide()
@@ -301,7 +301,6 @@ func return_to_main_menu():
 	
 	
 	add_child(main_menu_instance)
-	main_menu_instance.find_child("ContinueButton").hide()
 	GlobalMusicManager.set_environment_noise(SongList.ENVNOISE.NOTHING)
 	var btn: TextureButton = main_menu_instance.find_child("EumlexButton")
 	darken_input_highlight_element(btn, func():
