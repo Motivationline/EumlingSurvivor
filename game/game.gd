@@ -42,6 +42,7 @@ func start_new_run():
 	Data.game_data.reset()
 	_setup_player()
 	GlobalMusicManager.fade_out(4.0,true)
+	Data.game_data.run_started = true
 	await _load_level()
 
 func play_select_levels(levels):
