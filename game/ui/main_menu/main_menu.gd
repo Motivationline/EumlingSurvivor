@@ -53,7 +53,7 @@ func _on_eumlex_button_pressed() -> void:
 	# SaveData.set_data("unlocked_mini_eumlings", Data._unlocked_mini_eumlings)
 
 func update_continue_button():
-	if Data.game_data and Data.game_data.levels_to_load.size() > 0:
+	if Data.game_data and not Data.game_data.run_completed and Data.game_data.run_started:
 		%ContinueButton.show()
 	else:
 		%ContinueButton.hide()
