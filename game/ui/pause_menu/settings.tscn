@@ -102,6 +102,8 @@ theme_override_styles/tab_selected = SubResource("StyleBoxTexture_2c6fv")
 current_tab = 0
 tabs_rearrange_group = 0
 tab_focus_mode = 0
+tab_0/title = "Grafik"
+tab_1/title = "Musik"
 
 [node name="Graphics" parent="SettingsTabContainer" unique_id=590519214 groups=["InputMethodSensitive"] instance=ExtResource("5_tc4lx")]
 unique_name_in_owner = true
@@ -111,6 +113,7 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 metadata/_tab_index = 0
+metadata/_tab_name = "Grafik"
 
 [node name="Sound" type="MarginContainer" parent="SettingsTabContainer" unique_id=1624838640 node_paths=PackedStringArray("pause_menu", "music_slider", "sfx_slider", "ambience_slider", "sound_effect_manager", "slider_tick_stream_player") groups=["InputMethodSensitive"]]
 visible = false
@@ -129,6 +132,7 @@ ambience_slider = NodePath("SliderContainer/AmbienceContainer/AmbienceSlider")
 sound_effect_manager = NodePath("../../SoundEffectManager")
 slider_tick_stream_player = NodePath("../../SoundEffectManager/SliderTick")
 metadata/_tab_index = 1
+metadata/_tab_name = "Musik"
 
 [node name="SliderContainer" type="VBoxContainer" parent="SettingsTabContainer/Sound" unique_id=1241287887]
 layout_mode = 2
@@ -143,7 +147,7 @@ focus_neighbor_bottom = NodePath("../SFXContainer")
 
 [node name="MusicLabel" type="Label" parent="SettingsTabContainer/Sound/SliderContainer/MusicContainer" unique_id=465499769]
 layout_mode = 2
-text = "Music"
+text = "Musik"
 
 [node name="MusicSlider" type="HSlider" parent="SettingsTabContainer/Sound/SliderContainer/MusicContainer" unique_id=1043143527]
 unique_name_in_owner = true
@@ -163,7 +167,7 @@ focus_neighbor_bottom = NodePath("../AmbienceContainer")
 
 [node name="SFXLabel" type="Label" parent="SettingsTabContainer/Sound/SliderContainer/SFXContainer" unique_id=1022492361]
 layout_mode = 2
-text = "SFX"
+text = "Soundeffekte"
 
 [node name="SFXSlider" type="HSlider" parent="SettingsTabContainer/Sound/SliderContainer/SFXContainer" unique_id=1701948139]
 layout_mode = 2
@@ -183,7 +187,7 @@ focus_neighbor_bottom = NodePath(".")
 
 [node name="AmbienceLabel" type="Label" parent="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer" unique_id=1021539045]
 layout_mode = 2
-text = "Ambience"
+text = "Umgebung"
 
 [node name="AmbienceSlider" type="HSlider" parent="SettingsTabContainer/Sound/SliderContainer/AmbienceContainer" unique_id=730598819]
 layout_mode = 2

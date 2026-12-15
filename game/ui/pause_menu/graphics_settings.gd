@@ -12,10 +12,10 @@ extends Control
 func _ready() -> void:
 	if quality_preset_option:
 		quality_preset_option.clear()
-		quality_preset_option.add_item("Low", GraphicsSettings.QUALITY_PRESET.LOW)
-		quality_preset_option.add_item("Medium", GraphicsSettings.QUALITY_PRESET.MEDIUM)
-		quality_preset_option.add_item("High", GraphicsSettings.QUALITY_PRESET.HIGH)
-		quality_preset_option.add_item("Custom", GraphicsSettings.QUALITY_PRESET.CUSTOM)
+		quality_preset_option.add_item("Niedrig", GraphicsSettings.QUALITY_PRESET.LOW)
+		quality_preset_option.add_item("Mittel", GraphicsSettings.QUALITY_PRESET.MEDIUM)
+		quality_preset_option.add_item("Hoch", GraphicsSettings.QUALITY_PRESET.HIGH)
+		quality_preset_option.add_item("Selbstdefiniert", GraphicsSettings.QUALITY_PRESET.CUSTOM)
 		quality_preset_option.add_item("Retro", GraphicsSettings.QUALITY_PRESET.RETRO)
 		quality_preset_option.select(quality_preset_option.get_item_index(GraphicsSettings.get_quality_preset()))
 
@@ -27,30 +27,30 @@ func _ready() -> void:
 
 	if global_illumination_option:
 		global_illumination_option.clear()
-		global_illumination_option.add_item("Off", GraphicsSettings.GLOBAL_ILLUMINATION_OPTIONS.OFF)
+		global_illumination_option.add_item("Aus", GraphicsSettings.GLOBAL_ILLUMINATION_OPTIONS.OFF)
 		global_illumination_option.add_item("SSAO", GraphicsSettings.GLOBAL_ILLUMINATION_OPTIONS.SSAO)
 		global_illumination_option.select(global_illumination_option.get_item_index(GraphicsSettings.get_setting(GraphicsSettings.SETTING.GLOBAL_ILLUMINATION)))
 
 	if shadow_option:
 		shadow_option.clear()
-		shadow_option.add_item("Off", GraphicsSettings.SHADOW_OPTIONS.OFF)
-		shadow_option.add_item("Low", GraphicsSettings.SHADOW_OPTIONS.LOW)
-		shadow_option.add_item("Medium", GraphicsSettings.SHADOW_OPTIONS.MEDIUM)
-		shadow_option.add_item("High", GraphicsSettings.SHADOW_OPTIONS.HIGH)
+		shadow_option.add_item("Aus", GraphicsSettings.SHADOW_OPTIONS.OFF)
+		shadow_option.add_item("Niedrig", GraphicsSettings.SHADOW_OPTIONS.LOW)
+		shadow_option.add_item("Mittel", GraphicsSettings.SHADOW_OPTIONS.MEDIUM)
+		shadow_option.add_item("Hoch", GraphicsSettings.SHADOW_OPTIONS.HIGH)
 		shadow_option.select(shadow_option.get_item_index(GraphicsSettings.get_setting(GraphicsSettings.SETTING.SHADOW)))
 
 	if depth_of_field_option:
 		depth_of_field_option.clear()
-		depth_of_field_option.add_item("Off", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.OFF)
-		depth_of_field_option.add_item("Low", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.LOW)
-		depth_of_field_option.add_item("Medium", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.MEDIUM)
-		depth_of_field_option.add_item("High", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.HIGH)
+		depth_of_field_option.add_item("Aus", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.OFF)
+		depth_of_field_option.add_item("Niedrig", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.LOW)
+		depth_of_field_option.add_item("Mittel", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.MEDIUM)
+		depth_of_field_option.add_item("Hoch", GraphicsSettings.DEPTH_OF_FIELD_OPTIONS.HIGH)
 		depth_of_field_option.select(depth_of_field_option.get_item_index(GraphicsSettings.get_setting(GraphicsSettings.SETTING.DEPTH_OF_FIELD)))
 	
 	if dynamic_render_scale_option:
 		dynamic_render_scale_option.clear()
-		dynamic_render_scale_option.add_item("On", GraphicsSettings.DYNAMIC_RENDER_SCALE.ON)
-		dynamic_render_scale_option.add_item("Off", GraphicsSettings.DYNAMIC_RENDER_SCALE.OFF)
+		dynamic_render_scale_option.add_item("An", GraphicsSettings.DYNAMIC_RENDER_SCALE.ON)
+		dynamic_render_scale_option.add_item("Aus", GraphicsSettings.DYNAMIC_RENDER_SCALE.OFF)
 		dynamic_render_scale_option.select(dynamic_render_scale_option.get_item_index(GraphicsSettings.get_setting(GraphicsSettings.SETTING.DYNAMIC_RENDER_SCALE)))
 
 	if target_frame_rate_option:
