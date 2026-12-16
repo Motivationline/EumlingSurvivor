@@ -15,7 +15,7 @@ var current_input_method: INPUT_METHOD
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	button_icon_layer = preload("uid://rvydbyntrvex")
+	button_icon_layer = preload("uid://c2kkhaowgpe7h")
 	if Data.is_on_mobile:
 		switch_input_method(INPUT_METHOD.MOBILE)
 	else:
