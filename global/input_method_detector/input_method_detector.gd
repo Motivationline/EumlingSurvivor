@@ -29,7 +29,8 @@ func _input(event):
 		if event is InputEventJoypadMotion and abs(event.axis_value) < CONTROLLER_SENS_THRESHOLD:
 			return
 		switch_input_method(INPUT_METHOD.CONTROLLER)
-		# print(event)
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		switch_input_method(INPUT_METHOD.MOBILE)
 
 func refresh_sensitive_nodes() -> void:
 	sensitive_nodes = get_tree().get_nodes_in_group("InputMethodSensitive")
@@ -44,6 +45,8 @@ func refresh_sensitive_nodes() -> void:
 			deactivate_button_icons()
 			#print("switching to keyboard and mouse")
 
+func get_input_method() -> INPUT_METHOD:
+	return current_input_method
 
 func switch_input_method(_new_method: INPUT_METHOD) -> void:
 	current_input_method = _new_method
