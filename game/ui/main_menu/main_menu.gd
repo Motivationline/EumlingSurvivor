@@ -63,7 +63,10 @@ func update_continue_button():
 func _on_credits_button_pressed() -> void:
 	var credits = load("uid://bwomdf7aq64dd")
 	if credits:
-		add_child(credits.instantiate())
+		var credits_instance = credits.instantiate()
+		add_child(credits_instance)
+		await credits_instance.closed
+		%PlayButton.grab_focus()
 
 
 func _on_end_game_button_pressed() -> void:

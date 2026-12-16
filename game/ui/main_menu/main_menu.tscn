@@ -1032,6 +1032,7 @@ offset_bottom = 1017.00006
 scale = Vector2(0.7946278, 0.7946278)
 focus_neighbor_top = NodePath("../SettingsButton")
 focus_neighbor_right = NodePath("../PlayButton")
+focus_next = NodePath("../Credits")
 focus_previous = NodePath("../PlayButton")
 texture_normal = ExtResource("11_orue0")
 
@@ -1177,6 +1178,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-15, 0)
 focus_neighbor_left = NodePath("../EumlexButton")
 focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../Credits")
 focus_next = NodePath("../EumlexButton")
 focus_previous = NodePath("../PlayButton")
 texture_normal = ExtResource("15_njswq")
@@ -1249,7 +1251,7 @@ offset_bottom = 175.0
 focus_neighbor_right = NodePath("../IntroButton")
 focus_neighbor_bottom = NodePath("../EumlexButton")
 focus_next = NodePath("../IntroButton")
-focus_previous = NodePath("../EumlexButton")
+focus_previous = NodePath("../Credits")
 texture_normal = ExtResource("13_0bhyy")
 
 [node name="AnimatedButton" type="Node" parent="UIOverlay/StaticUI/SettingsButton" unique_id=689746913]
@@ -1273,24 +1275,20 @@ texture_normal = ExtResource("19_vt321")
 script = ExtResource("22_u8d3k")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[node name="AreaPicker" parent="UIOverlay" unique_id=1083536254 instance=ExtResource("20_2f5e2")]
-unique_name_in_owner = true
-visible = false
-mouse_filter = 2
-
-[node name="Settings" parent="UIOverlay" unique_id=1695909775 instance=ExtResource("24_a6ejo")]
-unique_name_in_owner = true
-visible = false
-
-[node name="Credits" type="TextureButton" parent="UIOverlay" unique_id=916315430]
+[node name="Credits" type="TextureButton" parent="UIOverlay/StaticUI" unique_id=916315430 groups=["InputMethodSensitive"]]
+layout_mode = 0
 offset_left = 1763.0
 offset_top = 1001.99994
 offset_right = 1988.0
 offset_bottom = 1103.0
 scale = Vector2(0.65807295, 0.65807295)
+focus_neighbor_left = NodePath("../EumlexButton")
+focus_neighbor_top = NodePath("../ContinueButton")
+focus_next = NodePath("../SettingsButton")
+focus_previous = NodePath("../EumlexButton")
 texture_normal = ExtResource("20_sp1m0")
 
-[node name="Label" type="Label" parent="UIOverlay/Credits" unique_id=207947952]
+[node name="Label" type="Label" parent="UIOverlay/StaticUI/Credits" unique_id=207947952 groups=["InputMethodSensitive"]]
 layout_mode = 0
 offset_left = 10.282471
 offset_top = 10.282227
@@ -1301,9 +1299,18 @@ text = "Credits"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimatedButton" type="Node" parent="UIOverlay/Credits" unique_id=1357206301]
+[node name="AnimatedButton" type="Node" parent="UIOverlay/StaticUI/Credits" unique_id=1357206301]
 script = ExtResource("22_u8d3k")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="AreaPicker" parent="UIOverlay" unique_id=1083536254 instance=ExtResource("20_2f5e2")]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+
+[node name="Settings" parent="UIOverlay" unique_id=1695909775 instance=ExtResource("24_a6ejo")]
+unique_name_in_owner = true
+visible = false
 
 [node name="Background_Tile" type="Node3D" parent="." unique_id=272850613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7447424, 0, 0)
@@ -1616,9 +1623,9 @@ transform = Transform3D(0.09987986, 0, -0.48992246, 0, 0.5, 0, 0.48992246, 0, 0.
 [connection signal="pressed" from="UIOverlay/StaticUI/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UIOverlay/StaticUI/EndGameButton" to="." method="_on_end_game_button_pressed"]
+[connection signal="pressed" from="UIOverlay/StaticUI/Credits" to="." method="_on_credits_button_pressed"]
 [connection signal="area_chosen" from="UIOverlay/AreaPicker" to="." method="_on_debug_level_chosen"]
 [connection signal="hidden" from="UIOverlay/Settings" to="UIOverlay/StaticUI" method="show"]
-[connection signal="pressed" from="UIOverlay/Credits" to="." method="_on_credits_button_pressed"]
 
 [editable path="Background_Tile/jungel_tree_01"]
 [editable path="Background_Tile/jungel_tree_02"]
