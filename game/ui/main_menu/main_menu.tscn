@@ -10,10 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://bfbf4dls8h6dj" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0003.png" id="6_5tqxk"]
 [ext_resource type="Texture2D" uid="uid://cugrushbfcx1k" path="res://assets/ui/startScreen/SSLeaf.png" id="6_k3ypk"]
 [ext_resource type="Texture2D" uid="uid://w4m6e1qjb43g" path="res://assets/vfx/particle_pack/circle_05.png" id="7_0bhyy"]
+[ext_resource type="Texture2D" uid="uid://dg6k1pskjgkr2" path="res://assets/ui/startScreen/SSLeaf_Left.png" id="7_1mmqs"]
 [ext_resource type="Script" uid="uid://b12g0nyew0m0i" path="res://global/settings/graphics_settings_component_shadow.gd" id="7_cwbgs"]
 [ext_resource type="Texture2D" uid="uid://bqhw0axlbmqqm" path="res://assets/ui/startScreen/EumlingLogoText_white.png" id="7_o0d2s"]
 [ext_resource type="Texture2D" uid="uid://c1ekvulwj1xl1" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0004.png" id="7_qty5s"]
 [ext_resource type="Texture2D" uid="uid://k0wo1d1dk2xd" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0005.png" id="8_vusej"]
+[ext_resource type="Texture2D" uid="uid://cocc35ua8oujt" path="res://assets/ui/startScreen/SSLeaf_right.png" id="8_y8sgn"]
 [ext_resource type="Texture2D" uid="uid://bwncwvrcqyodu" path="res://assets/ui/startScreen/SSArrow.png" id="9_egypv"]
 [ext_resource type="Texture2D" uid="uid://pp4uv78y28k7" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0006.png" id="9_luvue"]
 [ext_resource type="Texture2D" uid="uid://clbxaa7soc4va" path="res://assets/ui/startScreen/AnimatedTree/Branch_Animation0007.png" id="10_3ffki"]
@@ -927,6 +929,26 @@ offset_right = 1922.0
 offset_bottom = 1080.0
 texture = ExtResource("6_k3ypk")
 
+[node name="leaf_corner_left" type="TextureRect" parent="UIOverlay" unique_id=1055547062]
+visible = false
+modulate = Color(0.36078432, 0.57254905, 1, 1)
+offset_left = -13.0
+offset_top = 538.0
+offset_right = 1008.0
+offset_bottom = 1004.0
+scale = Vector2(1.1180382, 1.1648906)
+texture = ExtResource("7_1mmqs")
+
+[node name="leaf_corner_right2" type="TextureRect" parent="UIOverlay" unique_id=1596060820]
+visible = false
+modulate = Color(0.36078432, 0.57254905, 1, 1)
+offset_left = 1525.0001
+offset_top = 886.0
+offset_right = 1878.0001
+offset_bottom = 1038.0
+scale = Vector2(1.1275574, 1.2935597)
+texture = ExtResource("8_y8sgn")
+
 [node name="StaticUI" type="Control" parent="UIOverlay" unique_id=279491130]
 layout_mode = 3
 anchors_preset = 15
@@ -1073,10 +1095,10 @@ stretch_mode = 4
 
 [node name="logo_bl" type="TextureRect" parent="UIOverlay/StaticUI" unique_id=229417253]
 layout_mode = 0
-offset_left = 342.03
-offset_top = 995.575
-offset_right = 4436.025
-offset_bottom = 2156.5752
+offset_left = 313.0
+offset_top = 999.00006
+offset_right = 4406.995
+offset_bottom = 2160.0002
 scale = Vector2(0.0736165, 0.0736165)
 texture = ExtResource("17_alg0g")
 stretch_mode = 4
@@ -1252,11 +1274,36 @@ script = ExtResource("22_u8d3k")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="AreaPicker" parent="UIOverlay" unique_id=1083536254 instance=ExtResource("20_2f5e2")]
+unique_name_in_owner = true
+visible = false
 mouse_filter = 2
 
 [node name="Settings" parent="UIOverlay" unique_id=1695909775 instance=ExtResource("24_a6ejo")]
 unique_name_in_owner = true
 visible = false
+
+[node name="Credits" type="TextureButton" parent="UIOverlay" unique_id=916315430]
+offset_left = 1763.0
+offset_top = 1001.99994
+offset_right = 1988.0
+offset_bottom = 1103.0
+scale = Vector2(0.65807295, 0.65807295)
+texture_normal = ExtResource("20_sp1m0")
+
+[node name="Label" type="Label" parent="UIOverlay/Credits" unique_id=207947952]
+layout_mode = 0
+offset_left = 10.282471
+offset_top = 10.282227
+offset_right = 217.9878
+offset_bottom = 82.25952
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedButton" type="Node" parent="UIOverlay/Credits" unique_id=1357206301]
+script = ExtResource("22_u8d3k")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
 [node name="Background_Tile" type="Node3D" parent="." unique_id=272850613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7447424, 0, 0)
@@ -1571,6 +1618,7 @@ transform = Transform3D(0.09987986, 0, -0.48992246, 0, 0.5, 0, 0.48992246, 0, 0.
 [connection signal="pressed" from="UIOverlay/StaticUI/EndGameButton" to="." method="_on_end_game_button_pressed"]
 [connection signal="area_chosen" from="UIOverlay/AreaPicker" to="." method="_on_debug_level_chosen"]
 [connection signal="hidden" from="UIOverlay/Settings" to="UIOverlay/StaticUI" method="show"]
+[connection signal="pressed" from="UIOverlay/Credits" to="." method="_on_credits_button_pressed"]
 
 [editable path="Background_Tile/jungel_tree_01"]
 [editable path="Background_Tile/jungel_tree_02"]

@@ -1,0 +1,645 @@
+[gd_scene format=3 uid="uid://bwomdf7aq64dd"]
+
+[ext_resource type="Script" uid="uid://fctwlfxtm5h5" path="res://game/ui/main_menu/credits.gd" id="1_ke7yf"]
+[ext_resource type="Texture2D" uid="uid://bqhw0axlbmqqm" path="res://assets/ui/startScreen/EumlingLogoText_white.png" id="2_qnuul"]
+[ext_resource type="Texture2D" uid="uid://ddc7l41e04xpn" path="res://assets/ui/logos/boostline_logo.png" id="3_g0v6a"]
+[ext_resource type="Texture2D" uid="uid://brnq121kte7ji" path="res://assets/ui/logos/hfu_logo.png" id="4_jbumx"]
+[ext_resource type="Texture2D" uid="uid://c2gddpasfcois" path="res://assets/ui/Buttons/close_button.png" id="5_g0v6a"]
+[ext_resource type="SpriteFrames" uid="uid://d35g2wlx6iprd" path="res://assets/ui/loading_screen/mini_s_run.tres" id="5_jbumx"]
+[ext_resource type="SpriteFrames" uid="uid://cd3gr6kk3u7pp" path="res://assets/ui/loading_screen/mini_r_run.tres" id="6_ijrdm"]
+[ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="6_jbumx"]
+[ext_resource type="SpriteFrames" uid="uid://k0lgfs7cf3j3" path="res://assets/ui/loading_screen/mini_i_run.tres" id="7_g3ton"]
+[ext_resource type="SpriteFrames" uid="uid://c2t76daffhh17" path="res://assets/ui/loading_screen/mini_e_run.tres" id="8_yctio"]
+
+[sub_resource type="Animation" id="Animation_14wqi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EumlingLogoTextWhite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(930, 1323)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Contents:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, 602)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Contents:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Contents/AnimatedSprite2D3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-114, 2705)]
+}
+
+[sub_resource type="Animation" id="Animation_feb51"]
+resource_name = "play"
+length = 30.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EumlingLogoTextWhite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 5.266667, 9.366667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(930, 1323), Vector2(930, 571), Vector2(930, 571), Vector2(930, -365)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Contents:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(4, 25.033333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(10, 602), Vector2(10, -3944.251)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Contents:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(29.025404, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(30),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"close"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Contents/AnimatedSprite2D3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(13.94, 20.069199),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-114, 2705), Vector2(1776, 2705)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijrdm"]
+_data = {
+&"RESET": SubResource("Animation_14wqi"),
+&"play": SubResource("Animation_feb51")
+}
+
+[node name="Credits" type="CanvasLayer" unique_id=436061423]
+layer = 1000
+script = ExtResource("1_ke7yf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1133587728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="EumlingLogoTextWhite" type="Sprite2D" parent="." unique_id=1072441842]
+position = Vector2(930, 1323)
+texture = ExtResource("2_qnuul")
+
+[node name="Contents" type="Control" parent="." unique_id=1824889091]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 602.0
+offset_right = 10.0
+offset_bottom = 4135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="By" type="Label" parent="Contents" unique_id=1550855328]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.5
+offset_top = 542.0
+offset_right = 130.5
+offset_bottom = 591.0
+grow_horizontal = 2
+text = "Ein Spiel von"
+
+[node name="Jirka" type="Control" parent="Contents" unique_id=1552433964]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 725.0
+offset_right = 450.5
+offset_bottom = 873.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Jirka" unique_id=555062489]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Producer"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Jirka" unique_id=451891221]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Jirka Dell'Oro-Friedl"
+horizontal_alignment = 1
+
+[node name="Julien" type="Control" parent="Contents" unique_id=270119164]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 1025.0
+offset_right = 450.5
+offset_bottom = 1173.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Julien" unique_id=673561887]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Game Designer"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Julien" unique_id=1441704115]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Julien Trübiger"
+horizontal_alignment = 1
+
+[node name="Maurice" type="Control" parent="Contents" unique_id=1991451605]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 1325.0
+offset_right = 450.5
+offset_bottom = 1473.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Maurice" unique_id=1105911198]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "3D Game Artist"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Maurice" unique_id=1666612090]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Maurice Huchler"
+horizontal_alignment = 1
+
+[node name="Lukas" type="Control" parent="Contents" unique_id=666997575]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 1625.0
+offset_right = 450.5
+offset_bottom = 1773.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Lukas" unique_id=725999475]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Game Programmer"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Lukas" unique_id=262300166]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Lukas Scheuerle"
+horizontal_alignment = 1
+
+[node name="Anni" type="Control" parent="Contents" unique_id=1124825595]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 1925.0
+offset_right = 450.5
+offset_bottom = 2073.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Anni" unique_id=165316414]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "UI/UX Designer & 2D Artist"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Anni" unique_id=895815289]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Ann-Sophie Stich"
+horizontal_alignment = 1
+
+[node name="Jonas" type="Control" parent="Contents" unique_id=972817912]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 2225.0
+offset_right = 450.5
+offset_bottom = 2373.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Jonas" unique_id=618077533]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Technical Artist"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Jonas" unique_id=706455682]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Jonas Plotzky"
+horizontal_alignment = 1
+
+[node name="Raymond" type="Control" parent="Contents" unique_id=1912640007]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 2525.0
+offset_right = 450.5
+offset_bottom = 2673.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Raymond" unique_id=1676522205]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Sound and Music"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Raymond" unique_id=1510583446]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Raymond Dinh"
+horizontal_alignment = 1
+
+[node name="Justus" type="Control" parent="Contents" unique_id=330974866]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 2825.0
+offset_right = 450.5
+offset_bottom = 2973.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Justus" unique_id=650893402]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Game and Level Design Assistance"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Justus" unique_id=643137908]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Justus Schultzke"
+horizontal_alignment = 1
+
+[node name="Mia" type="Control" parent="Contents" unique_id=1741874503]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 3125.0
+offset_right = 450.5
+offset_bottom = 3273.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Mia" unique_id=2014301092]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Game Art Assistance"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Mia" unique_id=1191997650]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Mia Reichmann"
+horizontal_alignment = 1
+
+[node name="Programmers" type="Control" parent="Contents" unique_id=1368757069]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.5
+offset_top = 3425.0
+offset_right = 450.5
+offset_bottom = 3770.0
+grow_horizontal = 2
+metadata/_edit_group_ = true
+
+[node name="Title" type="Label" parent="Contents/Programmers" unique_id=1814970496]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Game Programming Assistance"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Contents/Programmers" unique_id=307686148]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Björn Martens"
+horizontal_alignment = 1
+
+[node name="Name2" type="Label" parent="Contents/Programmers" unique_id=1498115907]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 99.0
+offset_bottom = 207.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Leon Haas"
+horizontal_alignment = 1
+
+[node name="Name3" type="Label" parent="Contents/Programmers" unique_id=1384134811]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 182.0
+offset_bottom = 290.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Raymond Dinh"
+horizontal_alignment = 1
+
+[node name="Entstanden" type="Label" parent="Contents" unique_id=1562837539]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -481.0
+offset_right = 270.0
+offset_bottom = -432.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Entstanden im Rahmen von"
+
+[node name="BoostlineLogo" type="TextureRect" parent="Contents" unique_id=1303359563]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -441.79077
+offset_top = -459.0
+offset_right = 441.79077
+offset_bottom = -145.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_g0v6a")
+expand_mode = 1
+
+[node name="Entstehungsort" type="Label" parent="Contents" unique_id=1234273794]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -51.0
+offset_right = 270.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "an der"
+horizontal_alignment = 1
+
+[node name="HFULogo" type="TextureRect" parent="Contents" unique_id=2067074269]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -351.74426
+offset_top = 21.0
+offset_right = 351.74426
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_jbumx")
+expand_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Contents" unique_id=1604146493]
+position = Vector2(1151, 943)
+sprite_frames = ExtResource("5_jbumx")
+autoplay = "default"
+frame_progress = 0.43924358
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Contents" unique_id=137653799]
+position = Vector2(734, 1841)
+sprite_frames = ExtResource("6_ijrdm")
+autoplay = "default"
+frame_progress = 0.05812059
+flip_h = true
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Contents" unique_id=372767444]
+position = Vector2(-114, 2705)
+sprite_frames = ExtResource("7_g3ton")
+autoplay = "default"
+frame_progress = 0.7568856
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Contents" unique_id=511320371]
+position = Vector2(566, 3560)
+sprite_frames = ExtResource("8_yctio")
+autoplay = "default"
+frame_progress = 0.47409236
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1874485681]
+libraries/ = SubResource("AnimationLibrary_ijrdm")
+autoplay = &"play"
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=1805475086 groups=["InputMethodSensitive"]]
+unique_name_in_owner = true
+z_index = 2
+offset_left = 1709.0
+offset_top = 36.0
+offset_right = 1841.0
+offset_bottom = 175.0
+texture_normal = ExtResource("5_g0v6a")
+
+[node name="AnimatedButton" type="Node" parent="CloseButton" unique_id=1180710187]
+script = ExtResource("6_jbumx")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[connection signal="pressed" from="CloseButton" to="." method="close"]

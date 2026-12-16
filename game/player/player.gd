@@ -222,12 +222,6 @@ func _physics_process(_delta: float) -> void:
 		prev_direction = look_direction_3d
 	%AttackVisual.rotation.y = eumling_visuals.rotation.y
 
-func _input(_event: InputEvent) -> void:
-	# if (_event.is_action_pressed("debug_test")):
-		#spawn_bullet()
-		# Data.unlocked_eumling(Enum.EUMLING_TYPE.SOCIAL)
-		# add_upgrade(Upgrade.new(Enum.UPGRADE.MOVEMENT_SPEED, Enum.UPGRADE_METHOD.MULTIPLIER, 2))
-	pass
 
 func spawn_bullet():
 	spawner.spawn(self, eumling_visuals)
