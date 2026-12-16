@@ -877,8 +877,9 @@ flip_h = true
 libraries/ = SubResource("AnimationLibrary_ijrdm")
 autoplay = &"play"
 
-[node name="CloseButton" type="TextureButton" parent="." unique_id=1805475086 groups=["InputMethodSensitive"]]
+[node name="CreditsCloseButton" type="TextureButton" parent="." unique_id=1805475086 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
+process_mode = 3
 z_index = 2
 offset_left = 1709.0
 offset_top = 36.0
@@ -886,8 +887,8 @@ offset_right = 1841.0
 offset_bottom = 175.0
 texture_normal = ExtResource("5_g0v6a")
 
-[node name="AnimatedButton" type="Node" parent="CloseButton" unique_id=1180710187]
+[node name="AnimatedButton" type="Node" parent="CreditsCloseButton" unique_id=2025674827]
 script = ExtResource("6_jbumx")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
-[connection signal="pressed" from="CloseButton" to="." method="close"]
+[connection signal="pressed" from="CreditsCloseButton" to="." method="close"]

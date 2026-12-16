@@ -4,7 +4,8 @@ extends CanvasLayer
 signal closed
 
 func _ready() -> void:
-	%CloseButton.call_deferred("grab_focus")
+	InputMethodDetector.refresh_sensitive_nodes()
+	%CreditsCloseButton.grab_focus()
 
 func close() -> void:
 	queue_free()
