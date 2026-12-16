@@ -1,9 +1,208 @@
 [gd_scene format=3 uid="uid://ci0u03k3qthaj"]
 
-[ext_resource type="Texture2D" uid="uid://c7b617pf4p3oj" path="res://assets/ui/ReloadCircle.png" id="1_pbfyo"]
+[ext_resource type="PackedScene" uid="uid://du3rk8ailumbh" path="res://game/enemies/5-beach-area/clam_turret/clam_turret_enemy.tscn" id="1_fo1en"]
+[ext_resource type="Texture2D" uid="uid://bhqx86ksujb7y" path="res://assets/ui/indicator/enemy_target_outer_circle_gradient.png" id="2_k52ca"]
+[ext_resource type="Texture2D" uid="uid://da0uxvs2aoyme" path="res://assets/ui/indicator/enemy_target_outer_circle.png" id="3_xsrtu"]
+[ext_resource type="Texture2D" uid="uid://bt2j2fp8jor1f" path="res://assets/ui/indicator/enemy_target_inner_circle.png" id="4_1oy61"]
+[ext_resource type="Texture2D" uid="uid://niw6qhsphvo0" path="res://assets/ui/indicator/enemy_target_pointer.png" id="5_mk3ls"]
+
+[sub_resource type="Animation" id="Animation_locno"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GroundPointer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.041, 0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GroundPointer2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.7, 0.041, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GroundPointer3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.041, -0.7)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GroundPointer4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.7, 0.041, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("OuterCircleGratient:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pointer:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.3, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rgx4b"]
+resource_name = "indicators_move"
+length = 1.2333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GroundPointer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.041, 0.7), Vector3(0, 0.041, 1.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GroundPointer2:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.7, 0.041, 0), Vector3(-1.2, 0.041, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GroundPointer3:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.041, -0.7), Vector3(0, 0.041, -1.2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GroundPointer4:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.7, 0.041, 0), Vector3(1.2, 0.041, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("OuterCircleGratient:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pointer:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.6, 0), Vector3(0, 2, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m585u"]
+_data = {
+&"RESET": SubResource("Animation_locno"),
+&"indicators_move": SubResource("Animation_rgx4b")
+}
 
 [node name="TargetVisuals" type="Node3D" unique_id=1209203507]
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1316799743]
-transform = Transform3D(0.8, 0, 0, 0, -3.4969112e-08, -0.8, 0, 0.8, -3.4969112e-08, 0, 0.041292906, 0)
-texture = ExtResource("1_pbfyo")
+[node name="clam_turret" parent="." unique_id=1898691 instance=ExtResource("1_fo1en")]
+transform = Transform3D(0.8, 0, 0, 0, 0.794733, 0.09164909, 0, -0.09164909, 0.794733, 0, 0.041, 0)
+visible = false
+
+[node name="OuterCircleGratient" type="Sprite3D" parent="." unique_id=1564809342]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0.041, 0)
+texture = ExtResource("2_k52ca")
+
+[node name="OuterCircle" type="Sprite3D" parent="." unique_id=1316799743]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0.041292906, 0)
+texture = ExtResource("3_xsrtu")
+
+[node name="InnerCircle" type="Sprite3D" parent="." unique_id=285541808]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0.041, 0)
+texture = ExtResource("4_1oy61")
+
+[node name="Pointer" type="Sprite3D" parent="." unique_id=1083059852]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 2.3, 0)
+visible = false
+texture = ExtResource("5_mk3ls")
+
+[node name="GroundPointer" type="Sprite3D" parent="." unique_id=1604486155]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0.041, 0.7)
+texture = ExtResource("5_mk3ls")
+
+[node name="GroundPointer2" type="Sprite3D" parent="." unique_id=659764697]
+transform = Transform3D(7.1549286e-09, -0.6, 2.6226834e-08, 0, -2.6226834e-08, -0.6, 0.6, 7.1549286e-09, -3.1275185e-16, -0.7, 0.041, 0)
+texture = ExtResource("5_mk3ls")
+
+[node name="GroundPointer3" type="Sprite3D" parent="." unique_id=1250470689]
+transform = Transform3D(-0.6, 5.2453668e-08, 0, 2.2928227e-15, 2.6226834e-08, -0.6, -5.2453668e-08, -0.6, -2.6226834e-08, 0, 0.041, -0.7)
+texture = ExtResource("5_mk3ls")
+
+[node name="GroundPointer4" type="Sprite3D" parent="." unique_id=690478050]
+transform = Transform3D(-2.6226834e-08, 0.6, -2.6226834e-08, 0, -2.6226834e-08, -0.6, -0.6, -2.6226834e-08, 1.1464113e-15, 0.7, 0.041, 0)
+texture = ExtResource("5_mk3ls")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=861488333]
+libraries/ = SubResource("AnimationLibrary_m585u")
+autoplay = &"indicators_move"
