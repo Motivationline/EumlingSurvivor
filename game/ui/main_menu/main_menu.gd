@@ -17,6 +17,8 @@ func _ready():
 	eumlingclopedia.closed.connect(get_focus)
 	settings_menu.hidden.connect(get_focus)
 	InputMethodDetector.refresh_sensitive_nodes()
+	if OS.is_debug_build():
+		%AreaPicker.show()
 
 func _enter_tree() -> void:
 	update_eumlex_number()
@@ -57,6 +59,11 @@ func update_continue_button():
 		%ContinueButton.show()
 	else:
 		%ContinueButton.hide()
+
+func _on_credits_button_pressed() -> void:
+	var credits = load("uid://bwomdf7aq64dd")
+	if credits:
+		add_child(credits.instantiate())
 
 
 func _on_end_game_button_pressed() -> void:
