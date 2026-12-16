@@ -147,6 +147,7 @@ func hurt_by(_area: HitBox):
 	if health == 0: return
 	if dead: return
 	
+	GlobalHapticsManager.play_haptics(PatternList.PATTERNS.HURT)
 	health -= _area.get_damage_info().amount
 	hurt.emit()
 
