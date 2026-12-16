@@ -198,7 +198,7 @@ shader_parameter/rim_emission_intensity = 0.814000038665
 shader_parameter/rim_exponent = 3.0
 shader_parameter/emission_intensity = 0.1
 shader_parameter/liquid_surface_gradient_size = 0.1
-shader_parameter/wobble = Vector2(0.030353112, -0.09528216)
+shader_parameter/wobble = Vector2(0, 0)
 
 [sub_resource type="Gradient" id="Gradient_qqlxf"]
 offsets = PackedFloat32Array(0.5364583, 0.71875, 0.7760417)
@@ -607,7 +607,7 @@ shape = SubResource("CapsuleShape3D_0vw1d")
 
 [node name="BossBugger" parent="Visuals" parent_id_path=PackedInt32Array(110309936) index="0" unique_id=113844681 instance=ExtResource("16_ofchx")]
 
-[node name="Skeleton3D" parent="Visuals/BossBugger/Armature_001" parent_id_path=PackedInt32Array(113844681, 175304683) index="0" unique_id=2084372737]
+[node name="Skeleton3D" parent="Visuals/BossBugger/Armature_001" parent_id_path=PackedInt32Array(113844681, 925731268) index="0" unique_id=783055353]
 bones/19/rotation = Quaternion(-0.49805066, 0.5375024, -0.4991323, -0.4624973)
 bones/22/rotation = Quaternion(-0.37833884, 0.6275533, -0.5827548, -0.35133108)
 
@@ -615,14 +615,8 @@ bones/22/rotation = Quaternion(-0.37833884, 0.6275533, -0.5827548, -0.35133108)
 material_override = SubResource("ShaderMaterial_urikr")
 liquid_height = 0.0
 
-[node name="Bugger" parent="Visuals/BossBugger/Armature_001/Skeleton3D" index="1" unique_id=392353922]
+[node name="Bugger" parent="Visuals/BossBugger/Armature_001/Skeleton3D" index="1" unique_id=2116349667]
 mesh = SubResource("ArrayMesh_30o50")
-
-[node name="BoneAttachment3D2" parent="Visuals/BossBugger/Armature_001/Skeleton3D" index="2" unique_id=525651175]
-transform = Transform3D(-0.07608365, -0.99710137, -4.4703484e-07, -0.07371219, 0.0056250687, -0.99726367, 0.994373, -0.07587548, -0.07392645, -0.24529767, 2.003276, -0.0015778542)
-
-[node name="BoneAttachment3D3" parent="Visuals/BossBugger/Armature_001/Skeleton3D" index="3" unique_id=2129402415]
-transform = Transform3D(-0.46685255, -0.8843353, -4.172325e-07, -0.065375835, 0.034513116, -0.9972638, 0.8819155, -0.46557498, -0.07392681, -0.13967305, 1.9208276, 0.11912686)
 
 [node name="MeshInstance3D" parent="Visuals/BossBugger/shoot_particle" parent_id_path=PackedInt32Array(113844681, 404730907) index="1" unique_id=512699989]
 transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.4025986, -0.8685752)

@@ -16,6 +16,8 @@ func _ready() -> void:
 	parent.offset_transform_enabled = true
 	parent.mouse_entered.connect(_on_anim_button_mouse_entered)
 	parent.mouse_exited.connect(_on_anim_button_mouse_exited)
+	parent.focus_entered.connect(_on_anim_button_mouse_entered)
+	parent.focus_exited.connect(_on_anim_button_mouse_exited)
 	parent.button_down.connect(_on_anim_button_button_down)
 
 func _restart_tween() -> Tween:

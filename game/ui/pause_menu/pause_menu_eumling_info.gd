@@ -5,10 +5,15 @@ extends Control
 
 @export var unlocked_eumling_stickers: Array[TextureButton]
 
+const SELECTION_OVERLAY = preload("uid://kny1jc4mmgwc")
+var selection_overlay: Control
+
 func _ready() -> void:
+	selection_overlay = SELECTION_OVERLAY.instantiate()
 	for i in unlocked_eumling_stickers.size():
 		var button = unlocked_eumling_stickers[i]
-		button.pressed.connect(eumling_clicked.bind(i))
+		button.focus_entered.connect(eumling_focused.bind(i))
+		button.focus_exited.connect(button.remove_child.bind(selection_overlay))
 	ripped_out_page.hide()
 
 func update_visuals():
@@ -24,7 +29,11 @@ func update_visuals():
 			texture_rect.texture = eumling.image
 		sticker.show()
 
-func eumling_clicked(index: int):
+func eumling_focused(index: int):
+	var btn: TextureButton = unlocked_eumling_stickers[index]
+	
+	btn.add_child(selection_overlay)
+
 	var eumling = Data.game_data.unlocked_mini_eumlings[index]
 	if not eumling:
 		ripped_out_page.hide()
@@ -32,4 +41,4 @@ func eumling_clicked(index: int):
 	
 	info_page.set_info(eumling)
 	ripped_out_page.show()
-	
+	info_page.activation_target = btn

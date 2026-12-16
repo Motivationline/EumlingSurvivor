@@ -35,6 +35,8 @@
 [ext_resource type="AudioStream" uid="uid://d2t20lw2gc1yu" path="res://assets/characters/eumling/eumling_robot/sounds/step_8.wav" id="25_nxcxi"]
 [ext_resource type="AudioStream" uid="uid://n7j8e0qonhin" path="res://assets/characters/eumling/eumling_robot/sounds/step_9.wav" id="26_jru0j"]
 [ext_resource type="AudioStream" uid="uid://dyl6ci1jl5u1h" path="res://assets/characters/eumling/eumling_robot/sounds/step_10.wav" id="27_vtxel"]
+[ext_resource type="PackedScene" uid="uid://oafkegr1tcjy" path="res://game/off_screen_indicator/off_screen_indicator.tscn" id="36_a5dwa"]
+[ext_resource type="Texture2D" uid="uid://d2wg7smpwgm8" path="res://assets/ui/Buttons/inicator_arrow.png" id="37_nxcxi"]
 
 [sub_resource type="Resource" id="Resource_g28q7"]
 script = ExtResource("7_xo882")
@@ -75,9 +77,6 @@ depth_draw_mode = 2
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_xo882")
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_a5dwa"]
 viewport_path = NodePath("SubViewport")
@@ -251,6 +250,9 @@ stream = ExtResource("15_vu786")
 [node name="Walk" parent="SoundEffectManager" unique_id=1411628253 instance=ExtResource("13_jiwas")]
 stream = SubResource("AudioStreamRandomizer_oj832")
 volume_db = -12.0
+
+[node name="OffScreenIndicator" parent="." unique_id=851974700 instance=ExtResource("36_a5dwa")]
+texture = ExtResource("37_nxcxi")
 
 [connection signal="play_sound" from="Visuals/eumling_robot" to="SoundEffectManager" method="play_sound"]
 

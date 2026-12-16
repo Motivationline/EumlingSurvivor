@@ -15,10 +15,15 @@
 [ext_resource type="Script" uid="uid://pamwcg5vfvvr" path="res://post_process/depth_of_field/depth_of_field_experimental.gd" id="7_pncby"]
 [ext_resource type="Texture2D" uid="uid://crrugw36afvgj" path="res://assets/ui/Buttons/slider_button.png" id="8_k4jjj"]
 [ext_resource type="Script" uid="uid://spl4xxjjutfc" path="res://global/settings/graphics_settings_component_depth_of_field.gd" id="8_kggro"]
-[ext_resource type="Script" uid="uid://0ev8qorbgey0" path="res://game/ui/input_method_detector/input_method_detector.gd" id="9_ahwhd"]
 [ext_resource type="Script" uid="uid://ce3uevtwoe7te" path="res://global/settings/graphics_settings_component_global_illumination.gd" id="9_nlk6d"]
-[ext_resource type="Texture2D" uid="uid://rvydbyntrvex" path="res://assets/ui/Buttons/focus_button.png" id="10_j7gi6"]
 [ext_resource type="Script" uid="uid://b12g0nyew0m0i" path="res://global/settings/graphics_settings_component_shadow.gd" id="10_voslj"]
+[ext_resource type="Texture2D" uid="uid://d0cgb15dxsdbc" path="res://assets/ui/pop_up/star_icon.png" id="18_7n7ge"]
+[ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="20_8645g"]
+[ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="21_mv8yi"]
+[ext_resource type="AudioStream" uid="uid://bqld1bdh6vsr0" path="res://assets/sound/ui/eumlex/turn_page_1.wav" id="22_y4pqu"]
+[ext_resource type="AudioStream" uid="uid://c566ln2yrk8qp" path="res://assets/sound/ui/eumlex/turn_page_2.wav" id="23_7n7ge"]
+[ext_resource type="AudioStream" uid="uid://clwklgmnbplu2" path="res://assets/sound/ui/eumlex/turn_page_3.wav" id="24_k1fqk"]
+[ext_resource type="AudioStream" uid="uid://c73wrendbsmb4" path="res://assets/sound/ui/results_screen/Fanfare.wav" id="25_y4pqu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j7gi6"]
 shader = ExtResource("2_m0551")
@@ -61,6 +66,16 @@ metadata/_custom_type_script = "uid://pamwcg5vfvvr"
 [sub_resource type="Compositor" id="Compositor_7n7ge"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_1mmqs"), SubResource("CompositorEffect_y8sgn")])
 
+[sub_resource type="Gradient" id="Gradient_k1fqk"]
+offsets = PackedFloat32Array(0, 0.61764705, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nlk6d"]
+streams_count = 3
+stream_0/stream = ExtResource("22_y4pqu")
+stream_1/stream = ExtResource("23_7n7ge")
+stream_2/stream = ExtResource("24_k1fqk")
+
 [node name="AfterGame" type="CanvasLayer" unique_id=736744720]
 process_mode = 3
 layer = 200
@@ -75,8 +90,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LeavesParticle" parent="BaseControl" unique_id=1150521916 instance=ExtResource("2_ppt3b")]
+z_index = -3
 
 [node name="background_blurr" type="ColorRect" parent="BaseControl" unique_id=1722698020]
+z_index = -2
 material = SubResource("ShaderMaterial_j7gi6")
 layout_mode = 1
 anchors_preset = 15
@@ -250,6 +267,7 @@ grow_vertical = 2
 
 [node name="EumlexInfoPage" parent="BaseControl/NewEumlingInfo" unique_id=1340831237 instance=ExtResource("4_21ups")]
 unique_name_in_owner = true
+self_modulate = Color(1.1401925, 1.1401925, 1.1401925, 1)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -273,6 +291,37 @@ flip_h = true
 [node name="AnimatedButton" type="Node" parent="BaseControl/NewEumlingInfo/Arrow" unique_id=1836947568]
 script = ExtResource("6_6ekap")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
+[node name="FrameReveal" type="TextureRect" parent="BaseControl/NewEumlingInfo" unique_id=1654121800]
+clip_children = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47300002
+anchor_top = 0.12100001
+anchor_right = 0.90000004
+anchor_bottom = 0.952
+offset_left = -0.16003418
+offset_top = 0.31999207
+offset_right = -36.000122
+offset_bottom = -58.160034
+scale = Vector2(1.0470295, 1.0470295)
+mouse_filter = 2
+texture = ExtResource("3_k4jjj")
+
+[node name="RevealFlash" type="ColorRect" parent="BaseControl/NewEumlingInfo/FrameReveal" unique_id=1938621693]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.98013353
+anchor_bottom = 1.0116451
+offset_right = 15.575317
+offset_bottom = -9.770203
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.98013353, 1.0116451)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="ContinueButton" type="TextureButton" parent="BaseControl" unique_id=1771217320 groups=["InputMethodSensitive"]]
 unique_name_in_owner = true
@@ -322,6 +371,28 @@ metadata/_custom_type_script = "uid://ciiwsqka3sxfa"
 script = ExtResource("6_6ekap")
 metadata/_custom_type_script = "uid://bvuab5udah8xt"
 
+[node name="RevealParticles" type="CPUParticles2D" parent="BaseControl" unique_id=2137829921]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(1311, 487)
+emitting = false
+amount = 20
+texture = ExtResource("18_7n7ge")
+lifetime = 3.0
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.3
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+scale_amount_min = 0.3
+scale_amount_max = 0.8
+color_ramp = SubResource("Gradient_k1fqk")
+
 [node name="WorkInProgressLabel" type="Label" parent="." unique_id=1614086895]
 visible = false
 offset_left = 773.0
@@ -330,10 +401,18 @@ offset_right = 1919.0
 offset_bottom = 1081.0
 text = "Work in Progress - Definitiv Nicht Finales Aussehen"
 
-[node name="InputMethodDetector" type="Node" parent="." unique_id=464069215]
-script = ExtResource("9_ahwhd")
-button_icon_layer = ExtResource("10_j7gi6")
-metadata/_custom_type_script = "uid://0ev8qorbgey0"
+[node name="SoundEffectManager" type="Node3D" parent="." unique_id=1564125050]
+unique_name_in_owner = true
+script = ExtResource("20_8645g")
+metadata/_custom_type_script = "uid://fxqs1lioec3e"
+
+[node name="PageTurn" parent="SoundEffectManager" unique_id=451995016 instance=ExtResource("21_mv8yi")]
+stream = SubResource("AudioStreamRandomizer_nlk6d")
+volume_db = -4.0
+
+[node name="Fanfare" parent="SoundEffectManager" unique_id=726762757 instance=ExtResource("21_mv8yi")]
+stream = ExtResource("25_y4pqu")
+volume_db = 0.0
 
 [connection signal="pressed" from="BaseControl/Stats/Arrow" to="." method="_on_forward_arrow_pressed"]
 [connection signal="pressed" from="BaseControl/NewEumlingInfo/Arrow" to="." method="_on_back_arrow_pressed"]

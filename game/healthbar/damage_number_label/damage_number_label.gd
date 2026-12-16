@@ -12,7 +12,7 @@ extends Node3D
 @export var increased_style: DamageNumberStyle
 @export var multiple_increased_style: DamageNumberStyle
 
-@onready var label := $DamageNumberLabel as Label3D
+@onready var label: Label3D = $DamageNumberLabel
 
 
 func setup(damage_info: DamageInfo, entity_position: Vector3) -> void:

@@ -37,15 +37,14 @@ node_connections = [&"output", 0, &"Slingshot", &"Shoot", 0, &"Animation", &"Sho
 [node name="Toad" unique_id=1388801067 instance=ExtResource("1_snqxu")]
 script = ExtResource("2_4acqn")
 
-[node name="Toad_Mesh" parent="Armature_TOAD/Skeleton3D" parent_id_path=PackedInt32Array(1947017248) index="0" unique_id=2000269398]
-skeleton = NodePath("..")
-
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=185618591]
 tree_root = SubResource("AnimationNodeBlendTree_snqxu")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Shoot/active = false
 parameters/Shoot/internal_active = false
 parameters/Shoot/request = 0
+parameters/Shoot/observer = null
 parameters/Slingshot/active = false
 parameters/Slingshot/internal_active = false
 parameters/Slingshot/request = 0
+parameters/Slingshot/observer = null

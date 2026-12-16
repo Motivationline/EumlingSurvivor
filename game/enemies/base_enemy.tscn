@@ -38,6 +38,8 @@
 [ext_resource type="AudioStream" uid="uid://d33epnt7alndr" path="res://assets/sound/hit_sfx/crit_hit_8.wav" id="32_d2rhx"]
 [ext_resource type="AudioStream" uid="uid://bq16aajujswhi" path="res://assets/sound/hit_sfx/crit_hit_9.wav" id="33_3m2as"]
 [ext_resource type="AudioStream" uid="uid://bsd1lyabl63bl" path="res://assets/sound/hit_sfx/crit_hit_10.wav" id="34_cf8mh"]
+[ext_resource type="PackedScene" uid="uid://oafkegr1tcjy" path="res://game/off_screen_indicator/off_screen_indicator.tscn" id="39_bauuv"]
+[ext_resource type="Texture2D" uid="uid://dqewdwrm6jexw" path="res://assets/ui/Buttons/inicator_arrow_enemy.png" id="40_ji8hj"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bauuv"]
 streams_count = 6
@@ -137,3 +139,6 @@ volume_db = -4.0
 
 [node name="VulnerabilityDisplay" parent="." unique_id=1768099244 instance=ExtResource("23_4ghmt")]
 visible = false
+
+[node name="OffScreenIndicator" parent="." unique_id=851974700 instance=ExtResource("39_bauuv")]
+texture = ExtResource("40_ji8hj")

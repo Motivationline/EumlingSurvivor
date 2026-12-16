@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://bml0rn4uxx07g"]
 
 [ext_resource type="Script" uid="uid://ct7skgiecn1pc" path="res://game/exit_area/exit_area.gd" id="1_47e78"]
+[ext_resource type="PackedScene" uid="uid://oafkegr1tcjy" path="res://game/off_screen_indicator/off_screen_indicator.tscn" id="2_ko37m"]
+[ext_resource type="Texture2D" uid="uid://d2wg7smpwgm8" path="res://assets/ui/Buttons/inicator_arrow.png" id="3_j0bfy"]
 [ext_resource type="PackedScene" uid="uid://cfg3tmkhe5wqn" path="res://game/sound/sfx/sound_presets/ui_preset.tscn" id="4_gva8b"]
 [ext_resource type="AudioStream" uid="uid://cpdf5jmad04vu" path="res://assets/sound/obstacle_sound_effects/exit_area/exit_noise_forest_1.wav" id="5_2dq3v"]
 [ext_resource type="AudioStream" uid="uid://jdj6s0mg7a6p" path="res://assets/sound/obstacle_sound_effects/exit_area/chime.wav" id="6_dmamu"]
@@ -231,6 +233,10 @@ shadow_mesh = SubResource("ArrayMesh_ledb6")
 [node name="ExitVisual" type="Node3D" unique_id=684710447]
 script = ExtResource("1_47e78")
 
+[node name="OffScreenIndicator" parent="." unique_id=851974700 instance=ExtResource("2_ko37m")]
+active = false
+texture = ExtResource("3_j0bfy")
+
 [node name="Visuals" type="Node3D" parent="." unique_id=1541547249]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Visuals" unique_id=254269420]
@@ -284,7 +290,6 @@ metadata/_custom_type_script = "uid://fxqs1lioec3e"
 
 [node name="Chime" parent="SoundEffectManager" unique_id=1064576579 instance=ExtResource("4_gva8b")]
 stream = ExtResource("6_dmamu")
-bus = &"SFXUI"
 
 [node name="Leaves" type="AudioStreamPlayer3D" parent="SoundEffectManager" unique_id=857230476]
 stream = SubResource("AudioStreamRandomizer_mu12n")

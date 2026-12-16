@@ -27,7 +27,7 @@ func killed():
 
 func precondition_is_met() -> bool:
 	var enemies = get_tree().get_nodes_in_group("Enemy")
-	return enemies.size() > 0
+	return enemies.size() > 1
 
 func end():
 	if target:

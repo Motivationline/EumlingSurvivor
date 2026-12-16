@@ -77,9 +77,6 @@ vertex_color_is_srgb = true
 albedo_texture = ExtResource("4_cvr2b")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_56hc8"]
 
@@ -94,15 +91,13 @@ colors = PackedColorArray(2.055, 1.6883333, 0, 1, 1, 0.68333334, 0, 1, 1, 0.2050
 [node name="lizard" unique_id=1314517611 instance=ExtResource("1_cwscd")]
 script = ExtResource("2_3kdoh")
 
-[node name="Cube_157" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1575472381) index="0" unique_id=279338735]
-skeleton = NodePath("..")
-
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=864660537]
 tree_root = SubResource("AnimationNodeBlendTree_bhxjt")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Transition/current_state = "run_slow"
 parameters/Transition/transition_request = ""
 parameters/Transition/current_index = 0
+parameters/Transition/observer = null
 
 [node name="speed_indicator" type="Node3D" parent="." index="3" unique_id=1055644954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40153503, -0.34721375)

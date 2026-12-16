@@ -42,6 +42,7 @@ func start_new_run():
 	Data.game_data.reset()
 	_setup_player()
 	GlobalMusicManager.fade_out(4.0,true)
+	Data.game_data.run_started = true
 	await _load_level()
 
 func play_select_levels(levels):
@@ -80,9 +81,8 @@ func _load_level():
 			end_run()
 			return
 		if Data.game_data.run_completed:
-			$AreaChoiceOverlay/GameCompleteOverlay.show()
-			await get_tree().create_timer(3).timeout
-			$AreaChoiceOverlay/GameCompleteOverlay.hide()
+			%WinScreen.setup()
+			await %WinScreen.close
 			end_run()
 			return
 		Data.game_data.levels_to_load = [ {id = "res://game/levels/start_level.tscn", difficulty = 0}]

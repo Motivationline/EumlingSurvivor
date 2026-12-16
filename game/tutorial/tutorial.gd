@@ -73,7 +73,7 @@ func initialize() -> void:
 	main_menu_instance = main_menu.instantiate()
 	main_menu_instance.find_child("EumlexButton").hide()
 	main_menu_instance.find_child("SettingsButton").hide()
-	main_menu_instance.find_child("paperOverlay").hide()
+	main_menu_instance.find_child("PaperOverlay").hide()
 	main_menu_instance.find_child("arrowOverlay").hide()
 	main_menu_instance.find_child("eumlingLogo").hide()
 	main_menu_instance.find_child("eumlingLogo2").hide()
@@ -135,6 +135,7 @@ func eumlex_show():
 	progress = PROGRESS.EUMLEX_INTRO
 	eumlex_instance = eumlex.instantiate()
 	add_child(eumlex_instance)
+	eumlex_instance.close_button.disabled = true
 	await complete_quest()
 	await show_dialogue("eumlex_intro", false)
 	eumlex_click()
@@ -163,6 +164,7 @@ func eumlex_find():
 
 func eumlex_close():
 	progress = PROGRESS.EUMLEX_CLOSE
+	eumlex_instance.close_button.disabled = false
 	var button = eumlex_instance.find_child("CloseButton")
 	var pressed = func():
 		remove_child(eumlex_instance)
@@ -173,7 +175,7 @@ func eumlex_close():
 
 func run_start():
 	progress = PROGRESS.START_RUN
-	main_menu_instance.find_child("paperOverlay").show()
+	main_menu_instance.find_child("PaperOverlay").show()
 	main_menu_instance.find_child("arrowOverlay").show()
 
 	var button = main_menu_instance.find_child("PlayButton")
@@ -232,6 +234,7 @@ func run_shoot():
 		quest_text += " indem du mit einer der Schultertasten schießt"
 	show_quest(quest_text)
 	var rock = tutorial_level.find_child("Breakables").get_child(0)
+	rock.health = 100.0
 	rock.died.connect(func():
 		await complete_quest()
 		run_hit()
@@ -336,6 +339,9 @@ func player_died():
 	run_move()
 
 
+
+
+
 func darken_input_highlight_element(element: Control, callable: Callable, animate: bool = true) -> Callable:
 	var overlay = blocking_overlay.instantiate()
 	add_child(overlay)
@@ -355,8 +361,12 @@ func darken_input_highlight_element(element: Control, callable: Callable, animat
 		duplicated_element.pressed.connect(cleanup)
 
 	overlay.add_child(duplicated_element)
+	duplicated_element.focus_neighbor_bottom = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_left = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_right = duplicated_element.get_path()
+	duplicated_element.focus_neighbor_top = duplicated_element.get_path()
 	duplicated_element.set_global_position(element.global_position)
-	duplicated_element.set_size(element.size)
+	#duplicated_element.set_size(element.size)
 	duplicated_element.call_deferred("grab_focus")
 
 	if animate:

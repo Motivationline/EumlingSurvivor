@@ -35,8 +35,8 @@ func setup_and_apply(attached_node: Node) -> void:
 	if attached_node.is_in_group("ShaderPrecompiler"):
 		return
 	
-	if not Data.active_eumlings_changed.is_connected(_update_amount):
-		Data.active_eumlings_changed.connect(_update_amount.bind(attached_node))
+	if Data.active_eumlings_changed.is_connected(_update_amount): Data.active_eumlings_changed.disconnect(_update_amount)
+	Data.active_eumlings_changed.connect(_update_amount.bind(attached_node))
 
 	var mini_eumlings = Data.game_data.active_mini_eumlings
 

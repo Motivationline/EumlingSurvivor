@@ -18,6 +18,7 @@ enum TRACK {
 	VICTORY_THEME = 16,
 	TITLE = 11,
 	TUTORIAL = 14,
+	RESULTS_SCREEN = 17,
 	
 }
 enum ENVNOISE {
@@ -50,7 +51,8 @@ static var tracks:Dictionary[TRACK, Array] = {
 	TRACK.VICTORY_THEME:["res://assets/sound/music/victory_theme.tres", ENVNOISE.NOTHING],
 	TRACK.TITLE:["res://assets/sound/music/title_theme.tres",ENVNOISE.NOTHING],
 	TRACK.TUTORIAL:["res://assets/sound/music/tutorial.tres",ENVNOISE.FLOWERS],
-	TRACK.NOTHING:["", ENVNOISE.NOTHING]
+	TRACK.RESULTS_SCREEN:["res://assets/sound/music/results_screen.tres",ENVNOISE.NOTHING],
+	TRACK.NOTHING:["", ENVNOISE.NOTHING],
 }
 static var envnoises:Dictionary[ENVNOISE,String] = {
 	ENVNOISE.FOREST:"res://assets/sound/environment_noise/Env_Forest.ogg",

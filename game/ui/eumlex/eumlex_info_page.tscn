@@ -27,6 +27,8 @@
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="24_bnjd6"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="25_1lnmy"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3qly0"]
+
 [node name="EumlexInfoPage" type="Control" unique_id=1340831237]
 layout_mode = 3
 anchors_preset = 15
@@ -217,18 +219,8 @@ offset_left = 457.0
 offset_top = 728.0
 offset_right = 722.0
 offset_bottom = 807.0
-
-[node name="TextureButton" type="TextureButton" parent="ExternalLink" unique_id=1536352682]
-visible = false
-z_index = -1
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("11_2f624")
-
-[node name="AnimatedButton" type="Node" parent="ExternalLink/TextureButton" unique_id=580373055]
-script = ExtResource("24_bnjd6")
-metadata/_custom_type_script = "uid://bvuab5udah8xt"
+focus_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3qly0")
 
 [node name="TextureRect" type="TextureRect" parent="ExternalLink" unique_id=718854059]
 z_index = -1
@@ -256,6 +248,10 @@ script = ExtResource("10_5qkcb")
 label_size = Vector2i(157, 52)
 metadata/_custom_type_script = "uid://ciiwsqka3sxfa"
 
+[node name="AnimatedButton" type="Node" parent="ExternalLink" unique_id=580373055]
+script = ExtResource("24_bnjd6")
+metadata/_custom_type_script = "uid://bvuab5udah8xt"
+
 [node name="StampApprenticeship" type="TextureButton" parent="." unique_id=1800907247]
 unique_name_in_owner = true
 layout_mode = 0
@@ -264,6 +260,7 @@ offset_top = 73.0
 offset_right = 666.0
 offset_bottom = 113.0
 scale = Vector2(0.6701819, 0.6701819)
+focus_mode = 0
 texture_normal = ExtResource("20_b400u")
 
 [node name="StaticUiAnimatedButton" type="Node" parent="StampApprenticeship" unique_id=1894950664]
@@ -278,6 +275,7 @@ offset_top = 73.0
 offset_right = 666.0
 offset_bottom = 113.0
 scale = Vector2(0.6701819, 0.6701819)
+focus_mode = 0
 texture_normal = ExtResource("21_vptb8")
 
 [node name="StaticUiAnimatedButton" type="Node" parent="StampUniversity" unique_id=1604035213]

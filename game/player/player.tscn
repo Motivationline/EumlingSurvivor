@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://i26vdjehm6ll"]
 
 [ext_resource type="Script" uid="uid://fmib7n6s14vg" path="res://game/player/player.gd" id="1_b2mth"]
+[ext_resource type="PackedScene" uid="uid://xx1ogf8cudcr" path="res://assets/characters/eumling/mini_eumling/artistisch_kreativ/mini_eumling_artistisch_kreativ_visual.tscn" id="2_ty5va"]
+[ext_resource type="PackedScene" uid="uid://bdx5nmy7mmesh" path="res://assets/characters/eumling/mini_eumling/conventional_logik/mini_conventional_logik_visual.tscn" id="3_5jw3h"]
 [ext_resource type="Script" uid="uid://1e84fd3xrrff" path="res://game/spawner/entity_spawner.gd" id="3_a4w0n"]
+[ext_resource type="PackedScene" uid="uid://w0h1g2ngldyl" path="res://assets/characters/eumling/mini_eumling/entrepreneurual_ehrgeiz/mini_eumling_entrep_ehrgeiz_visual.tscn" id="4_2l8ud"]
 [ext_resource type="PackedScene" uid="uid://dadtg2y3wb6l4" path="res://assets/characters/eumling/V2/eumling_v_2_prefab.tscn" id="4_2mv0n"]
 [ext_resource type="PackedScene" uid="uid://b8y13qxnef81t" path="res://game/player/attack_visual/attack_visual.tscn" id="4_fdpga"]
+[ext_resource type="PackedScene" uid="uid://pywy6q2jhxwo" path="res://assets/characters/eumling/mini_eumling/investigativ_forschend/mini_investigativ_forschend_visual.tscn" id="5_fk7wc"]
 [ext_resource type="PackedScene" uid="uid://cii4n42sv8t0e" path="res://game/hurtbox/hurtbox.tscn" id="6_4ste8"]
+[ext_resource type="PackedScene" uid="uid://ylf5tr1haxpu" path="res://assets/characters/eumling/mini_eumling/realistisch_geschick/mini_realistisch_geschick_visual.tscn" id="6_uit2k"]
+[ext_resource type="PackedScene" uid="uid://drn335i4omarh" path="res://assets/characters/eumling/mini_eumling/sozial_sozial/mini_sozial_sozial_visual.tscn" id="7_61mgu"]
 [ext_resource type="PackedScene" uid="uid://csrh8ood2mu1q" path="res://game/projectiles/totally_basic_eumling_projectile/totally_basic_eumling_projectile.tscn" id="13_3ep63"]
 [ext_resource type="PackedScene" uid="uid://hpf1ls8vm18b" path="res://game/healthbar/status_visuals_3d.tscn" id="13_n270p"]
 [ext_resource type="PackedScene" uid="uid://daky13b2c211v" path="res://game/player/walk_smoke/walk_smoke.tscn" id="17_gh012"]
@@ -185,7 +191,7 @@ shader_parameter/line_size = 0
 shader_parameter/line_width = 0.5
 shader_parameter/fade = 0.15
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_d76hv"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ty5va"]
 
 [sub_resource type="Resource" id="Resource_2qewa"]
 script = ExtResource("66_40jwy")
@@ -256,7 +262,7 @@ eumling_visuals = NodePath("Eumling_v2")
 spawner = NodePath("DefaultAttack/AttackSpawner")
 starting_values = Dictionary[int, float]({
 0: 3.0,
-1: 1.2,
+1: 0.8,
 2: 300.0,
 3: 20.0,
 4: 1.0,
@@ -271,7 +277,7 @@ starting_values = Dictionary[int, float]({
 })
 min_max_values = Dictionary[int, Vector2]({
 0: Vector2(1, 8),
-1: Vector2(0.5, 5),
+1: Vector2(0.5, 3),
 2: Vector2(1, 1000000),
 4: Vector2(0.5, 3),
 5: Vector2(0.1, 20),
@@ -281,6 +287,14 @@ min_max_values = Dictionary[int, Vector2]({
 9: Vector2(0.2, 5),
 11: Vector2(0, 1),
 12: Vector2(1, 10)
+})
+backpack_eumling_scenes = Dictionary[int, PackedScene]({
+0: ExtResource("2_ty5va"),
+1: ExtResource("3_5jw3h"),
+2: ExtResource("4_2l8ud"),
+3: ExtResource("5_fk7wc"),
+4: ExtResource("6_uit2k"),
+5: ExtResource("7_61mgu")
 })
 
 [node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=838597749]
@@ -414,7 +428,7 @@ eumling_scaler = SubResource("Resource_0jq7b")
 
 [node name="Tail" type="MeshInstance3D" parent="SpecialAbilities/Artistic" unique_id=301258177]
 material_override = SubResource("ShaderMaterial_n7rj1")
-mesh = SubResource("ImmediateMesh_d76hv")
+mesh = SubResource("ImmediateMesh_ty5va")
 script = ExtResource("47_3p3em")
 width = 0.5
 
@@ -443,6 +457,7 @@ offset_top = 0.23999786
 offset_right = -0.23999023
 offset_bottom = -0.040008545
 grow_vertical = 2
+mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="ConventionellerEumlingMarkerText" type="TextureRect" parent="SpecialAbilities/Conventional/QuestDisplay/Control/QuestProgress" unique_id=1410201049]
@@ -451,6 +466,7 @@ offset_left = 136.0
 offset_top = 9.0
 offset_right = 583.0
 offset_bottom = 139.0
+mouse_filter = 2
 texture = ExtResource("48_2qewa")
 
 [node name="QuestProgressBar" type="TextureProgressBar" parent="SpecialAbilities/Conventional/QuestDisplay/Control/QuestProgress" unique_id=1354518331]
@@ -520,6 +536,7 @@ offset_top = 8.0
 offset_right = 137.0
 offset_bottom = 135.0
 size_flags_horizontal = 3
+mouse_filter = 2
 texture = ExtResource("53_kqpmw")
 expand_mode = 4
 stretch_mode = 5
@@ -530,6 +547,7 @@ offset_left = 23.0
 offset_top = 27.0
 offset_right = 106.75
 offset_bottom = 94.0
+mouse_filter = 2
 texture = ExtResource("54_3p3em")
 
 [node name="MoveQuest" type="Node3D" parent="SpecialAbilities/Conventional" unique_id=1404887968]

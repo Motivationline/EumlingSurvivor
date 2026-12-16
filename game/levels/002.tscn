@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://b1l2qwlh68hvn" path="res://game/enemies/box/DestructibleBox.tscn" id="11_7b3cs"]
 [ext_resource type="PackedScene" uid="uid://bd6al6p5ch00v" path="res://assets/models/bush/bush_prefab.tscn" id="11_f022y"]
 [ext_resource type="PackedScene" uid="uid://dja7e38qqqhkd" path="res://assets/models/3-Jungle/jungle_tree/jungel_tree_prefab.tscn" id="13_f022y"]
-[ext_resource type="PackedScene" uid="uid://b865xrtojih3l" path="res://game/enemies/3-jungle/sniper/sniper_enemy.tscn" id="14_6hwer"]
+[ext_resource type="PackedScene" uid="uid://b865xrtojih3l" path="res://game/enemies/3-jungle-area/sniper/sniper_enemy.tscn" id="14_6hwer"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_3fmnc"]
 vertices = PackedVector3Array(0.75, 0.5, -0.75, 1, 0.5, 0, 4.5, 0.5, 0, 4.5, 0.5, -4.5, -4.5, 0.5, 0, -0.75, 0.5, 0, -0.5, 0.5, -0.75, -4.5, 0.5, -4.5, 0.5, 0.5, 1, 4.5, 0.5, 4.5, -0.5, 0.5, 1, -4.5, 0.5, 4.5)
@@ -147,15 +147,6 @@ collision_layer = 0
 collision_mask = 0
 size = Vector3(9.915039, 1, 2)
 
-[node name="Camera3D" parent="." index="5" unique_id=1814334667]
-transform = Transform3D(1, 0, 0, 0, 0.49999976, 0.8660251, 0, -0.8660251, 0.49999976, -0.104352, 12.5917, 7.49343)
-size = 11.0
-far = 35.0
-view_limit_lower_x = -7.5
-view_limit_upper_x = 6.0
-view_limit_lower_z = -10.0
-view_limit_upper_z = 9.0
-
 [node name="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(161220877) index="0" unique_id=1182317614]
 transform = Transform3D(-0.10900542, 0.9449065, -0.3086596, 0.06176425, 0.31634706, 0.94663084, 0.9921202, 0.08412284, -0.09284454, -5.2903, 7.71908, -5.02786)
 
@@ -283,17 +274,21 @@ transform = Transform3D(0.5289084, 0, -0.2806101, -0.07025916, 0.5796659, -0.132
 
 [node name="Cliffs" type="Node3D" parent="." index="9" unique_id=884388331]
 
-[node name="Box" parent="." index="10" unique_id=647899664 instance=ExtResource("11_7b3cs")]
+[node name="Box" parent="." index="10" unique_id=647899664 node_paths=PackedStringArray("on_hurt") instance=ExtResource("11_7b3cs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2805463, 0, -3.6929135)
+on_hurt = [null, NodePath("Eventlisteners/TriggerHurt")]
 
-[node name="Box2" parent="." index="11" unique_id=281044042 instance=ExtResource("11_7b3cs")]
+[node name="Box2" parent="." index="11" unique_id=281044042 node_paths=PackedStringArray("on_hurt") instance=ExtResource("11_7b3cs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7542888, 0, -3.8932714)
+on_hurt = [null, NodePath("Eventlisteners/TriggerHurt")]
 
-[node name="Box3" parent="." index="12" unique_id=748281339 instance=ExtResource("11_7b3cs")]
+[node name="Box3" parent="." index="12" unique_id=748281339 node_paths=PackedStringArray("on_hurt") instance=ExtResource("11_7b3cs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8667488, 0, -3.8556418)
+on_hurt = [null, NodePath("Eventlisteners/TriggerHurt")]
 
-[node name="Box4" parent="." index="13" unique_id=864281091 instance=ExtResource("11_7b3cs")]
+[node name="Box4" parent="." index="13" unique_id=864281091 node_paths=PackedStringArray("on_hurt") instance=ExtResource("11_7b3cs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27797318, 0, -3.7628713)
+on_hurt = [null, NodePath("Eventlisteners/TriggerHurt")]
 
 [node name="jungel_tree_01" parent="." index="14" unique_id=130338685 instance=ExtResource("13_f022y")]
 transform = Transform3D(-0.15236492, 0, -0.9883243, 0, 1, 0, 0.9883243, 0, -0.15236492, -4.2851343, 4.7683716e-07, -5.9678)

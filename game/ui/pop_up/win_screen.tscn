@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bm7axeish4b4f"]
 
 [ext_resource type="Texture2D" uid="uid://dse1rcu00cytg" path="res://assets/ui/pop_up/structurewinscreen.png" id="1_0qudm"]
+[ext_resource type="Script" uid="uid://dc7qeaeivbsdo" path="res://game/ui/pop_up/win_screen.gd" id="1_j6jvo"]
 [ext_resource type="PackedScene" uid="uid://mdgxtmddpnfr" path="res://assets/ui/pop_up/firework_particles.tscn" id="1_l1ydo"]
 [ext_resource type="PackedScene" uid="uid://dgl7o6o73xp7w" path="res://game/ui/pop_up/leaves_particle.tscn" id="1_smk52"]
 [ext_resource type="Texture2D" uid="uid://dj5fnsnkj3y2a" path="res://assets/ui/pop_up/win_strahlen.png" id="2_ti4oc"]
@@ -10,14 +11,18 @@
 [ext_resource type="Texture2D" uid="uid://crvupvj8th5oa" path="res://assets/ui/pop_up/aufhaenger.png" id="6_j6jvo"]
 [ext_resource type="Texture2D" uid="uid://bcw4gmyo2mhym" path="res://assets/ui/Eumlex/ButtonStickerSquare.png" id="8_l1ydo"]
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="10_uihgc"]
+[ext_resource type="Texture2D" uid="uid://c07ob06tikvex" path="res://assets/ui/Eumlex/ButtonStickerSquareMask.png" id="11_otabm"]
+[ext_resource type="Texture2D" uid="uid://68x8xf3b1pio" path="res://assets/thumbnails/artistisch_kreativ/kreativ_base.PNG" id="12_1mt0b"]
 
-[node name="WinScreen" type="Control" unique_id=40802825]
+[node name="WinScreen" type="Control" unique_id=40802825 node_paths=PackedStringArray("stickers")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_j6jvo")
+stickers = [NodePath("EumlingeGrid/EumlingSticker1/Mask/EumlingIcon"), NodePath("EumlingeGrid/EumlingSticker2/Mask/EumlingIcon"), NodePath("EumlingeGrid/EumlingSticker3/Mask/EumlingIcon")]
 
 [node name="fireworks" type="Node2D" parent="." unique_id=1160732009]
 
@@ -125,13 +130,86 @@ columns = 3
 layout_mode = 2
 texture_normal = ExtResource("8_l1ydo")
 
+[node name="Mask" type="TextureRect" parent="EumlingeGrid/EumlingSticker1" unique_id=161232926]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_otabm")
+
+[node name="EumlingIcon" type="TextureRect" parent="EumlingeGrid/EumlingSticker1/Mask" unique_id=566915781]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_1mt0b")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="EumlingSticker2" type="TextureButton" parent="EumlingeGrid" unique_id=1222715503]
 layout_mode = 2
 texture_normal = ExtResource("8_l1ydo")
 
+[node name="Mask" type="TextureRect" parent="EumlingeGrid/EumlingSticker2" unique_id=1490760510]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_otabm")
+
+[node name="EumlingIcon" type="TextureRect" parent="EumlingeGrid/EumlingSticker2/Mask" unique_id=726654834]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_1mt0b")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="EumlingSticker3" type="TextureButton" parent="EumlingeGrid" unique_id=606049455]
 layout_mode = 2
 texture_normal = ExtResource("8_l1ydo")
+
+[node name="Mask" type="TextureRect" parent="EumlingeGrid/EumlingSticker3" unique_id=412470356]
+clip_children = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_otabm")
+
+[node name="EumlingIcon" type="TextureRect" parent="EumlingeGrid/EumlingSticker3/Mask" unique_id=1993313590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -57.0
+offset_right = 65.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_1mt0b")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1826106143]
 layout_mode = 0
@@ -146,3 +224,5 @@ bbcode_enabled = true
 text = "[wave]GEWONNEN[/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="menue_button" to="." method="_on_menue_button_pressed"]
