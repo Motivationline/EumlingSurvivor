@@ -7,6 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://jdj6s0mg7a6p" path="res://assets/sound/obstacle_sound_effects/exit_area/chime.wav" id="5_l5v63"]
 [ext_resource type="AudioStream" uid="uid://bemqp0ve3g603" path="res://assets/sound/obstacle_sound_effects/exit_area/exit_noise_beach.wav" id="5_mea4o"]
 [ext_resource type="AudioStream" uid="uid://c0yuvlj8g3tkq" path="res://assets/sound/obstacle_sound_effects/exit_area/portal_loop.ogg" id="6_3lph4"]
+[ext_resource type="PackedScene" uid="uid://oafkegr1tcjy" path="res://game/off_screen_indicator/off_screen_indicator.tscn" id="9_8l5jk"]
+[ext_resource type="Texture2D" uid="uid://d2wg7smpwgm8" path="res://assets/ui/Buttons/inicator_arrow.png" id="10_qxqvm"]
 [ext_resource type="PackedScene" uid="uid://di4857pgk1je4" path="res://assets/models/5-beach/islands/base_island.tscn" id="11_qxqvm"]
 
 [sub_resource type="Animation" id="Animation_rdd0d"]
@@ -246,3 +248,6 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall" unique_id=20249763]
 shape = SubResource("BoxShape3D_uveg6")
 debug_fill = false
+
+[node name="OffScreenIndicator" parent="." unique_id=851974700 instance=ExtResource("9_8l5jk")]
+texture = ExtResource("10_qxqvm")

@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://cps3kdcef7kl1" path="res://assets/characters/eumling/mini_eumling/conventional_logik/reveal/mini_conventional_logik_reveal.tscn" id="7_dmcye"]
 [ext_resource type="Script" uid="uid://fxqs1lioec3e" path="res://game/sound/sfx/manager/sound_effect_manager.gd" id="8_dmcye"]
 [ext_resource type="AudioStream" uid="uid://c0yuvlj8g3tkq" path="res://assets/sound/obstacle_sound_effects/exit_area/portal_loop.ogg" id="9_g7jyp"]
+[ext_resource type="PackedScene" uid="uid://oafkegr1tcjy" path="res://game/off_screen_indicator/off_screen_indicator.tscn" id="10_bp026"]
+[ext_resource type="Texture2D" uid="uid://d2wg7smpwgm8" path="res://assets/ui/Buttons/inicator_arrow.png" id="11_n367p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.3779297, 1.8508301, 1)
@@ -61,3 +63,6 @@ autoplay = true
 panning_strength = 2.0
 bus = &"SFXAll"
 attenuation_filter_cutoff_hz = 20500.0
+
+[node name="OffScreenIndicator" parent="." unique_id=851974700 instance=ExtResource("10_bp026")]
+texture = ExtResource("11_n367p")
