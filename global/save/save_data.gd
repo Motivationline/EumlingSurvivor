@@ -17,7 +17,7 @@ func set_data(key: String, data: Variant) -> void:
 func _save_data():
 	var file := FileAccess.open(FILE_PATH, FileAccess.WRITE)
 	file.store_string(JSON.stringify(_data))
-	prints("saved data")
+	# prints("saved data")
 
 func _load_data():
 	if not FileAccess.file_exists(FILE_PATH):

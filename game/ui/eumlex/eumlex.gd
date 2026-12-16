@@ -89,7 +89,7 @@ func _update_buttons():
 			close_button.focus_neighbor_left = btn.get_path()
 
 func _shortcut_input(event) -> void:
-	if event.is_action_pressed("debug_unlock_eumlex"):
+	if event.is_action_pressed("debug_unlock_eumlex") and OS.is_debug_build():
 		for type in Data._locked_eumlings:
 			for i in Data._locked_eumlings[type].size():
 				Data._unlock_eumling(type)
@@ -155,10 +155,6 @@ func select_eumling(btn: EumlingButton, eumling: Eumling):
 		btn.update_visuals()
 
 	eumling_clicked.emit(eumling)
-
-# func _unhandled_key_input(event: InputEvent) -> void:
-# 	if event.is_action_pressed("debug_gamble"):
-# 		unlock_new_eumlings([randi_range(0, 5) as Enum.EUMLING_TYPE])
 
 
 func _update_type_counters_and_new_markings():
