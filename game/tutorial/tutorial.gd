@@ -366,7 +366,7 @@ func darken_input_highlight_element(element: Control, callable: Callable, animat
 	duplicated_element.focus_neighbor_right = duplicated_element.get_path()
 	duplicated_element.focus_neighbor_top = duplicated_element.get_path()
 	duplicated_element.set_global_position(element.global_position)
-	duplicated_element.set_size(element.size)
+	#duplicated_element.set_size(element.size)
 	duplicated_element.call_deferred("grab_focus")
 
 	if animate:
