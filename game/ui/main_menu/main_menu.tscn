@@ -164,6 +164,7 @@
 [ext_resource type="Texture2D" uid="uid://dyv3i8xpelj4l" path="res://assets/ui/startScreen/animated_paper/animated_paper0060.png" id="123_7kp0e"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="128_auv8r"]
 [ext_resource type="Texture2D" uid="uid://vxp35wsb3lwk" path="res://assets/ui/Map/BackdropMap.png" id="155_3h2ta"]
+[ext_resource type="Script" uid="uid://6vh2uy7g35b3" path="res://game/ui/main_menu/main_menu_minis.gd" id="164_3h2ta"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_0bhyy"]
 dof_blur_far_distance = 54.35
@@ -1521,41 +1522,46 @@ transform = Transform3D(0.6980404, 0, 0.7160583, 0, 1, 0, -0.7160583, 0, 0.69804
 [node name="backpack_prop" parent="." unique_id=140973392 instance=ExtResource("21_jxl6k")]
 transform = Transform3D(-0.4885124, -0.34995764, 0.7993032, 0.027202994, 0.9094932, 0.41482794, -0.8721332, 0.22439191, -0.4347787, 8.456722, -0.29270798, 1.3694828)
 
-[node name="main_menu_sozial" parent="." unique_id=451026336 instance=ExtResource("23_hutre")]
-transform = Transform3D(0.25645596, 0, 0.42922062, 0, 0.5, 0, -0.42922062, 0, 0.25645596, 9.027449, 0.0061601102, 1.9727275)
+[node name="Minis" type="Node3D" parent="." unique_id=1439204528 node_paths=PackedStringArray("minis")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4934635, 0, 0)
+script = ExtResource("164_3h2ta")
+minis = [NodePath("main_menu_sozial2"), NodePath("main_menu_sozial"), NodePath("main_menu_sozial3"), NodePath("main_menu_sozial4"), NodePath("main_menu_sozial7"), NodePath("main_menu_sozial8"), NodePath("main_menu_sozial12"), NodePath("main_menu_sozial5"), NodePath("main_menu_sozial6"), NodePath("main_menu_sozial9"), NodePath("main_menu_sozial11"), NodePath("main_menu_sozial10")]
 
-[node name="main_menu_sozial2" parent="." unique_id=932399574 instance=ExtResource("23_hutre")]
-transform = Transform3D(0.15688312, 0, -0.4747501, 0, 0.5, 0, 0.4747501, 0, 0.15688312, 8.597811, 0.0061601102, 1.0317231)
+[node name="main_menu_sozial" parent="Minis" unique_id=451026336 instance=ExtResource("23_hutre")]
+transform = Transform3D(0.25645596, 0, 0.42922062, 0, 0.5, 0, -0.42922062, 0, 0.25645596, -0.46601486, 0.0061601102, 1.9727275)
 
-[node name="main_menu_sozial3" parent="." unique_id=82487284 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.49002707, 0, -0.09936528, 0, 0.5, 0, 0.09936528, 0, -0.49002707, 8.9747095, -0.0018102229, -1.3254862)
+[node name="main_menu_sozial2" parent="Minis" unique_id=932399574 instance=ExtResource("23_hutre")]
+transform = Transform3D(0.15688312, 0, -0.4747501, 0, 0.5, 0, 0.4747501, 0, 0.15688312, -0.8956528, 0.0061601102, 1.0317231)
 
-[node name="main_menu_sozial4" parent="." unique_id=939321372 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.49909365, 0, -0.030091748, 0, 0.5, 0, 0.030091748, 0, -0.49909365, 9.110779, -0.0018101931, -1.2310749)
+[node name="main_menu_sozial3" parent="Minis" unique_id=82487284 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.49002707, 0, -0.09936528, 0, 0.5, 0, 0.09936528, 0, -0.49002707, -0.518754, -0.0018102229, -1.3254862)
 
-[node name="main_menu_sozial7" parent="." unique_id=1400942652 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.2732786, 0, -0.41871086, 0, 0.5, 0, 0.41871086, 0, -0.2732786, 8.647492, -0.0018101931, -0.6806793)
+[node name="main_menu_sozial4" parent="Minis" unique_id=939321372 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.49909365, 0, -0.030091748, 0, 0.5, 0, 0.030091748, 0, -0.49909365, -0.3826847, -0.0018101931, -1.2310749)
 
-[node name="main_menu_sozial8" parent="." unique_id=645466715 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.34800214, 0, 0.3590188, 0, 0.5, 0, -0.3590188, 0, -0.34800214, 9.546269, -0.0018101931, 0.8848824)
+[node name="main_menu_sozial7" parent="Minis" unique_id=1400942652 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.2732786, 0, -0.41871086, 0, 0.5, 0, 0.41871086, 0, -0.2732786, -0.8459711, -0.0018101931, -0.6806793)
 
-[node name="main_menu_sozial12" parent="." unique_id=672877034 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.084361896, 0, -0.49283165, 0, 0.5, 0, 0.49283165, 0, -0.084361896, 9.114471, -0.0018101931, 0.81638885)
+[node name="main_menu_sozial8" parent="Minis" unique_id=645466715 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.34800214, 0, 0.3590188, 0, 0.5, 0, -0.3590188, 0, -0.34800214, 0.0528059, -0.0018101931, 0.8848824)
 
-[node name="main_menu_sozial5" parent="." unique_id=1908644326 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.18098348, 0, -0.46609545, 0, 0.5, 0, 0.46609545, 0, -0.18098348, 9.3100195, -0.0018102527, -1.4737428)
+[node name="main_menu_sozial12" parent="Minis" unique_id=672877034 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.084361896, 0, -0.49283165, 0, 0.5, 0, 0.49283165, 0, -0.084361896, -0.37899208, -0.0018101931, 0.81638885)
 
-[node name="main_menu_sozial6" parent="." unique_id=1251016149 instance=ExtResource("23_hutre")]
-transform = Transform3D(0.2567985, 0, 0.42901576, 0, 0.5, 0, -0.42901576, 0, 0.2567985, 9.580549, -0.0018102527, -1.2101526)
+[node name="main_menu_sozial5" parent="Minis" unique_id=1908644326 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.18098348, 0, -0.46609545, 0, 0.5, 0, 0.46609545, 0, -0.18098348, -0.18344402, -0.0018102527, -1.4737428)
 
-[node name="main_menu_sozial9" parent="." unique_id=269315679 instance=ExtResource("23_hutre")]
-transform = Transform3D(-0.22014894, 0, 0.44892585, 0, 0.5, 0, -0.44892585, 0, -0.22014894, 10.501202, -0.0018099546, 1.3099597)
+[node name="main_menu_sozial6" parent="Minis" unique_id=1251016149 instance=ExtResource("23_hutre")]
+transform = Transform3D(0.2567985, 0, 0.42901576, 0, 0.5, 0, -0.42901576, 0, 0.2567985, 0.087085724, -0.0018102527, -1.2101526)
 
-[node name="main_menu_sozial11" parent="." unique_id=2070686715 instance=ExtResource("23_hutre")]
-transform = Transform3D(0.36065894, 0, -0.34630206, 0, 0.5, 0, 0.34630206, 0, 0.36065894, 10.333593, -0.0018099546, 1.6273385)
+[node name="main_menu_sozial9" parent="Minis" unique_id=269315679 instance=ExtResource("23_hutre")]
+transform = Transform3D(-0.22014894, 0, 0.44892585, 0, 0.5, 0, -0.44892585, 0, -0.22014894, 1.0077381, -0.0018099546, 1.3099597)
 
-[node name="main_menu_sozial10" parent="." unique_id=749123073 instance=ExtResource("23_hutre")]
-transform = Transform3D(0.09987986, 0, -0.48992246, 0, 0.5, 0, 0.48992246, 0, 0.09987986, 8.646859, -0.0018102527, 2.1455097)
+[node name="main_menu_sozial11" parent="Minis" unique_id=2070686715 instance=ExtResource("23_hutre")]
+transform = Transform3D(0.36065894, 0, -0.34630206, 0, 0.5, 0, 0.34630206, 0, 0.36065894, 0.84012985, -0.0018099546, 1.6273385)
+
+[node name="main_menu_sozial10" parent="Minis" unique_id=749123073 instance=ExtResource("23_hutre")]
+transform = Transform3D(0.09987986, 0, -0.48992246, 0, 0.5, 0, 0.48992246, 0, 0.09987986, -0.84660435, -0.0018102527, 2.1455097)
 
 [connection signal="tree_entered" from="." to="UIOverlay/StaticUI/PlayButton" method="grab_focus" flags=3 binds= [false]]
 [connection signal="pressed" from="UIOverlay/StaticUI/EumlexButton" to="." method="_on_eumlex_button_pressed"]
