@@ -6,6 +6,8 @@ signal close
 
 func setup() -> void:
 	show()
+	%MenuButton.grab_focus()
+	get_tree().paused = true
 	for i in Data.game_data.unlocked_mini_eumlings.size():
 		var eumling: Eumling = Data.game_data.unlocked_mini_eumlings[i]
 		var sticker = stickers[i]
@@ -18,4 +20,5 @@ func setup() -> void:
 
 func _on_menue_button_pressed() -> void:
 	hide()
+	get_tree().paused = false
 	close.emit()

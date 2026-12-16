@@ -10,11 +10,13 @@
 [ext_resource type="Texture2D" uid="uid://c6i871d8wksoa" path="res://assets/ui/Buttons/rectangleButton.png" id="5_uihgc"]
 [ext_resource type="Texture2D" uid="uid://crvupvj8th5oa" path="res://assets/ui/pop_up/aufhaenger.png" id="6_j6jvo"]
 [ext_resource type="Texture2D" uid="uid://bcw4gmyo2mhym" path="res://assets/ui/Eumlex/ButtonStickerSquare.png" id="8_l1ydo"]
+[ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="9_1mt0b"]
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="10_uihgc"]
 [ext_resource type="Texture2D" uid="uid://c07ob06tikvex" path="res://assets/ui/Eumlex/ButtonStickerSquareMask.png" id="11_otabm"]
 [ext_resource type="Texture2D" uid="uid://68x8xf3b1pio" path="res://assets/thumbnails/artistisch_kreativ/kreativ_base.PNG" id="12_1mt0b"]
 
 [node name="WinScreen" type="Control" unique_id=40802825 node_paths=PackedStringArray("stickers")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,15 +69,20 @@ offset_right = 1295.0
 offset_bottom = 901.0
 texture = ExtResource("4_l1ydo")
 
-[node name="menue_button" type="TextureButton" parent="." unique_id=931681680]
+[node name="MenuButton" type="TextureButton" parent="." unique_id=931681680 groups=["InputMethodSensitive"]]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 846.0
 offset_top = 932.0
 offset_right = 1071.0
 offset_bottom = 1033.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("5_uihgc")
 
-[node name="Label" type="Label" parent="menue_button" unique_id=920079219]
+[node name="Label" type="Label" parent="MenuButton" unique_id=920079219]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 5.0
@@ -86,6 +93,10 @@ theme_override_font_sizes/font_size = 38
 text = "Hauptmenü"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StaticUiAnimatedButton" type="Node" parent="MenuButton" unique_id=1784658987]
+script = ExtResource("9_1mt0b")
+metadata/_custom_type_script = "uid://cdan1jdi30uor"
 
 [node name="seile" type="TextureRect" parent="." unique_id=1385033589]
 layout_mode = 0
@@ -138,7 +149,6 @@ offset_bottom = 40.0
 texture = ExtResource("11_otabm")
 
 [node name="EumlingIcon" type="TextureRect" parent="EumlingeGrid/EumlingSticker1/Mask" unique_id=566915781]
-unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -225,4 +235,4 @@ text = "[wave]GEWONNEN[/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="menue_button" to="." method="_on_menue_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menue_button_pressed"]
