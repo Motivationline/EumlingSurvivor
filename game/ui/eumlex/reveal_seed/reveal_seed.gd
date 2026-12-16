@@ -22,6 +22,9 @@ signal completed
 
 var active_press: bool = false
 var progress: int = 0
+
+var haptics_ids: Array[PatternList.PATTERNS] = [PatternList.PATTERNS.GAMBA_1, PatternList.PATTERNS.GAMBA_2, PatternList.PATTERNS.GAMBA_3, PatternList.PATTERNS.GAMBA_4]
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
 		advance()
@@ -38,8 +41,10 @@ func advance():
 			completed.emit()
 
 		return
+	GlobalHapticsManager.play_haptics(haptics_ids[progress])
 	progress += 1;
 	if progress <= 3:
+		
 		seed_animation.play("click_0" + str(progress))
 	if progress == 4:
 		reveal_emuling()
