@@ -19,6 +19,7 @@ var health: float = 10.0:
 		if change > 0:
 			anim_player.set("parameters/GetHitOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 			Utils.create_damage_number_label(self, damage_info)
+			GlobalHapticsManager.play_haptics(PatternList.PATTERNS.HURT)
 		elif change < 0:
 			Utils.create_damage_number_label(self, damage_info)
 		health = new_value
@@ -26,6 +27,7 @@ var health: float = 10.0:
 			status_visuals.health = health
 		if (health == 0):
 			die()
+			GlobalHapticsManager.play_haptics(PatternList.PATTERNS.DEATH)
 var max_health: float:
 	set(value):
 		max_health = value
@@ -147,6 +149,7 @@ func hurt_by(_area: HitBox):
 	if health == 0: return
 	if dead: return
 	
+
 	health -= _area.get_damage_info().amount
 	hurt.emit()
 
