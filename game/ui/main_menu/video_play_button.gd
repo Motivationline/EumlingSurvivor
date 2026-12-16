@@ -34,12 +34,7 @@ func on_video_gui_input(event):
 func _unhandled_input(event):
 	if event.is_action_pressed("close_menu") and video_instance:
 		close_video()
-#
-#func _process(_delta):
-	#if Input.is_action_just_pressed("close_menu"):
-		#close_video()
-		#print("b")
-	#print("a")
+
 
 func close_video() -> void:
 	get_tree().paused = false
