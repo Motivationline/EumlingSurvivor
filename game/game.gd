@@ -162,6 +162,7 @@ func return_to_main_menu():
 	get_tree().paused = false
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build(): return
 	if event.is_action_pressed("debug_menu"):
 		if not debug_view.visible:
 			debug_view.show_upgrades()

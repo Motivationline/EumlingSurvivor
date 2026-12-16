@@ -113,5 +113,5 @@ func level_completed() -> void:
 	_end_quest()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_abort_quest"):
+	if event.is_action_pressed("debug_abort_quest") and OS.is_debug_build():
 		_quest_failed()
