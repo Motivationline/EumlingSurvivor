@@ -2,8 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_p80ec"]
 [ext_resource type="Texture2D" uid="uid://dslle4mecxwob" path="res://assets/ui/Buttons/SliderKnobLiane.png" id="1_srpco"]
-[ext_resource type="Texture2D" uid="uid://dwdgcisp8i7v" path="res://assets/ui/Buttons/SliderFillLiane.png" id="2_vf4fy"]
+[ext_resource type="Texture2D" uid="uid://cibtgrxy5jqlt" path="res://assets/ui/Buttons/SliderKnobLiane_highlight.png" id="3_p80ec"]
 [ext_resource type="Texture2D" uid="uid://dxasw76npp8te" path="res://assets/ui/Buttons/SliderFillGreyLiane.png" id="3_tljjm"]
+[ext_resource type="Texture2D" uid="uid://ctn4axtiyubtc" path="res://assets/ui/Buttons/SliderFillLiane_highlight.png" id="4_my0ym"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_laso1"]
 axis_stretch_horizontal = 1
@@ -25,9 +26,14 @@ atlas = ExtResource("1_srpco")
 region = Rect2(12, 0, 69, 76)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tljjm"]
-atlas = ExtResource("2_vf4fy")
+atlas = ExtResource("4_my0ym")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oa6i2"]
+texture = SubResource("AtlasTexture_tljjm")
+expand_margin_top = 15.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uu71a"]
 texture = SubResource("AtlasTexture_tljjm")
 expand_margin_top = 15.0
 expand_margin_bottom = 8.0
@@ -69,9 +75,9 @@ FoldableContainer/styles/title_panel = SubResource("StyleBoxEmpty_oa6i2")
 HSlider/constants/center_grabber = 0
 HSlider/icons/grabber = SubResource("AtlasTexture_j3pel")
 HSlider/icons/grabber_disabled = SubResource("AtlasTexture_j3pel")
-HSlider/icons/grabber_highlight = SubResource("AtlasTexture_j3pel")
+HSlider/icons/grabber_highlight = ExtResource("3_p80ec")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_oa6i2")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_oa6i2")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_uu71a")
 HSlider/styles/slider = SubResource("StyleBoxTexture_p80ec")
 LEGENDARY/base_type = &"PanelContainer"
 LEGENDARY/styles/panel = SubResource("StyleBoxFlat_oa6i2")
