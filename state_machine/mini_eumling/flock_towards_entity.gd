@@ -83,6 +83,9 @@ func _find_target_entity() -> Node3D:
 	
 	return entities[0] as Node3D
 
+func exit() -> void:
+	flock_controller.exit_state()
+
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = super()
