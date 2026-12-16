@@ -2,6 +2,8 @@
 
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="1_p80ec"]
 [ext_resource type="Texture2D" uid="uid://dslle4mecxwob" path="res://assets/ui/Buttons/SliderKnobLiane.png" id="1_srpco"]
+[ext_resource type="AudioStream" uid="uid://cljex63sbnkx2" path="res://assets/sound/obstacle_sound_effects/ui/focus.wav" id="2_laso1"]
+[ext_resource type="AudioStream" uid="uid://didg0iodrnp42" path="res://assets/sound/obstacle_sound_effects/ui/click_accept.wav" id="2_my0ym"]
 [ext_resource type="Texture2D" uid="uid://cibtgrxy5jqlt" path="res://assets/ui/Buttons/SliderKnobLiane_highlight.png" id="3_p80ec"]
 [ext_resource type="Texture2D" uid="uid://dxasw76npp8te" path="res://assets/ui/Buttons/SliderFillGreyLiane.png" id="3_tljjm"]
 [ext_resource type="Texture2D" uid="uid://ctn4axtiyubtc" path="res://assets/ui/Buttons/SliderFillLiane_highlight.png" id="4_my0ym"]
@@ -60,8 +62,13 @@ bg_color = Color(0.30210972, 0.62243146, 0.9098125, 1)
 bg_color = Color(0.12036122, 0.70451176, 0.49857086, 1)
 
 [resource]
+BaseButton/sounds/focus_sound = ExtResource("2_laso1")
+BaseButton/sounds/hover_sound = null
+BaseButton/sounds/pressed_sound = ExtResource("2_my0ym")
 Button/font_sizes/font_size = 48
 Button/fonts/font = ExtResource("1_p80ec")
+Button/sounds/focus_sound = ExtResource("2_laso1")
+Button/sounds/pressed_sound = ExtResource("2_my0ym")
 Button/styles/normal = SubResource("StyleBoxTexture_laso1")
 COMMON/base_type = &"PanelContainer"
 COMMON/styles/panel = SubResource("StyleBoxFlat_srpco")

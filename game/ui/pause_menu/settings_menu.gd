@@ -53,7 +53,7 @@ func _unhandled_input(event):
 				tabContainer.current_tab = TABS.GRAPHICS
 		if event.is_action_pressed("close_menu"):
 			get_viewport().set_input_as_handled()
-			hide()
+			%CloseButton.press()
 
 func on_tab_changed(_tab: int) -> void:
 	if _tab == TABS.SOUND:

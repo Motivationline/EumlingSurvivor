@@ -165,6 +165,7 @@
 [ext_resource type="Texture2D" uid="uid://ybeihim1j2o0" path="res://assets/ui/startScreen/animated_paper/animated_paper0059.png" id="122_v45i6"]
 [ext_resource type="Texture2D" uid="uid://dyv3i8xpelj4l" path="res://assets/ui/startScreen/animated_paper/animated_paper0060.png" id="123_7kp0e"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="128_auv8r"]
+[ext_resource type="AudioStream" uid="uid://cmmbry6eea0eb" path="res://assets/sound/obstacle_sound_effects/ui/click_back.wav" id="147_y8sgn"]
 [ext_resource type="Texture2D" uid="uid://vxp35wsb3lwk" path="res://assets/ui/Map/BackdropMap.png" id="155_3h2ta"]
 [ext_resource type="Script" uid="uid://6vh2uy7g35b3" path="res://game/ui/main_menu/main_menu_minis.gd" id="164_3h2ta"]
 
@@ -646,6 +647,8 @@ _data = {
 &"arrow_shooting": SubResource("Animation_3a4p5")
 }
 
+[sub_resource type="AudioStream" id="AudioStream_2632e"]
+
 [sub_resource type="Animation" id="Animation_hpwr3"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -1034,6 +1037,7 @@ focus_neighbor_top = NodePath("../SettingsButton")
 focus_neighbor_right = NodePath("../PlayButton")
 focus_next = NodePath("../Credits")
 focus_previous = NodePath("../PlayButton")
+theme_override_sounds/pressed_sound = SubResource("AudioStream_2632e")
 texture_normal = ExtResource("11_orue0")
 
 [node name="NumberCircle" type="TextureRect" parent="UIOverlay/StaticUI/EumlexButton" unique_id=1441941658]
@@ -1269,6 +1273,7 @@ focus_neighbor_left = NodePath("../IntroButton")
 focus_neighbor_bottom = NodePath("../PlayButton")
 focus_next = NodePath("../PlayButton")
 focus_previous = NodePath("../IntroButton")
+theme_override_sounds/pressed_sound = ExtResource("147_y8sgn")
 texture_normal = ExtResource("19_vt321")
 
 [node name="AnimatedButton" type="Node" parent="UIOverlay/StaticUI/EndGameButton" unique_id=2138430891]

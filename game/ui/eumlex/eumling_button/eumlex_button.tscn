@@ -8,6 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://dbqxunehgsecx" path="res://assets/ui/Eumlex/RedDop.png" id="6_imwm8"]
 [ext_resource type="Texture2D" uid="uid://backy0aoyrp2r" path="res://assets/ui/gameOverlay/SeedMarker.png" id="7_imwm8"]
 
+[sub_resource type="AudioStream" id="AudioStream_6ig5r"]
+
+[sub_resource type="AudioStream" id="AudioStream_md2st"]
+
+[sub_resource type="AudioStream" id="AudioStream_j05jc"]
+
 [sub_resource type="Animation" id="Animation_hpwr3"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -50,6 +56,9 @@ custom_minimum_size = Vector2(146, 153)
 offset_right = 146.0
 offset_bottom = 153.0
 mouse_filter = 1
+theme_override_sounds/focus_sound = SubResource("AudioStream_6ig5r")
+theme_override_sounds/hover_sound = SubResource("AudioStream_md2st")
+theme_override_sounds/pressed_sound = SubResource("AudioStream_j05jc")
 script = ExtResource("1_ptr5p")
 
 [node name="BackgroundSticker" type="TextureRect" parent="." unique_id=1181091534]

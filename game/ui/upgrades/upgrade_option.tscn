@@ -31,6 +31,12 @@
 [ext_resource type="AudioStream" uid="uid://dhcdcye1fc6ny" path="res://assets/ui/UpgradeCards/sounds/card_select_5.wav" id="23_7bev1"]
 [ext_resource type="AudioStream" uid="uid://bb0pi1ew633x" path="res://assets/ui/UpgradeCards/sounds/card_select_6.wav" id="24_qvqts"]
 
+[sub_resource type="AudioStream" id="AudioStream_wfgxb"]
+
+[sub_resource type="AudioStream" id="AudioStream_vyndw"]
+
+[sub_resource type="AudioStream" id="AudioStream_m2mtk"]
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_kej5l"]
 viewport_path = NodePath("SubViewport")
 
@@ -72,6 +78,9 @@ offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(256, 400)
+theme_override_sounds/focus_sound = SubResource("AudioStream_wfgxb")
+theme_override_sounds/hover_sound = SubResource("AudioStream_vyndw")
+theme_override_sounds/pressed_sound = SubResource("AudioStream_m2mtk")
 texture_normal = SubResource("ViewportTexture_kej5l")
 texture_focused = ExtResource("1_71b8e")
 script = ExtResource("1_2fcc3")

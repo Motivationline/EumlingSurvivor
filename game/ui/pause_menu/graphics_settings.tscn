@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dg7idf87kxejo"]
 
 [ext_resource type="Script" uid="uid://m8calhmgu23g" path="res://game/ui/pause_menu/graphics_settings.gd" id="1_8bpwi"]
+[ext_resource type="AudioStream" uid="uid://cljex63sbnkx2" path="res://assets/sound/obstacle_sound_effects/ui/focus.wav" id="2_o5p8k"]
+[ext_resource type="AudioStream" uid="uid://didg0iodrnp42" path="res://assets/sound/obstacle_sound_effects/ui/click_accept.wav" id="3_et7s5"]
+[ext_resource type="AudioStream" uid="uid://cmmbry6eea0eb" path="res://assets/sound/obstacle_sound_effects/ui/click_back.wav" id="4_et7s5"]
 
 [node name="GraphicsSettings" type="MarginContainer" unique_id=590519214 node_paths=PackedStringArray("quality_preset_option", "render_scale_slider", "render_scale_output", "dynamic_render_scale_option", "target_frame_rate_option", "global_illumination_option", "shadow_option", "depth_of_field_option")]
 anchors_preset = 15
@@ -63,6 +66,9 @@ focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../QualityPresetOption")
 focus_neighbor_bottom = NodePath("VBoxContainer/RenderScaleSlider")
 mouse_filter = 1
+theme_override_sounds/focus_sound = ExtResource("2_o5p8k")
+theme_override_sounds/expanded_sound = ExtResource("3_et7s5")
+theme_override_sounds/folded_sound = ExtResource("4_et7s5")
 folded = true
 title = "Erweiterte Optionen"
 

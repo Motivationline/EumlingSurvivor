@@ -103,7 +103,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif Input.is_action_just_pressed_by_event("cycle_ui_right", event):
 			cycle_page(1)
 		if event.is_action_pressed("close_menu"):
-			_on_close_button_pressed()
+
+			close_button.press()
 
 func cycle_page(_count: int) -> void:
 	var current_index: int = tabs_and_containers.keys().find(current_tab)
