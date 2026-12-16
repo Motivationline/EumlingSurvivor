@@ -7,7 +7,9 @@ class_name Quest extends Node3D
 @export var temporary_rewards: Array[Upgrade]
 
 signal completed
+@warning_ignore("unused_signal")
 signal progress(amount: float, max: float)
+@warning_ignore("unused_signal")
 signal failed
 
 var level: int = 0
