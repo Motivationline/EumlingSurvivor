@@ -23,12 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://c2gddpasfcois" path="res://assets/ui/Buttons/close_button.png" id="15_y7di5"]
 [ext_resource type="PackedScene" uid="uid://djyl5v0duholv" path="res://game/ui/eumlex/eumlex_info_page_missing.tscn" id="16_17oye"]
 [ext_resource type="Script" uid="uid://0665lxypw0is" path="res://game/ui/input_method_sensitive_control/input_method_shifter.gd" id="16_fmuvr"]
-[ext_resource type="Texture2D" uid="uid://cetpofujnqhqm" path="res://assets/ui/Buttons/placeholder/LeftTriggerBeauty.png" id="17_q5hyn"]
-[ext_resource type="Texture2D" uid="uid://clpliefscbbvm" path="res://assets/ui/Buttons/placeholder/QKeyBeauty.png" id="18_48btb"]
+[ext_resource type="Texture2D" uid="uid://crsf4lqdc8tw0" path="res://assets/ui/Buttons/rt_button.png" id="17_h87jw"]
+[ext_resource type="Texture2D" uid="uid://3rcdexsindpx" path="res://assets/ui/Buttons/keyboard_button.png" id="18_4f41a"]
 [ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="18_h87jw"]
-[ext_resource type="Texture2D" uid="uid://c012atik3mviw" path="res://assets/ui/Buttons/placeholder/RightTriggerBeauty.png" id="19_665xe"]
 [ext_resource type="Texture2D" uid="uid://hx6s6q7vqpkq" path="res://assets/ui/Eumlex/eumlex_tracker_backdrop.png" id="20_bt128"]
-[ext_resource type="Texture2D" uid="uid://dspdnc6h36xsy" path="res://assets/ui/Buttons/placeholder/EKeyBeauty.png" id="20_h87jw"]
 [ext_resource type="Texture2D" uid="uid://backy0aoyrp2r" path="res://assets/ui/gameOverlay/SeedMarker.png" id="21_h87jw"]
 [ext_resource type="Script" uid="uid://cdan1jdi30uor" path="res://game/ui/buttons/static_ui_animated_button.gd" id="22_665xe"]
 [ext_resource type="Script" uid="uid://bvuab5udah8xt" path="res://game/ui/buttons/animated_button.gd" id="24_48btb"]
@@ -301,67 +299,102 @@ texture = ExtResource("3_as5su")
 
 [node name="LeftCycleButtonIcon" type="Control" parent="Book/TabPanel" unique_id=1485930053 node_paths=PackedStringArray("controller_nodes", "mouse_keyboard_nodes", "mobile_nodes")]
 anchors_preset = 0
-offset_left = -48.0
-offset_top = 11.0
-offset_right = -8.0
-offset_bottom = 51.0
+offset_left = -72.0
+offset_right = -32.0
+offset_bottom = 40.0
 script = ExtResource("16_fmuvr")
 controller_nodes = NodePath("Controller")
 mouse_keyboard_nodes = NodePath("Keyboard")
 mobile_nodes = NodePath("Mobile")
-
-[node name="Controller" type="TextureRect" parent="Book/TabPanel/LeftCycleButtonIcon" unique_id=784238238]
-layout_mode = 0
-offset_right = 55.0
-offset_bottom = 55.0
-texture = ExtResource("17_q5hyn")
-expand_mode = 1
-stretch_mode = 4
 
 [node name="Mobile" type="Control" parent="Book/TabPanel/LeftCycleButtonIcon" unique_id=632257707]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Keyboard" type="TextureRect" parent="Book/TabPanel/LeftCycleButtonIcon" unique_id=2051006631]
+[node name="Controller" type="TextureRect" parent="Book/TabPanel/LeftCycleButtonIcon" unique_id=1932396536]
 layout_mode = 0
-offset_right = 55.0
-offset_bottom = 55.0
-texture = ExtResource("18_48btb")
-expand_mode = 1
-stretch_mode = 4
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_h87jw")
+flip_h = true
+
+[node name="Label" type="Label" parent="Book/TabPanel/LeftCycleButtonIcon/Controller" unique_id=861565923]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 78.0
+offset_bottom = 70.0
+scale = Vector2(0.7708972, 0.7708972)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LT"
+
+[node name="Keyboard" type="TextureRect" parent="Book/TabPanel/LeftCycleButtonIcon" unique_id=853680891]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("18_4f41a")
+
+[node name="Q" type="Label" parent="Book/TabPanel/LeftCycleButtonIcon/Keyboard" unique_id=309409916]
+layout_mode = 0
+offset_left = 4.999999
+offset_top = 5.999999
+offset_right = 77.0
+offset_bottom = 77.0
+scale = Vector2(0.90804946, 0.90804946)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RightCycleButtonIcon" type="Control" parent="Book/TabPanel" unique_id=985580188 node_paths=PackedStringArray("controller_nodes", "mouse_keyboard_nodes", "mobile_nodes")]
 anchors_preset = 0
-offset_left = 647.0
-offset_top = 11.0
-offset_right = 687.0
-offset_bottom = 51.0
+offset_left = 652.0
+offset_right = 692.0
+offset_bottom = 40.0
 script = ExtResource("16_fmuvr")
 controller_nodes = NodePath("Controller")
 mouse_keyboard_nodes = NodePath("Keyboard")
 mobile_nodes = NodePath("Mobile")
-
-[node name="Controller" type="TextureRect" parent="Book/TabPanel/RightCycleButtonIcon" unique_id=491291621]
-layout_mode = 0
-offset_right = 55.0
-offset_bottom = 55.0
-texture = ExtResource("19_665xe")
-expand_mode = 1
-stretch_mode = 4
 
 [node name="Mobile" type="Control" parent="Book/TabPanel/RightCycleButtonIcon" unique_id=1157781611]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Keyboard" type="TextureRect" parent="Book/TabPanel/RightCycleButtonIcon" unique_id=423248518]
+[node name="Controller" type="TextureRect" parent="Book/TabPanel/RightCycleButtonIcon" unique_id=971624266]
 layout_mode = 0
-offset_right = 55.0
-offset_bottom = 55.0
-texture = ExtResource("20_h87jw")
-expand_mode = 1
-stretch_mode = 4
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_h87jw")
+
+[node name="Label" type="Label" parent="Book/TabPanel/RightCycleButtonIcon/Controller" unique_id=952687435]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 21.0
+offset_right = 69.0
+offset_bottom = 70.0
+scale = Vector2(0.7708972, 0.7708972)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "RT"
+
+[node name="Keyboard" type="TextureRect" parent="Book/TabPanel/RightCycleButtonIcon" unique_id=1503275171]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("18_4f41a")
+
+[node name="E" type="Label" parent="Book/TabPanel/RightCycleButtonIcon/Keyboard" unique_id=1122185725]
+layout_mode = 0
+offset_left = 4.999999
+offset_top = 5.999999
+offset_right = 77.0
+offset_bottom = 77.0
+scale = Vector2(0.90804946, 0.90804946)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BackdropEumlex" type="TextureRect" parent="Book" unique_id=236310539]
 layout_mode = 1
