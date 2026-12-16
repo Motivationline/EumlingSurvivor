@@ -7,7 +7,7 @@ var velocity: Vector3 = Vector3.BACK
 func enter():
 	super()
 	velocity = -parent.visuals.basis.z.normalized()
-	prints("velocity", velocity)
+	# prints("velocity", velocity)
 
 
 func physics_process(_delta: float) -> State:
