@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b1dehhangi7ko" path="res://assets/characters/eumling/main_menu_eumling/main_menu_eumling.tscn" id="12_yctio"]
 [ext_resource type="Theme" uid="uid://u1iy4y0s7n01" path="res://assets/ui/base_theme.tres" id="13_517m2"]
 [ext_resource type="Texture2D" uid="uid://bvaa0nxjehm86" path="res://assets/ui/startScreen/godrays01.png" id="13_d3pix"]
+[ext_resource type="FontFile" uid="uid://b80a7ar2n5nde" path="res://assets/ui/fonts/EumlingeFont.otf" id="15_nv1mn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g3ton"]
 atlas = ExtResource("6_ijrdm")
@@ -1226,8 +1227,8 @@ horizontal_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 99.0
-offset_bottom = 207.0
+offset_top = 95.0
+offset_bottom = 203.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 80
 text = "Leon Haas"
@@ -1237,8 +1238,8 @@ horizontal_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 182.0
-offset_bottom = 290.0
+offset_top = 190.0
+offset_bottom = 298.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 80
 text = "Raymond Dinh"
@@ -1494,7 +1495,7 @@ render_target_update_mode = 4
 [node name="main_menu_eumling" parent="Top Righty/SubViewport" unique_id=1915408537 instance=ExtResource("12_yctio")]
 transform = Transform3D(-0.7071067, 0.7071068, 0, -0.7071068, -0.7071067, 0, 0, 0, 1, -0.34194916, 0.8495698, 0)
 
-[node name="Skeleton3D" parent="Top Righty/SubViewport/main_menu_eumling/Eumling_Armature" parent_id_path=PackedInt32Array(1915408537, 580768198) index="0" unique_id=443499647]
+[node name="Skeleton3D" parent="Top Righty/SubViewport/main_menu_eumling/Eumling_Armature" parent_id_path=PackedInt32Array(1915408537, 1423823633) index="0" unique_id=180973780]
 bones/0/position = Vector3(-1.0253908e-08, 2.1472573e-05, -0.0773142)
 bones/0/rotation = Quaternion(0.21965626, -0.67212445, -0.21965617, 0.6721243)
 bones/1/rotation = Quaternion(1.975661e-08, -1.6227118e-10, 0.13847768, 0.99036556)
@@ -1538,7 +1539,7 @@ bones/41/scale = Vector3(0.8904175, 1.2612834, 0.8904177)
 bones/42/rotation = Quaternion(-1.4397385e-07, -0.66860557, 0.74361724, -1.5759307e-09)
 bones/42/scale = Vector3(1.1229942, 1.1201677, 0.7969354)
 
-[node name="AnimationPlayer" parent="Top Righty/SubViewport/main_menu_eumling" index="1" unique_id=756247418]
+[node name="AnimationPlayer" parent="Top Righty/SubViewport/main_menu_eumling" index="1" unique_id=797411177]
 autoplay = &"campfire_sit"
 
 [node name="Camera3D" type="Camera3D" parent="Top Righty/SubViewport" unique_id=1518930318]
@@ -1634,21 +1635,24 @@ flip_h = true
 libraries/ = SubResource("AnimationLibrary_xq7q2")
 autoplay = &"dance_loop"
 
-[node name="Dance!" type="Label" parent="DanceLights" unique_id=452958108]
+[node name="Dance!" type="RichTextLabel" parent="DanceLights" unique_id=145552852]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -131.0
-offset_top = -24.5
-offset_right = 131.0
-offset_bottom = 24.5
+offset_left = -320.5
+offset_top = -97.0
+offset_right = 320.5
+offset_bottom = 97.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("13_517m2")
-text = "Dance Party!"
+theme_override_fonts/normal_font = ExtResource("15_nv1mn")
+theme_override_font_sizes/normal_font_size = 98
+bbcode_enabled = true
+text = "[wave]Dance Party![/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
