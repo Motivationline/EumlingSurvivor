@@ -98,6 +98,7 @@ func _load_level():
 	var level_info = Data.game_data.levels_to_load.pop_front()
 	var level_location: String = level_info.id
 	var difficulty: int = level_info.difficulty
+	prints("loading level %s (%s)" % [level_location, difficulty])
 	$DebugView.set_lvl(level_location, difficulty)
 	# add new stuff
 	SceneLoader.load_scene(level_location)
