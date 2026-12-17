@@ -60,7 +60,6 @@ func _ready() -> void:
 	if is_boss_level:
 		boss = get_tree().get_first_node_in_group("Enemy")
 		boss_position = boss.global_position
-	prints("level loaded", name)
 
 func spawn_player(_player: Player):
 	player = _player
@@ -197,7 +196,6 @@ func entered_portal(area):
 func end_level():
 	state = LEVEL_STATE.ENDING
 	level_ended.emit()
-	prints("level ended", name)
 
 func unlock_mini_eumling():
 	if caged_eumling:

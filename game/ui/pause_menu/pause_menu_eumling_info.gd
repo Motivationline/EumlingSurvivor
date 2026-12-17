@@ -19,6 +19,9 @@ func _ready() -> void:
 func update_visuals():
 	for i in unlocked_eumling_stickers.size():
 		var sticker: TextureButton = unlocked_eumling_stickers.get(i)
+		if i >= Data.game_data.unlocked_mini_eumlings.size():
+			sticker.hide()
+			continue
 		var eumling: Eumling = Data.game_data.unlocked_mini_eumlings.get(i)
 		if not eumling:
 			sticker.hide()

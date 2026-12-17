@@ -10,5 +10,5 @@ func _ready():
 	
 func on_level_cleared():
 	animationPlayer.play("exit_open")
-	if off_screen_indicator:
+	if off_screen_indicator and visible:
 		off_screen_indicator.active = true
